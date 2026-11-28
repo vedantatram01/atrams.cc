@@ -1,7 +1,7 @@
 /* Shared page ending for every page except the home page, matching it exactly:
    next case study, the inverted contact band and the footer. Same tokens as home.css. */
 .u-next, .u-contact, .u-foot {
-  --u-bg: #FBFBFA; --u-fg: #0B0B0A; --u-soft: #3F3F3C; --u-muted: #71716C; --u-line: #E6E5E1; --u-surface: #F1F0EC; --u-plate: #EDEAE2; --u-acc: #DE1A1A;
+  --u-bg: #FBFBFA; --u-fg: #0B0B0A; --u-soft: #3F3F3C; --u-muted: #71716C; --u-line: #E6E5E1; --u-surface: #F1F0EC; --u-plate: #E7E7E5; --u-acc: #DE1A1A;
   --u-ease: cubic-bezier(.2,.7,.1,1);
   font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
   -webkit-font-smoothing: antialiased;

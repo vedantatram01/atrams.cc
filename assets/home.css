@@ -1,6 +1,6 @@
 /* Home page. One quiet system: Geist, neutral ink on paper, hairlines, one accent for focus. */
 :root {
-  --bg: #FBFBFA; --fg: #0B0B0A; --soft: #3F3F3C; --muted: #71716C; --line: #E6E5E1; --surface: #F1F0EC; --plate: #EDEAE2;
+  --bg: #FBFBFA; --fg: #0B0B0A; --soft: #3F3F3C; --muted: #71716C; --line: #E6E5E1; --surface: #F1F0EC; --plate: #E7E7E5;
   --accent: #DE1A1A;
   --ease: cubic-bezier(.2,.7,.1,1);
   --wrap: 1200px; --gx: 40px;

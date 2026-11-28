@@ -42,7 +42,7 @@ html body .hero dl.glance dt { font: 600 13px/18px 'Public Sans', sans-serif !im
 html body .hero dl.glance > div:nth-child(2) dt { color: var(--d-at) !important; }
 html body .hero dl.glance > div:nth-child(3) dt { color: var(--d-good) !important; }
 html body .hero dl.glance dd { margin: 10px 0 0 !important; font-size: 15px !important; line-height: 23px !important; color: var(--text) !important; }
-html body .hero .d-media { position: relative; order: 2; margin: 48px 0 0; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #EDEAE2; box-shadow: 0 0 0 1px var(--d-hair), 0 24px 48px -24px rgba(1,4,0,.25); }
+html body .hero .d-media { position: relative; order: 2; margin: 48px 0 0; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; background: #E7E7E5; box-shadow: 0 0 0 1px var(--d-hair), 0 24px 48px -24px rgba(1,4,0,.25); }
 html body .hero .d-media img, html body .hero .d-media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 html body .hero .d-media { animation: dImg 1.1s var(--d-ease) .2s both; }
 @keyframes dImg { from { clip-path: inset(14% 0 0 0); scale: 1.04; } to { clip-path: inset(0); scale: 1; } }
