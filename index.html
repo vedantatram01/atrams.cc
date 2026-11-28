@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/d/th-tv.webp">
-<link rel="stylesheet" href="assets/home.css?v=202611280145">
+<link rel="stylesheet" href="assets/home.css?v=202611282241">
 <script>(function(){var m;try{m=localStorage.getItem("io-mode")}catch(e){}document.documentElement.setAttribute("data-mode",m||"dark")})();</script>
 </head>
 <body>
@@ -50,12 +50,19 @@
   <div class="wrap">
 
     <section class="hero" id="top" aria-labelledby="hero-h">
+      <div class="hx">
       <p class="status in"><span class="pulse" aria-hidden="true"></span>Open to full-time roles<span class="sep" aria-hidden="true">·</span>Chicago <time id="clock" class="tnum">--:--</time></p>
-      <h1 id="hero-h" class="in d1">I’m Vedant, a product designer and UX researcher <span class="dim">building data-driven, system-level and AI-native products.</span></h1>
+      <h1 id="hero-h" class="in d1">I’m Vedant, a product designer and UX researcher <span class="dim">building data&#8209;driven, system&#8209;level and AI&#8209;native products.</span></h1>
       <p class="lede in d2">I design for the people who use a product and the teams who run it. Currently at Intuit, working across TurboTax and QuickBooks.</p>
       <div class="ctas in d3">
         <a class="btn btn-p" href="#work">View work</a>
         <a class="btn btn-s" href="Vedant-Atram-Resume.pdf">Resume <span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+      </div>
+      <div class="deck in d3" id="deck" aria-label="Recent case studies">
+        <a class="dk" href="treevah.html" data-p="0"><img src="assets/d/th-tv.webp" alt="" width="1280" height="800"><span class="tag"><b>Treevah</b> AI file manager</span></a>
+        <a class="dk" href="wearable-health.html" data-p="1"><img src="assets/d/th-wh.webp" alt="" width="1280" height="800"><span class="tag"><b>Wearable Health</b> Health wearables</span></a>
+        <a class="dk" href="national-parks.html" data-p="2"><img src="assets/d/th-np.webp" alt="" width="1280" height="800"><span class="tag"><b>NPS.gov</b> Information architecture</span></a>
       </div>
       <ul class="facts in d4" aria-label="At a glance">
         <li><b>Product Designer, Intuit</b>2026 to now</li>
@@ -64,6 +71,8 @@
         <li><b>Chicago, open to work</b>SaaS, healthcare, edtech, fintech</li>
       </ul>
     </section>
+
+    <div class="band" aria-hidden="true"><div class="mq"><span>SaaS</span><span>Healthcare</span><span>EdTech</span><span>Fintech</span><span>B2B</span><span>B2C</span><span>Enterprise</span><span>AI-native</span><span>SaaS</span><span>Healthcare</span><span>EdTech</span><span>Fintech</span><span>B2B</span><span>B2C</span><span>Enterprise</span><span>AI-native</span></div></div>
 
     <section id="work" aria-labelledby="work-h">
       <div class="sh"><h2 id="work-h">Selected work <sup class="cnt" aria-hidden="true">05</sup></h2><p>2025 to 2026</p></div>
@@ -98,7 +107,7 @@
       <div class="cur" id="cur" aria-hidden="true">View case study <span>↗</span></div>
     </section>
 
-    <section id="skills" aria-labelledby="do-h">
+    <section id="skills" class="inv" aria-labelledby="do-h">
       <div class="sh"><h2 id="do-h">How I can help your team</h2><p>Research, design and the structure underneath</p></div>
       <div class="cols">
         <div class="col rv">
@@ -132,7 +141,7 @@
       </ul>
     </section>
 
-    <section class="contact" id="contact" aria-labelledby="ct-h">
+    <section class="contact inv" id="contact" aria-labelledby="ct-h">
       <h2 class="big" id="ct-h">Hiring a product designer or UX researcher? <span class="dim">Let’s talk.</span></h2>
       <div class="mailrow rv">
         <a class="mail" href="mailto:vedantatram157@gmail.com"><span class="ln">vedantatram157@gmail.com</span> <span class="arr" aria-hidden="true">↗</span></a>
@@ -175,6 +184,16 @@
   var cb=document.getElementById('copy'),cs=document.getElementById('copy-status'),ct;
   cb.addEventListener('click',function(){try{navigator.clipboard.writeText('vedantatram157@gmail.com')}catch(e){}var cl=cb.querySelector('.cl');cl.textContent='Copied';cb.classList.add('ok');cs.textContent='Email address copied';clearTimeout(ct);ct=setTimeout(function(){cl.textContent='Copy';cb.classList.remove('ok');cs.textContent='';},2000);});
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var deck=document.getElementById('deck');
+  if(deck){var dks=[].slice.call(deck.querySelectorAll('.dk')),pos=dks.map(function(_,i){return i}),dt=null,paused=false;
+    function place(){dks.forEach(function(d,i){d.setAttribute('data-p',pos[i]);d.tabIndex=pos[i]===0?0:-1;d.setAttribute('aria-hidden',pos[i]===0?'false':'true');});}
+    function step(){if(paused||document.hidden)return;pos=pos.map(function(p){return (p+dks.length-1)%dks.length});place();}
+    place();
+    if(!reduce){dt=setInterval(step,3400);}
+    deck.addEventListener('pointerenter',function(){paused=true;deck.classList.add('fan')});
+    deck.addEventListener('pointerleave',function(){paused=false;deck.classList.remove('fan')});
+    deck.addEventListener('focusin',function(){paused=true});deck.addEventListener('focusout',function(){paused=false});
+  }
   var ck=document.getElementById('clock');
   if(ck){var fmt;try{fmt=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'})}catch(e){}
     function tickc(){if(!fmt)return;var d=new Date();ck.textContent=fmt.format(d);ck.setAttribute('datetime',d.toISOString());}tickc();setInterval(tickc,15000);}
