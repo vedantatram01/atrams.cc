@@ -334,3 +334,12 @@ main + .wrap .foot, .foot { margin-top: 0; border-top: 0; }
 :root[data-mode="dark"] .dk[data-p="2"] { filter: brightness(.55); }
 @media (max-width: 1023.98px) { .deck { width: 86%; } }
 :root[data-mode="dark"] .inv { --accent: #B8141A; }
+
+/* Nav: blur lives on a layer behind the bar, so the phone menu can cover the screen;
+   scrolling is locked on the page itself, so the bar stays pinned while the menu is open */
+.top { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: transparent !important; }
+.top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); }
+body.m-open { overflow: visible !important; }
+html:has(body.m-open) { overflow: hidden; }
+body.m-open .top::before { background: var(--bg); }
+@media (max-width: 720px) { .mpanel { inset: 64px 0 0 !important; height: auto; } }

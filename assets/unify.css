@@ -96,3 +96,16 @@ html:root body .nav-r > .mode svg { width: 18px !important; height: 18px !import
   html:root body .nav .menu .pill { height: 56px !important; min-height: 56px !important; font-size: 22px !important; font-weight: 500 !important; letter-spacing: -.02em !important; color: var(--text) !important; }
 }
 @media (min-width: 768px) { html:root body .nav .menu .pill.d-mob { display: none !important; } }
+
+/* Nav: blur on a layer behind the bar (a blurred bar traps the fixed phone menu inside it) */
+html:root body .nav { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: transparent !important; isolation: isolate; }
+html:root body .nav::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); pointer-events: none; }
+html:root body.menu-open { overflow: visible !important; }
+html:has(body.menu-open) { overflow: hidden; }
+html:root body.menu-open .nav::before { background: var(--bg); }
+@media (max-width: 767.98px) {
+  html:root body .nav .menu { position: fixed !important; top: 64px !important; left: 0 !important; right: 0 !important; bottom: 0 !important; height: auto !important; flex-direction: column !important; align-items: stretch !important; background: var(--bg) !important; overflow-y: auto; z-index: 25; }
+  html:root body .nav .menu:not(.open) { display: none !important; }
+  html:root body .nav .menu .pill { justify-content: flex-start !important; border-bottom: 1px solid var(--line) !important; }
+  html:root body .nav .menu .pill[aria-current] { background: transparent !important; box-shadow: none !important; border-bottom-color: var(--line) !important; }
+}
