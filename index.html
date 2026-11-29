@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/d/th-tv.webp?v=202611282339">
-<link rel="stylesheet" href="assets/home.css?v=202611282351">
+<link rel="stylesheet" href="assets/home.css?v=202611290004">
 <script>(function(){var m;try{m=localStorage.getItem("io-mode")}catch(e){}document.documentElement.setAttribute("data-mode",m||"dark")})();</script>
 </head>
 <body>
@@ -71,7 +71,7 @@
       </ul>
     </section>
 
-    <div class="band" aria-hidden="true"><div class="mq"><span>SaaS</span><span>Healthcare</span><span>EdTech</span><span>Fintech</span><span>B2B</span><span>B2C</span><span>Enterprise</span><span>AI-native</span><span>SaaS</span><span>Healthcare</span><span>EdTech</span><span>Fintech</span><span>B2B</span><span>B2C</span><span>Enterprise</span><span>AI-native</span></div></div>
+    <div class="band"><button type="button" class="still-btn" id="still" aria-pressed="false"><svg class="i-pause" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><rect x="3.5" y="3" width="3" height="10" rx=".8"/><rect x="9.5" y="3" width="3" height="10" rx=".8"/></svg><svg class="i-play" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M4.5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.4 2.7a.6.6 0 0 0-.9.5z"/></svg><span class="vh">Pause animations</span></button><div class="mq" aria-hidden="true"><span>SaaS</span><span>Healthcare</span><span>EdTech</span><span>Fintech</span><span>B2B</span><span>B2C</span><span>Enterprise</span><span>AI-native</span><span>SaaS</span><span>Healthcare</span><span>EdTech</span><span>Fintech</span><span>B2B</span><span>B2C</span><span>Enterprise</span><span>AI-native</span></div></div>
 
     <section id="work" aria-labelledby="work-h">
       <div class="sh"><h2 id="work-h">Selected work <sup class="cnt" aria-hidden="true">05</sup></h2><p>2025 to 2026</p></div>
@@ -154,7 +154,7 @@
 <div class="wrap">
   <footer class="foot">
     <p>© 2026 Vedant Atram</p>
-    <nav aria-label="Elsewhere">
+    <nav aria-label="Elsewhere" class="foot-nav">
       <a href="mailto:vedantatram157@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/vedantatram/">LinkedIn</a>
       <a href="https://medium.com/@Atrams">Medium</a>
@@ -183,10 +183,15 @@
   var cb=document.getElementById('copy'),cs=document.getElementById('copy-status'),ct;
   cb.addEventListener('click',function(){try{navigator.clipboard.writeText('vedantatram157@gmail.com')}catch(e){}var cl=cb.querySelector('.cl');cl.textContent='Copied';cb.classList.add('ok');cs.textContent='Email address copied';clearTimeout(ct);ct=setTimeout(function(){cl.textContent='Copy';cb.classList.remove('ok');cs.textContent='';},2000);});
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var still=document.getElementById('still');
+  function setStill(on){root.classList.toggle('still',on);if(still){still.setAttribute('aria-pressed',on?'true':'false');still.querySelector('.vh').textContent=on?'Play animations':'Pause animations';}try{localStorage.setItem('io-still',on?'1':'0')}catch(e){}}
+  var st0=null;try{st0=localStorage.getItem('io-still')}catch(e){}
+  if(st0==='1')setStill(true);
+  if(still)still.addEventListener('click',function(){setStill(!root.classList.contains('still'))});
   var deck=document.getElementById('deck');
   if(deck){var dks=[].slice.call(deck.querySelectorAll('.dk')),pos=dks.map(function(_,i){return i}),dt=null,paused=false;
     function place(){dks.forEach(function(d,i){d.setAttribute('data-p',pos[i]);d.tabIndex=pos[i]===0?0:-1;d.setAttribute('aria-hidden',pos[i]===0?'false':'true');});}
-    function step(){if(paused||document.hidden)return;pos=pos.map(function(p){return (p+dks.length-1)%dks.length});place();}
+    function step(){if(paused||document.hidden||root.classList.contains('still'))return;pos=pos.map(function(p){return (p+dks.length-1)%dks.length});place();}
     place();
     if(!reduce){dt=setInterval(step,3400);}
     deck.addEventListener('pointerenter',function(){paused=true;deck.classList.add('fan')});
@@ -210,5 +215,6 @@
   if(!reduce&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){var v=x.target;if(x.isIntersecting){v.preload='auto';var r=v.play();r&&r.catch&&r.catch(function(){});}else v.pause();});},{rootMargin:'200px'});document.querySelectorAll('video.vid').forEach(function(v){v.muted=true;io.observe(v);});}
 })();
 </script>
+<script src="assets/unify.js?v=202611290004" defer></script>
 </body>
 </html>

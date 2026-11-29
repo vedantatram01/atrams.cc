@@ -338,8 +338,30 @@ main + .wrap .foot, .foot { margin-top: 0; border-top: 0; }
 /* Nav: blur lives on a layer behind the bar, so the phone menu can cover the screen;
    scrolling is locked on the page itself, so the bar stays pinned while the menu is open */
 .top { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: transparent !important; }
-.top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--bg) 86%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); }
+.top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: color-mix(in srgb, var(--bg) 94%, transparent); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); }
 body.m-open { overflow: visible !important; }
 html:has(body.m-open) { overflow: hidden; }
 body.m-open .top::before { background: var(--bg); }
 @media (max-width: 720px) { .mpanel { inset: 64px 0 0 !important; height: auto; } }
+
+/* ---------- UX pass ---------- */
+/* Pause control for the moving band and the rotating stack */
+.band { position: relative; }
+.still-btn { position: absolute; right: 0; top: 50%; z-index: 2; transform: translateY(-50%); display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 5px; background: var(--bg); color: var(--soft); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; }
+.still-btn:hover { color: var(--fg); background: var(--surface); }
+.still-btn .i-play { display: none; }
+:root.still .still-btn .i-play { display: block; } :root.still .still-btn .i-pause { display: none; }
+:root.still .mq { animation-play-state: paused; }
+:root.still .pulse::after { animation: none; }
+.band { -webkit-mask-image: none; mask-image: none; }
+.band .mq { -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 88%, transparent 96%); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 88%, transparent 96%); }
+@media (prefers-reduced-motion: reduce) { .still-btn { display: none; } }
+/* Footer links: 44px tap targets */
+.foot-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.foot { padding-top: 12px !important; padding-bottom: 28px !important; align-items: center; }
+/* Back to top on long pages */
+.u-top { position: fixed; right: 20px; bottom: 20px; z-index: 70; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 5px; background: var(--fg); color: var(--bg); box-shadow: 0 8px 24px rgba(0,0,0,.18); cursor: pointer; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .25s, transform .25s; }
+.u-top.on { opacity: 1; transform: none; pointer-events: auto; }
+.u-top:focus-visible { outline: 2px solid #DE1A1A; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .u-top { transition: none; } }
+.top::before { background: var(--bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
