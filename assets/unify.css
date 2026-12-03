@@ -121,3 +121,29 @@ html:root body main summary { min-height: 44px; display: flex; align-items: cent
 .u-top:focus-visible { outline: 2px solid #DE1A1A; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .u-top { transition: none; } }
 html:root body .nav::before { background: var(--bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+
+/* ---------- Nav design (shared by every page) ---------- */
+@media (min-width: 768px) {
+  .top .links, .nav .menu { position: relative; }
+  .has-ind .nl:not(.nav-cta), .has-ind .pill:not(.nav-cta) { background: transparent !important; box-shadow: none !important; position: relative; z-index: 1; }
+  .has-ind .nl:not(.nav-cta)[aria-current], .has-ind .pill:not(.nav-cta)[aria-current] { color: var(--fg, var(--text)) !important; }
+  .nav-ind { position: absolute; left: 0; top: 50%; height: 34px; margin-top: -17px; border-radius: 5px; background: var(--surface, var(--mat)); box-shadow: inset 0 0 0 1px var(--line); opacity: 0; pointer-events: none; z-index: 0; transition: transform .35s cubic-bezier(.2,.7,.1,1), width .35s cubic-bezier(.2,.7,.1,1), opacity .2s; }
+  /* Resume as the one button in the bar */
+  .top .links .nav-cta, html:root body .nav .menu .pill.nav-cta { margin-left: 12px !important; height: 34px !important; padding: 0 12px 0 14px !important; display: inline-flex !important; align-items: center; gap: 6px; border-radius: 5px !important; color: var(--fg, var(--text)) !important; background: transparent !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg, var(--text)) 22%, transparent) !important; }
+  .top .links .nav-cta:hover, html:root body .nav .menu .pill.nav-cta:hover { background: var(--fg, var(--text)) !important; color: var(--bg) !important; box-shadow: none !important; }
+  .nav-cta .cta-a { font-size: 12px; transition: transform .3s cubic-bezier(.2,.7,.1,1); }
+  .nav-cta:hover .cta-a { transform: translate(2px, -2px); }
+}
+@media (max-width: 767.98px) { .nav-cta .cta-a { margin-left: 4px; color: var(--muted); } }
+/* Mode button: icon turns as it swaps */
+#mode svg { transition: transform .5s cubic-bezier(.2,.7,.1,1), opacity .3s; }
+#mode:hover svg { transform: rotate(-20deg); }
+:root[data-mode="dark"] #mode:hover svg { transform: rotate(20deg); }
+/* Cross-fade when switching modes */
+html.mode-fade, html.mode-fade *, html.mode-fade *::before, html.mode-fade *::after { transition: background-color .35s ease, color .35s ease, border-color .35s ease, fill .35s ease, stroke .35s ease, box-shadow .35s ease !important; }
+@media (prefers-reduced-motion: reduce) { .nav-ind, #mode svg, .nav-cta .cta-a { transition: none !important; } }
+@media (min-width: 768px) {
+  html:root body .nav .menu.has-ind .pill:not(.nav-cta), html:root body .nav .menu.has-ind .pill:not(.nav-cta):hover, html:root body .nav .menu.has-ind .pill:not(.nav-cta)[aria-current] { background: transparent !important; box-shadow: none !important; }
+}
+.nav-ind { background: #EFEEEA !important; box-shadow: inset 0 0 0 1px #E2E1DC !important; }
+:root[data-mode="dark"] .nav-ind { background: #1A1A18 !important; box-shadow: inset 0 0 0 1px #2A2A27 !important; }
