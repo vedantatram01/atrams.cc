@@ -50,7 +50,6 @@
 
     <section class="hero" id="top" aria-labelledby="hero-h">
       <div class="hx">
-      <p class="status in"><span class="pulse" aria-hidden="true"></span>Open to full-time roles<span class="sep" aria-hidden="true">·</span>Chicago <time id="clock" class="tnum">--:--</time></p>
       <h1 id="hero-h" class="in d1">I’m Vedant, a product designer and UX researcher <span class="dim">building data&#8209;driven, system&#8209;level and AI&#8209;native products.</span></h1>
       <p class="lede in d2">I design for the people who use a product and the teams who run it. Currently at Intuit, working across TurboTax and QuickBooks.</p>
       <div class="ctas in d3">
@@ -198,9 +197,6 @@
     deck.addEventListener('pointerleave',function(){paused=false;deck.classList.remove('fan')});
     deck.addEventListener('focusin',function(){paused=true});deck.addEventListener('focusout',function(){paused=false});
   }
-  var ck=document.getElementById('clock');
-  if(ck){var fmt;try{fmt=new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/Chicago'})}catch(e){}
-    function tickc(){if(!fmt)return;var d=new Date();ck.textContent=fmt.format(d);ck.setAttribute('datetime',d.toISOString());}tickc();setInterval(tickc,15000);}
   var cur=document.getElementById('cur');
   if(cur&&matchMedia('(hover: hover) and (pointer: fine)').matches&&!reduce){
     var cx=0,cy=0,tx=0,ty=0,raf=0,on=false;
