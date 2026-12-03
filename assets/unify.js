@@ -46,7 +46,7 @@
 })();
 /* Nav: one soft highlight that glides to the link under the pointer and rests on the current page */
 (function () {
-  var box = document.querySelector(".top .links, .nav .menu");
+  var box = document.querySelector(".top .nav-c, .nav .menu");
   if (!box || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
   var wide = matchMedia("(min-width: 768px)");
   var links = Array.prototype.filter.call(box.querySelectorAll("a.nl, a.pill"), function (a) { return !a.classList.contains("nav-cta") && !a.classList.contains("d-mob"); });

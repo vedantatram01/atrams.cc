@@ -147,3 +147,15 @@ html.mode-fade, html.mode-fade *, html.mode-fade *::before, html.mode-fade *::af
 }
 .nav-ind { background: #EFEEEA !important; box-shadow: inset 0 0 0 1px #E2E1DC !important; }
 :root[data-mode="dark"] .nav-ind { background: #1A1A18 !important; box-shadow: inset 0 0 0 1px #2A2A27 !important; }
+
+/* Nav: links centred in the bar, Resume and mode on the right */
+@media (min-width: 768px) {
+  html:root body .nav { position: sticky; }
+  html:root body .nav .menu { position: absolute !important; left: 50% !important; top: 50% !important; transform: translate(-50%, -50%) !important; }
+  html:root body .nav .menu .pill.m-only { display: none !important; }
+  html:root body .nav .nav-r > .pill.nav-cta.d-only { margin: 0 !important; height: 34px !important; padding: 0 12px 0 14px !important; display: inline-flex !important; align-items: center; gap: 6px; border-radius: 5px !important; font-size: 14px !important; font-weight: 400 !important; color: var(--text) !important; background: transparent !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 22%, transparent) !important; text-decoration: none !important; }
+  html:root body .nav .nav-r > .pill.nav-cta.d-only:hover { background: var(--text) !important; color: var(--bg) !important; box-shadow: none !important; }
+}
+@media (max-width: 767.98px) { html:root body .nav .nav-r > .d-only { display: none !important; } }
+@media (min-width: 768px) { html:root body .nav .nav-r > .pill.nav-cta.d-only { width: 94px !important; justify-content: center !important; } }
+@media (min-width: 768px) { html:root body .nav .nav-r > .mode { width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important; } }
