@@ -417,93 +417,106 @@ html.still .dk::after { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .deck { transform: none; } .dk { translate: none; } .dk::after { display: none; } }
 
 /* ---------- Full-bleed hero: the meditation scene is the stage ---------- */
-/* The hero is always dusk, in light and dark mode alike, so it sets its own ink.
-   Flat 2D: a sky field with a horizon at two thirds; the illustration (inline SVG) stands on it. */
-.sky { --fg: #FBF8FF; --soft: rgba(246,240,255,.88); --muted: rgba(236,226,255,.74); --line: rgba(255,255,255,.32); --bg: #17112F;
-  position: relative; display: block; isolation: isolate; overflow: hidden; color: var(--fg);
-  background: linear-gradient(180deg, #221B44 0%, #2E2660 66.667%, #4A3E86 66.667%, #2B2459 100%);
+/* The hero is always dusk, in light and dark mode alike, so it sets its own ink */
+.sky { --fg: #FBF8FF; --soft: rgba(246,240,255,.88); --muted: rgba(236,226,255,.74); --line: rgba(255,255,255,.32); --bg: #17112F; --sy: 0;
+  position: relative; display: block; isolation: isolate; overflow: hidden; color: var(--fg); background: #2A2150;
   margin-top: -64px; padding: 0; min-height: max(640px, min(100svh, 1000px)); }
-.sky-hx { position: relative; z-index: 1; display: flex; align-items: center; min-height: inherit; padding-top: 64px; padding-bottom: 96px; pointer-events: none; }
-.sky .hx { max-width: 640px; pointer-events: auto; }
-.sky h1 { font-size: clamp(40px, 4.4vw, 68px); max-width: 11.5em; }
-.sky .lede { max-width: 26em; color: var(--soft); }
+.sky-bg { position: absolute; inset: -40px; z-index: -3; translate: 0 calc(var(--sy) * .3px); }
+.sky-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(28px) saturate(1.1); scale: 1.08; }
+.sky-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(23,17,47,.62) 0%, rgba(23,17,47,.38) 34%, rgba(23,17,47,0) 58%), linear-gradient(180deg, rgba(23,17,47,.35) 0, rgba(23,17,47,0) 140px); }
+.sky-hx { position: relative; z-index: 1; display: flex; align-items: center; min-height: inherit; padding-top: 64px; padding-bottom: 96px; translate: 0 calc(var(--sy) * -.12px); opacity: calc(1 - var(--sy) / 700); }
+.sky .hx { max-width: 640px; }
+.sky h1 { font-size: clamp(40px, 4.4vw, 68px); max-width: 11.5em; text-shadow: 0 2px 30px rgba(18,12,40,.35); }
+.sky .lede { max-width: 26em; color: var(--soft); text-shadow: 0 1px 18px rgba(18,12,40,.4); }
 .sky .btn-p { background: #FBF8FF; color: #17112F; }
-.sky .btn-p:hover { background: #EDE6FA; }
-.sky .btn-s { color: #FBF8FF; background: transparent; box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); }
+.sky .btn-p:hover { background: #fff; box-shadow: 0 0 0 4px rgba(255,214,150,.28), 0 0 32px rgba(255,190,110,.45); }
+.sky .btn-s { color: #FBF8FF; box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); background: rgba(23,17,47,.18); }
 .sky .btn-s:hover { box-shadow: inset 0 0 0 1px rgba(255,255,255,.8); }
+.sky-fade { position: relative; z-index: 1; height: 90px; margin-top: -90px; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0), var(--bg)); }
 .facts { margin-top: 40px; }
 
-/* The scene */
-.scn { --hv: 0; position: absolute; z-index: 0; right: max(0px, calc(50% - 760px)); bottom: 0; height: 100%; aspect-ratio: 1; }
-.scn svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.scn .sk-swirl { transform-origin: 430px 140px; animation: sc-spin 140s linear infinite; }
-.scn .sk-stars circle { animation: sc-twinkle 3.6s ease-in-out infinite; }
-.scn .sk-stars circle:nth-child(3n) { animation-delay: -1.2s; } .scn .sk-stars circle:nth-child(3n+1) { animation-delay: -2.4s; animation-duration: 4.4s; }
-.scn .cl-a { animation: sc-drift 22s ease-in-out infinite alternate; }
-.scn .cl-b { animation: sc-drift 28s ease-in-out -8s infinite alternate-reverse; }
-.scn .cl-c { animation: sc-drift 26s ease-in-out -4s infinite alternate-reverse; }
-.scn .cl-d { animation: sc-drift 30s ease-in-out -12s infinite alternate; }
-.scn .wv1 { animation: sc-sway 6s ease-in-out infinite alternate; }
-.scn .wv2 { animation: sc-sway 8s ease-in-out -3s infinite alternate-reverse; }
-.scn .wv3 { animation: sc-shine 2.6s ease-in-out infinite; }
-.scn .glow-r { animation: sc-shine 2.6s ease-in-out infinite; }
-.scn .who { transition: transform .6s var(--ease); }
-.scn.hv .who { transform: translateY(-5px); }
-.scn .upper { animation: sc-breathe 5.6s ease-in-out infinite; }
-.scn .head { transform-origin: 430px 354px; animation: sc-nod 11s ease-in-out infinite; }
-.scn .glow { transform-origin: 430px 448px; animation: sc-pulse 2.6s ease-in-out infinite; opacity: calc(.75 + var(--hv) * .25); }
-.scn.hv .glow { animation-duration: 1.6s; }
-.scn.pop .glow { animation: sc-pop .8s var(--ease); }
-.scn .dog-up { animation: sc-breathe 4.2s ease-in-out -1s infinite; }
-.scn .ear { transform-origin: 730px 464px; animation: sc-ear 9s ease-in-out infinite; }
-.scn .tail { transform-origin: 752px 640px; }
-.scn.wag .tail { animation: sc-wag .8s ease-in-out 2; }
-.scn #motes, .scn #burst { pointer-events: none; }
-@keyframes sc-spin { to { transform: rotate(360deg); } }
-@keyframes sc-twinkle { 0%, 100% { opacity: .9; } 50% { opacity: .25; } }
-@keyframes sc-drift { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
-@keyframes sc-sway { from { transform: translateX(-10px); } to { transform: translateX(10px); } }
-@keyframes sc-shine { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
-@keyframes sc-breathe { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-3px); } }
-@keyframes sc-nod { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(-1.4deg); } 65% { transform: rotate(1deg); } }
-@keyframes sc-pulse { 0%, 100% { transform: scale(.92); } 50% { transform: scale(1.06); } }
-@keyframes sc-pop { 0% { transform: scale(1); } 30% { transform: scale(1.5); } 100% { transform: scale(1); } }
-@keyframes sc-ear { 0%, 88%, 100% { transform: rotate(0deg); } 91% { transform: rotate(-12deg); } 95% { transform: rotate(4deg); } }
-@keyframes sc-wag { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-22deg); } 50% { transform: rotate(10deg); } 75% { transform: rotate(-14deg); } }
-/* Curious: eyes open and follow the pointer; brows lift; the dog looks too */
-.scn .eyes-open, .scn .m-o { opacity: 0; transition: opacity .18s; }
-.scn .eyes-shut, .scn .m-smile { transition: opacity .18s; }
-.scn.look .eyes-open { opacity: 1; } .scn.look .eyes-shut { opacity: 0; }
-.scn.wow .m-o { opacity: 1; } .scn.wow .m-smile { opacity: 0; }
-.scn .pupils { transition: transform .25s var(--ease); }
-.scn .eyes-open { transform-box: fill-box; transform-origin: center; }
-.scn.look .head .eyes-open { animation: sc-blink 4.6s 1.2s infinite; }
-.scn .brows { transition: transform .3s var(--ease); }
-.scn.look .brows { transform: translateY(-7px); }
-.scn.look .ear { animation: none; transform: rotate(-16deg); transition: transform .3s var(--ease); }
-.scn.look .dog-head { transform: rotate(-4deg); transform-origin: 704px 530px; transition: transform .4s var(--ease); }
-.scn .dog-head { transition: transform .4s var(--ease); transform-origin: 704px 530px; }
-@keyframes sc-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
-html.still .scn *, html.still .scn { animation-play-state: paused !important; }
-@media (min-width: 1024px) { .scn .cl-b, .scn .cl-d { display: none; } }
+/* The scene: layered sky, vortex, cloud banks, figure and a canvas light layer (assets/med.js) */
+.med { --nx: 0; --ny: 0; --hv: 0; position: absolute; z-index: -2; right: max(0px, calc(50% - 780px)); bottom: 18px; height: min(86%, 900px); aspect-ratio: 840 / 756; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%, #000 95%, transparent), linear-gradient(180deg, transparent 0, #000 16%, #000 93%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 24%, #000 95%, transparent), linear-gradient(180deg, transparent 0, #000 16%, #000 93%, transparent); mask-composite: intersect;
+  transform: perspective(1600px) rotateX(calc(var(--ny) * -1.4deg)) rotateY(calc(var(--nx) * 1.8deg)); translate: 0 calc(var(--sy) * .18px); }
+.med .m-in { position: absolute; inset: 0; scale: 1.04; }
+.med .m-in > * { position: absolute; display: block; max-width: none; pointer-events: none; user-select: none; }
+.med .m-bg { inset: 0; width: 100%; height: 100%; translate: calc(var(--nx) * -6px) calc(var(--ny) * -4px + var(--sy) * .05px); }
+.med .m-sw { left: 16.667%; top: -10.979%; width: 41.667%; height: 46.296%; translate: calc(var(--nx) * -8px) calc(var(--ny) * -5px + var(--sy) * .06px); animation: m-spin 220s linear infinite; }
+.med .m-cl { top: 11.111%; height: 66.402%; translate: calc(var(--nx) * -11px) calc(var(--ny) * -6px + var(--sy) * .07px); }
+.med .m-cl-l { left: 0; width: 30.476%; animation: m-drift 26s ease-in-out infinite alternate; }
+.med .m-cl-r { left: 70.714%; width: 29.286%; animation: m-drift 31s ease-in-out -9s infinite alternate-reverse; }
+.med .m-fg, .med .m-fx { inset: 0; width: 100%; height: 100%; translate: calc(var(--nx) * 5px) calc(var(--ny) * 3px - var(--hv) * 5px); }
+.med .m-fg { transform-origin: 50% 96%; animation: m-breathe 5.6s ease-in-out infinite; }
+.med .m-wt { inset: 0; width: 100%; height: 100%; translate: calc(var(--nx) * -6px) calc(var(--ny) * -4px + var(--sy) * .05px); }
+.med .m-lit { inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; opacity: var(--lit, .35); transform-origin: 50% 96%; animation: m-breathe 5.6s ease-in-out infinite; translate: calc(var(--nx) * 5px) calc(var(--ny) * 3px - var(--hv) * 5px); }
+.med .m-tail { left: 86.667%; top: 84.127%; width: 7.143%; height: 7.937%; transform-origin: 11.7% 76.7%; translate: calc(var(--nx) * 5px) calc(var(--ny) * 3px - var(--hv) * 5px); }
+.med.wag .m-tail { animation: m-wag .9s ease-in-out 2; }
+@keyframes m-wag { 0%, 100% { rotate: 0deg; } 20% { rotate: -16deg; } 45% { rotate: 9deg; } 70% { rotate: -11deg; } 88% { rotate: 4deg; } }
+.med .m-fx { mix-blend-mode: screen; }
+.med { animation: m-in 1.4s var(--ease) both; }
+@keyframes m-in { from { opacity: 0; } }
+@keyframes m-spin { to { rotate: 360deg; } }
+@keyframes m-drift { from { transform: translateX(-7px); } to { transform: translateX(7px); } }
+@keyframes m-breathe { 0%, 100% { scale: 1; } 45% { scale: 1.007 1.011; } }
+html.still .med, html.still .med .m-in > * { animation-play-state: paused; }
+html.still .med { transform: none; }
 
-/* Nav over the sky: clear bar, light ink; night bar once the page moves; normal after the hero */
+/* Nav over the sky: clear bar, light ink, until the hero scrolls away */
 body:not(.m-open) .top.over::before { opacity: 0; }
 body:not(.m-open) .top.over { --fg: #FBF8FF; --soft: rgba(246,240,255,.88); --muted: rgba(236,226,255,.74); --line: rgba(255,255,255,.3); --bg: #17112F; color: var(--fg); box-shadow: none; }
 body:not(.m-open) .top.over .nav-ind { background: rgba(255,255,255,.12) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2) !important; }
-body:not(.m-open) .top.over.scrolled::before { opacity: .94; }
-body:not(.m-open) .top.over.scrolled { box-shadow: 0 1px 0 rgba(255,255,255,.08); }
 .top::before { transition: opacity .3s var(--ease); }
 
 @media (max-width: 1023.98px) {
-  .sky { display: flex; flex-direction: column; min-height: 0; background: linear-gradient(180deg, #221B44 0%, #2E2660 100%); }
-  .sky-hx { order: 1; min-height: 0; padding-top: 128px; padding-bottom: 0; }
-  .scn { order: 2; position: relative; right: auto; bottom: auto; height: auto; width: 100%; margin-top: -40px; }
+  .sky { display: flex; flex-direction: column; min-height: 0; }
+  .sky-hx { order: 1; min-height: 0; padding-top: 128px; padding-bottom: 8px; }
+  .med { order: 2; position: relative; right: auto; bottom: auto; height: auto; width: 118%; margin: 0 -9%; align-self: center;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 20%, #000 94%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 20%, #000 94%, transparent); }
+  .sky-shade { background: linear-gradient(180deg, rgba(23,17,47,.55) 0, rgba(23,17,47,.25) 50%, rgba(23,17,47,0) 70%); }
 }
-@media (max-width: 720px) { .sky-hx { padding-top: 112px; } .scn { width: 118%; margin: -16px -9% 0; } }
-@media (prefers-reduced-motion: reduce) { .scn *, .scn { animation: none !important; transition: none !important; } }
+@media (max-width: 720px) { .sky-hx { padding-top: 112px; } .med { width: 128%; margin: -8px -14% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .med .m-wt { display: none; }
+  .med, .med .m-in > * { animation: none !important; transform: none; translate: none !important; }
+  .med .m-fx { display: none; }
+  .sky-bg, .sky-hx { translate: none !important; opacity: 1 !important; }
+}
+.sky-hx { pointer-events: none; }
+.sky-hx .hx { pointer-events: auto; }
 
-/* Dusk bands, flat, in both modes */
+/* Dusk bands: the dark sections carry the hero's night sky, in both modes */
 .inv, :root[data-mode="dark"] .inv { --bg: #F1EDF8; --fg: #1A1433; --accent: #FFB46E; }
 .inv { background: var(--fg); }
+#skills.inv::before, .contact.inv::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0; pointer-events: none; }
+#skills.inv { isolation: isolate; }
+#skills.inv::before { background: radial-gradient(60% 80% at 85% 0%, rgba(255,176,110,.10), transparent 70%), radial-gradient(50% 70% at 10% 100%, rgba(160,120,255,.12), transparent 70%); }
+.contact.inv { isolation: isolate; overflow: visible; }
+.contact.inv::before { background: linear-gradient(180deg, rgba(26,20,51,.92) 0%, rgba(26,20,51,.55) 45%, rgba(26,20,51,.82) 100%), url("hero/bg.webp?v=4") center 4% / cover no-repeat; }
 .contact.inv .big .dim { color: #FFB46E; }
+/* Light mode: the dusk thins into a lavender mist instead of cutting to white */
+:root:not([data-mode="dark"]) .sky-fade { height: 150px; margin-top: -150px; background: linear-gradient(180deg, rgba(248,246,251,0) 0%, rgba(214,200,236,.55) 45%, var(--bg) 100%); }
+:root[data-mode="dark"] .sky-fade { height: 130px; margin-top: -130px; }
+/* Once the page moves, the bar over the sky becomes night glass so the headline never runs under bare links */
+body:not(.m-open) .top.over.scrolled::before { opacity: .94; }
+body:not(.m-open) .top.over.scrolled { box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+
+/* ---------- Flat pass: 2D and clean ---------- */
+/* No tilt, no blurred backdrop, no vignette, no glow on type: a flat dusk field with the scene set into it */
+.sky { background: linear-gradient(180deg, #221B44 0%, #2E2660 55%, #3A2F6C 100%); }
+.sky-bg, .sky-shade { display: none; }
+.sky h1, .sky .lede { text-shadow: none; }
+.sky .btn-s { -webkit-backdrop-filter: none; backdrop-filter: none; background: transparent; }
+.sky .btn-p:hover { box-shadow: none; background: #EDE6FA; }
+.med { transform: none !important; bottom: 0; height: min(92%, 960px);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 96%, transparent), linear-gradient(180deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 96%, transparent), linear-gradient(180deg, transparent 0, #000 14%); }
+.sky-fade, :root:not([data-mode="dark"]) .sky-fade, :root[data-mode="dark"] .sky-fade { display: none; }
+.contact.inv::before { background: none; }
+#skills.inv::before { background: none; }
+@media (max-width: 1023.98px) {
+  .med { height: auto; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%); mask-image: linear-gradient(180deg, transparent 0, #000 16%); }
+}
+.med { translate: none; }
+.sky-hx { translate: none; opacity: 1; }
