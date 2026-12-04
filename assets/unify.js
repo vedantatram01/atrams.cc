@@ -34,7 +34,7 @@
   function sync() {
     var dark = root.getAttribute("data-mode") === "dark";
     root.style.colorScheme = dark ? "dark" : "light";
-    if (meta) meta.setAttribute("content", dark ? "#0B0B0A" : "#FBFBFA");
+    if (meta) meta.setAttribute("content", dark ? "#120E24" : "#F8F6FB");
     if (btn) { btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode"); btn.removeAttribute("aria-pressed"); btn.setAttribute("title", dark ? "Light mode" : "Dark mode"); }
   }
   sync();
