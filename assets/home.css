@@ -416,23 +416,67 @@ html.still .dk { translate: none; }
 html.still .dk::after { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .deck { transform: none; } .dk { translate: none; } .dk::after { display: none; } }
 
-/* Hero illustration: layered scene with a canvas light layer (assets/med.js) */
-.med { --nx: 0; --ny: 0; --hv: 0; position: relative; aspect-ratio: 840 / 756; border-radius: 5px; overflow: hidden; isolation: isolate; background: #2B2350; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 28px 56px -20px rgba(11,11,10,.38); transform: perspective(1400px) rotateX(calc(var(--ny) * -2.2deg)) rotateY(calc(var(--nx) * 2.6deg)); }
-.med .m-in { position: absolute; inset: 0; scale: 1.035; }
+/* ---------- Full-bleed hero: the meditation scene is the stage ---------- */
+/* The hero is always dusk, in light and dark mode alike, so it sets its own ink */
+.sky { --fg: #FBF8FF; --soft: rgba(246,240,255,.88); --muted: rgba(236,226,255,.74); --line: rgba(255,255,255,.32); --bg: #17112F; --sy: 0;
+  position: relative; display: block; isolation: isolate; overflow: hidden; color: var(--fg); background: #2A2150;
+  margin-top: -64px; padding: 0; min-height: max(640px, min(100svh, 1000px)); }
+.sky-bg { position: absolute; inset: -40px; z-index: -3; translate: 0 calc(var(--sy) * .3px); }
+.sky-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(28px) saturate(1.1); scale: 1.08; }
+.sky-shade { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(90deg, rgba(23,17,47,.62) 0%, rgba(23,17,47,.38) 34%, rgba(23,17,47,0) 58%), linear-gradient(180deg, rgba(23,17,47,.35) 0, rgba(23,17,47,0) 140px); }
+.sky-hx { position: relative; z-index: 1; display: flex; align-items: center; min-height: inherit; padding-top: 64px; padding-bottom: 96px; translate: 0 calc(var(--sy) * -.12px); opacity: calc(1 - var(--sy) / 700); }
+.sky .hx { max-width: 640px; }
+.sky h1 { font-size: clamp(40px, 4.4vw, 68px); max-width: 11.5em; text-shadow: 0 2px 30px rgba(18,12,40,.35); }
+.sky .lede { max-width: 26em; color: var(--soft); text-shadow: 0 1px 18px rgba(18,12,40,.4); }
+.sky .btn-p { background: #FBF8FF; color: #17112F; }
+.sky .btn-p:hover { background: #fff; box-shadow: 0 0 0 4px rgba(255,214,150,.28), 0 0 32px rgba(255,190,110,.45); }
+.sky .btn-s { color: #FBF8FF; box-shadow: inset 0 0 0 1px rgba(255,255,255,.45); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); background: rgba(23,17,47,.18); }
+.sky .btn-s:hover { box-shadow: inset 0 0 0 1px rgba(255,255,255,.8); }
+.sky-fade { position: relative; z-index: 1; height: 90px; margin-top: -90px; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,0), var(--bg)); }
+.facts { margin-top: 40px; }
+
+/* The scene: layered sky, vortex, cloud banks, figure and a canvas light layer (assets/med.js) */
+.med { --nx: 0; --ny: 0; --hv: 0; position: absolute; z-index: -2; right: max(0px, calc(50% - 780px)); bottom: 18px; height: min(86%, 900px); aspect-ratio: 840 / 756; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 24%, #000 95%, transparent), linear-gradient(180deg, transparent 0, #000 16%, #000 93%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 24%, #000 95%, transparent), linear-gradient(180deg, transparent 0, #000 16%, #000 93%, transparent); mask-composite: intersect;
+  transform: perspective(1600px) rotateX(calc(var(--ny) * -1.4deg)) rotateY(calc(var(--nx) * 1.8deg)); translate: 0 calc(var(--sy) * .18px); }
+.med .m-in { position: absolute; inset: 0; scale: 1.04; }
 .med .m-in > * { position: absolute; display: block; max-width: none; pointer-events: none; user-select: none; }
-.med .m-bg { inset: 0; width: 100%; height: 100%; translate: calc(var(--nx) * -5px) calc(var(--ny) * -4px); }
-.med .m-sw { left: 16.667%; top: -10.979%; width: 41.667%; height: 46.296%; translate: calc(var(--nx) * -7px) calc(var(--ny) * -5px); animation: m-spin 220s linear infinite; }
-.med .m-cl { top: 11.111%; height: 66.402%; translate: calc(var(--nx) * -9px) calc(var(--ny) * -5px); }
+.med .m-bg { inset: 0; width: 100%; height: 100%; translate: calc(var(--nx) * -6px) calc(var(--ny) * -4px + var(--sy) * .05px); }
+.med .m-sw { left: 16.667%; top: -10.979%; width: 41.667%; height: 46.296%; translate: calc(var(--nx) * -8px) calc(var(--ny) * -5px + var(--sy) * .06px); animation: m-spin 220s linear infinite; }
+.med .m-cl { top: 11.111%; height: 66.402%; translate: calc(var(--nx) * -11px) calc(var(--ny) * -6px + var(--sy) * .07px); }
 .med .m-cl-l { left: 0; width: 30.476%; animation: m-drift 26s ease-in-out infinite alternate; }
 .med .m-cl-r { left: 70.714%; width: 29.286%; animation: m-drift 31s ease-in-out -9s infinite alternate-reverse; }
-.med .m-fg, .med .m-fx { inset: 0; width: 100%; height: 100%; translate: calc(var(--nx) * 4px) calc(var(--ny) * 3px - var(--hv) * 4px); }
+.med .m-fg, .med .m-fx { inset: 0; width: 100%; height: 100%; translate: calc(var(--nx) * 5px) calc(var(--ny) * 3px - var(--hv) * 5px); }
 .med .m-fg { transform-origin: 50% 96%; animation: m-breathe 5.6s ease-in-out infinite; }
 .med .m-fx { mix-blend-mode: screen; }
-.med::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); pointer-events: none; }
+.med { animation: m-in 1.4s var(--ease) both; }
+@keyframes m-in { from { opacity: 0; } }
 @keyframes m-spin { to { rotate: 360deg; } }
 @keyframes m-drift { from { transform: translateX(-7px); } to { transform: translateX(7px); } }
 @keyframes m-breathe { 0%, 100% { scale: 1; } 45% { scale: 1.007 1.011; } }
 html.still .med, html.still .med .m-in > * { animation-play-state: paused; }
 html.still .med { transform: none; }
-@media (max-width: 1023.98px) { .med { margin-top: 56px; max-width: 560px; width: 100%; justify-self: center; } }
-@media (prefers-reduced-motion: reduce) { .med, .med .m-in > * { animation: none !important; transform: none; translate: none !important; } .med .m-fx { display: none; } }
+
+/* Nav over the sky: clear bar, light ink, until the hero scrolls away */
+body:not(.m-open) .top.over::before { opacity: 0; }
+body:not(.m-open) .top.over { --fg: #FBF8FF; --soft: rgba(246,240,255,.88); --muted: rgba(236,226,255,.74); --line: rgba(255,255,255,.3); --bg: #17112F; color: var(--fg); box-shadow: none; }
+body:not(.m-open) .top.over .nav-ind { background: rgba(255,255,255,.12) !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2) !important; }
+.top::before { transition: opacity .3s var(--ease); }
+
+@media (max-width: 1023.98px) {
+  .sky { display: flex; flex-direction: column; min-height: 0; }
+  .sky-hx { order: 1; min-height: 0; padding-top: 128px; padding-bottom: 8px; }
+  .med { order: 2; position: relative; right: auto; bottom: auto; height: auto; width: 118%; margin: 0 -9%; align-self: center;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 20%, #000 94%, transparent); mask-image: linear-gradient(180deg, transparent 0, #000 20%, #000 94%, transparent); }
+  .sky-shade { background: linear-gradient(180deg, rgba(23,17,47,.55) 0, rgba(23,17,47,.25) 50%, rgba(23,17,47,0) 70%); }
+}
+@media (max-width: 720px) { .sky-hx { padding-top: 112px; } .med { width: 128%; margin: -8px -14% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .med, .med .m-in > * { animation: none !important; transform: none; translate: none !important; }
+  .med .m-fx { display: none; }
+  .sky-bg, .sky-hx { translate: none !important; opacity: 1 !important; }
+}
+.sky-hx { pointer-events: none; }
+.sky-hx .hx { pointer-events: auto; }

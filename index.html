@@ -21,15 +21,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/d/th-tv.webp?v=202611282339">
-<link rel="stylesheet" href="assets/home.css?v=202612041756">
+<link rel="preload" as="image" href="assets/hero/fg.webp?v=3">
+<link rel="stylesheet" href="assets/home.css?v=202612041804">
 <script>(function(){var m;try{m=localStorage.getItem("io-mode")}catch(e){}document.documentElement.setAttribute("data-mode",m||"dark")})();</script>
 <meta name="theme-color" content="#0B0B0A">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top" id="topbar">
+<header class="top over" id="topbar">
   <nav class="wrap" aria-label="Main">
     <a class="name" href="#top" aria-label="Vedant Atram, home"><svg class="mk" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><rect x="0" y="0" width="16" height="96"/><polygon points="22,92 22,70 74,18 74,40"/><rect x="80" y="0" width="16" height="96"/><rect x="44" y="58" width="30" height="16"/></svg><span>Vedant Atram</span></a>
     <div class="links">
@@ -49,9 +49,18 @@
 </header>
 
 <main id="main">
-  <div class="wrap">
-
-    <section class="hero" id="top" aria-labelledby="hero-h">
+  <section class="hero sky" id="top" aria-labelledby="hero-h">
+    <div class="sky-bg" aria-hidden="true"><img src="assets/hero/bg.webp?v=3" alt="" width="840" height="756"></div>
+    <div class="med" id="med" role="img" aria-label="Illustration of Vedant meditating on a rock above still water, his Dalmatian beside him and a glowing lightbulb at his chest"><div class="m-in">
+      <img class="m-bg" src="assets/hero/bg.webp?v=3" alt="" width="840" height="756" fetchpriority="high">
+      <img class="m-sw" src="assets/hero/swirl.webp?v=3" alt="" width="350" height="350">
+      <img class="m-cl m-cl-l" src="assets/hero/cl-l.webp?v=3" alt="" width="256" height="502">
+      <img class="m-cl m-cl-r" src="assets/hero/cl-r.webp?v=3" alt="" width="246" height="502">
+      <img class="m-fg" src="assets/hero/fg.webp?v=3" alt="" width="840" height="756" fetchpriority="high">
+      <canvas class="m-fx" aria-hidden="true"></canvas>
+    </div></div>
+    <div class="sky-shade" aria-hidden="true"></div>
+    <div class="wrap sky-hx">
       <div class="hx">
       <h1 id="hero-h" class="in d1">I’m Vedant, a product designer and UX researcher <span class="dim">building data&#8209;driven, system&#8209;level and AI&#8209;native products.</span></h1>
       <p class="lede in d2">I design for the people who use a product and the teams who run it. Currently at Intuit, working across TurboTax and QuickBooks.</p>
@@ -60,21 +69,18 @@
         <a class="btn btn-s" href="Vedant-Atram-Resume.pdf">Resume <span class="arr" aria-hidden="true">↗</span></a>
       </div>
       </div>
-      <div class="med in d3" id="med" role="img" aria-label="Illustration of Vedant meditating on a rock above still water, his Dalmatian beside him and a glowing lightbulb at his chest"><div class="m-in">
-        <img class="m-bg" src="assets/hero/bg.webp?v=2" alt="" width="840" height="756" fetchpriority="high">
-        <img class="m-sw" src="assets/hero/swirl.webp?v=2" alt="" width="350" height="350">
-        <img class="m-cl m-cl-l" src="assets/hero/cl-l.webp?v=2" alt="" width="256" height="502">
-        <img class="m-cl m-cl-r" src="assets/hero/cl-r.webp?v=2" alt="" width="246" height="502">
-        <img class="m-fg" src="assets/hero/fg.webp?v=2" alt="" width="840" height="756" fetchpriority="high">
-        <canvas class="m-fx" aria-hidden="true"></canvas>
-      </div></div>
-      <ul class="facts in d4" aria-label="At a glance">
-        <li><b>Product Designer, Intuit</b>2026 to now</li>
-        <li><b>UI/UX Designer, Hexaware</b>2020 to 2024</li>
-        <li><b>M.S. Human-Computer Interaction</b>DePaul University, 2026</li>
-        <li><b>Chicago, open to work</b>SaaS, healthcare, edtech, fintech</li>
-      </ul>
-    </section>
+    </div>
+  </section>
+  <div class="sky-fade" aria-hidden="true"></div>
+
+  <div class="wrap">
+
+    <ul class="facts" aria-label="At a glance">
+      <li><b>Product Designer, Intuit</b>2026 to now</li>
+      <li><b>UI/UX Designer, Hexaware</b>2020 to 2024</li>
+      <li><b>M.S. Human-Computer Interaction</b>DePaul University, 2026</li>
+      <li><b>Chicago, open to work</b>SaaS, healthcare, edtech, fintech</li>
+    </ul>
 
     <div class="band"><button type="button" class="still-btn" id="still" aria-pressed="false"><svg class="i-pause" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><rect x="3.5" y="3" width="3" height="10" rx=".8"/><rect x="9.5" y="3" width="3" height="10" rx=".8"/></svg><svg class="i-play" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M4.5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.4 2.7a.6.6 0 0 0-.9.5z"/></svg><span class="vh">Pause animations</span></button><div class="mq" aria-hidden="true"><span>SaaS</span><span>Healthcare</span><span>EdTech</span><span>Fintech</span><span>B2B</span><span>B2C</span><span>Enterprise</span><span>AI-native</span><span>SaaS</span><span>Healthcare</span><span>EdTech</span><span>Fintech</span><span>B2B</span><span>B2C</span><span>Enterprise</span><span>AI-native</span></div></div>
 
@@ -230,7 +236,7 @@
   if(!reduce&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){var v=x.target;if(x.isIntersecting){v.preload='auto';var r=v.play();r&&r.catch&&r.catch(function(){});}else v.pause();});},{rootMargin:'200px'});document.querySelectorAll('video.vid').forEach(function(v){v.muted=true;io.observe(v);});}
 })();
 </script>
-<script src="assets/med.js?v=202612041756" defer></script>
-<script src="assets/unify.js?v=202612041756" defer></script>
+<script src="assets/med.js?v=202612041804" defer></script>
+<script src="assets/unify.js?v=202612041804" defer></script>
 </body>
 </html>

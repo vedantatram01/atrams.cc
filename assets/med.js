@@ -6,6 +6,11 @@
   var el=document.getElementById('med'); if(!el) return;
   var root=document.documentElement;
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sky=el.closest('.sky'), bar=document.getElementById('topbar');
+  /* Nav sits clear over the sky until the hero has scrolled under it; the scene drifts by depth as it leaves */
+  if(sky){var sq=0;function onScroll(){sq=0;var r=sky.getBoundingClientRect();if(bar)bar.classList.toggle('over',r.bottom>72);
+      if(!reduce&&!root.classList.contains('still')){var y=Math.max(0,Math.min(-r.top,r.height));sky.style.setProperty('--sy',y.toFixed(1));}}
+    addEventListener('scroll',function(){if(!sq)sq=requestAnimationFrame(onScroll);},{passive:true});addEventListener('resize',onScroll);onScroll();}
   if(reduce) return;
   var cv=el.querySelector('.m-fx'), cx=cv.getContext('2d');
   var W=840, H=756, BX=413, BY=432;
