@@ -82,3 +82,51 @@ html:root:root body .still-btn { border-radius: 5px; }
   html:root:root body :is(.btn-p, .btn-s, .contact .mail, .u-mail, .contact .copy, .u-copy) { padding: 0 18px !important; }
   html:root:root body :is(.contact .mail, .u-mail) { font-size: 14px !important; }
 }
+
+/* ---------- Hero content: name first, role second, two clear actions ---------- */
+.sky h1 { display: grid; justify-items: center; gap: 14px; max-width: none; }
+.sky h1 .h-name { display: block; font-size: clamp(52px, 7.2vw, 104px); line-height: .95; letter-spacing: -.055em; font-weight: 600; }
+.sky h1 .h-role { display: block; max-width: 22em; font-size: clamp(18px, 1.9vw, 26px); line-height: 1.3; letter-spacing: -.02em; font-weight: 500; text-wrap: balance; }
+.sky h1 .h-role .dim { color: var(--soft); }
+.sky-hx { padding-top: 96px; }
+/* the name: lit from inside, a light sweep passes through on load and when you hover the headline */
+.h-glow { position: relative; display: inline-block; color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(100deg, var(--fg) 0%, var(--fg) 38%, #FFE2B8 47%, #FFFFFF 50%, #D9CCFF 53%, var(--fg) 62%, var(--fg) 100%);
+  background-size: 260% 100%; background-position: 100% 0; animation: hsweep 2.4s cubic-bezier(.4,0,.2,1) .5s both; }
+.h-glow.sweep { animation: hsweep 1.6s cubic-bezier(.4,0,.2,1) both; }
+@keyframes hsweep { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+:root:not([data-mode="dark"]) .h-glow { background-image: linear-gradient(100deg, var(--fg) 0%, var(--fg) 38%, #7A5CFF 46%, #FF9F5A 50%, #7A5CFF 54%, var(--fg) 62%, var(--fg) 100%); }
+
+/* actions */
+html:root:root body .sky .ctas { gap: 12px; margin-top: 32px; }
+html:root:root body .sky .btn { position: relative; overflow: hidden; isolation: isolate; height: 52px !important; padding: 0 24px !important; border-radius: 5px !important;
+  translate: var(--mx, 0px) var(--my, 0px); transition: translate .35s cubic-bezier(.2,.7,.1,1), background-color .2s, box-shadow .25s !important; }
+html:root:root body .sky .btn .bi { transition: transform .35s cubic-bezier(.2,.7,.1,1); }
+html:root:root body .sky .btn-p:hover .bi-down { transform: translateY(3px); }
+html:root:root body .sky .btn-s:hover .bi-out { transform: translate(2px,-2px); }
+/* a soft light follows the pointer inside each button */
+html:root:root body .sky .btn::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .25s;
+  background: radial-gradient(120px circle at var(--gx, 50%) var(--gy, 50%), rgba(255,255,255,.45), transparent 60%); }
+html:root:root body .sky .btn:hover::after { opacity: 1; }
+/* primary: a sheen passes every few seconds */
+html:root:root body .sky .btn-p::before { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; z-index: -1; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent); animation: bsheen 4.5s ease-in-out 2.4s infinite; }
+@keyframes bsheen { 0% { left: -60%; } 30%, 100% { left: 130%; } }
+.tag-pdf { padding: 3px 6px; border-radius: 4px; font-size: 11px; font-weight: 600; letter-spacing: .04em; line-height: 1; background: color-mix(in srgb, currentColor 14%, transparent); }
+
+/* shooting stars */
+.shoot { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.shoot i { position: absolute; width: var(--len, 160px); height: 2px; border-radius: 2px; transform-origin: 0 50%; rotate: 24deg;
+  background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,236,214,.9) 85%, #FFF); filter: drop-shadow(0 0 6px rgba(255,214,170,.9));
+  animation: shoot var(--dur, 1.1s) cubic-bezier(.3,.1,.3,1) forwards; }
+@keyframes shoot { 0% { opacity: 0; transform: translateX(-40px) scaleX(.2); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateX(260px) scaleX(1); } }
+:root:not([data-mode="dark"]) .shoot i { background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.95) 85%, #FFF); filter: drop-shadow(0 0 6px rgba(255,170,110,.8)); }
+
+html.still .h-glow, html.still .sky .btn-p::before { animation-play-state: paused !important; }
+@media (max-width: 720px) {
+  .sky h1 .h-name { font-size: clamp(44px, 13vw, 64px); }
+  .sky h1 .h-role { font-size: 17px; }
+  html:root:root body .sky .btn { height: 48px !important; padding: 0 18px !important; }
+}
+@media (prefers-reduced-motion: reduce) { .h-glow { animation: none; background-position: 0 0; } html:root:root body .sky .btn-p::before { display: none; } }
+@media (min-width: 1024px) { .stage .sb { height: min(68%, 720px); } .sky { min-height: max(760px, min(100svh, 1060px)); } }
