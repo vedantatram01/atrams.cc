@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Fresh palette + one button system, loaded last on every page.
+   Palette: clear lavender paper by day, deep indigo night; violet is the
+   accent, amber stays for light and glow (orb, rings, progress).
+   Buttons: Primary (filled) / Secondary (outline), 48px, 15px/500, 5px corners;
+   Small (nav Resume) 36px with the same type. Same in both modes.
+   ========================================================================== */
+
+/* ---------- Palette ---------- */
+:root, :root:not([data-mode="dark"]) {
+  --fr-bg: #FAF8FF; --fr-fg: #17122F; --fr-soft: #3E3760; --fr-muted: #6B6488; --fr-line: #E6E0F4; --fr-surface: #F2EEFC;
+  --fr-acc: #5B3FD6; --fr-acc-h: #4A30BF; --fr-acc-ink: #FFFFFF; --fr-acc-text: #5B3FD6;
+  --fr-glow: #FF9F5A;
+}
+:root[data-mode="dark"] {
+  --fr-bg: #0E0A20; --fr-fg: #F3F0FC; --fr-soft: #CBC4E4; --fr-muted: #9D95BE; --fr-line: #262042; --fr-surface: #171231;
+  --fr-acc: #C3B2FF; --fr-acc-h: #D6CAFF; --fr-acc-ink: #120D2A; --fr-acc-text: #C3B2FF;
+  --fr-glow: #FFB46E;
+}
+/* homepage tokens */
+:root { --bg: var(--fr-bg); --fg: var(--fr-fg); --soft: var(--fr-soft); --muted: var(--fr-muted); --line: var(--fr-line); --surface: var(--fr-surface); --accent: var(--fr-acc-text); }
+/* inner-page tokens */
+html:root { --text: var(--fr-fg); --mat: var(--fr-surface); --pri-d: var(--fr-acc-text);
+  --u-bg: var(--fr-bg); --u-fg: var(--fr-fg); --u-soft: var(--fr-soft); --u-muted: var(--fr-muted); --u-line: var(--fr-line); --u-surface: var(--fr-surface); --u-acc: var(--fr-acc-text); }
+html:root:root body { background-color: var(--fr-bg); }
+::selection { background: var(--fr-acc) !important; color: var(--fr-acc-ink) !important; }
+html:root:root body :focus-visible { outline-color: var(--fr-acc) !important; }
+
+/* Night bands (skills, contact) stay deep indigo in both modes, with a lilac accent */
+.inv, :root[data-mode="dark"] .inv { --bg: #F3F0FC; --fg: #17122F; --accent: #C3B2FF; }
+.u-contact, :root[data-mode="dark"] .u-contact { --u-bg: #F3F0FC; --u-fg: #17122F; --u-acc: #C3B2FF; background: #17122F; }
+.contact.inv .big .dim, .u-contact .u-acc { color: #C3B2FF !important; }
+:root:not([data-mode="dark"]) .sh h2 .cnt, .sh h2 .cnt { background: var(--fr-acc); color: var(--fr-acc-ink); box-shadow: 0 0 16px color-mix(in srgb, var(--fr-acc) 45%, transparent); }
+#skills .col .no { background: #C3B2FF; color: #17122F; box-shadow: 0 0 18px rgba(195,178,255,.45); }
+#skills .col::before { background: linear-gradient(90deg, #C3B2FF, rgba(195,178,255,.15)); box-shadow: 0 0 10px rgba(195,178,255,.5); }
+.cap .no, #work .card .cap .no { color: var(--fr-acc-text); }
+#work .card:hover .cap .no { text-shadow: 0 0 14px color-mix(in srgb, var(--fr-acc) 70%, transparent); }
+#work .card:hover .media { box-shadow: 0 0 0 1px color-mix(in srgb, var(--fr-acc) 60%, transparent), 0 30px 70px -30px color-mix(in srgb, var(--fr-acc) 45%, transparent); }
+#work .card .media::after { background: radial-gradient(70% 60% at 50% 110%, color-mix(in srgb, var(--fr-acc) 26%, transparent), transparent 70%); }
+.posts a::before { background: linear-gradient(90deg, color-mix(in srgb, var(--fr-acc) 12%, transparent), transparent 70%); }
+.posts a:hover .arr { color: var(--fr-acc-text); }
+
+/* ---------- Buttons ---------- */
+html:root:root body :is(.btn-p, .btn-primary, a.btn-primary, .contact .mail, .u-mail, .btn-s, .btn-quiet, .contact .copy, .u-copy) {
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 8px;
+  height: 48px !important; min-height: 48px; padding: 0 22px !important; border: 0 !important; border-radius: 5px !important;
+  font-family: inherit !important; font-size: 15px !important; font-weight: 500 !important; line-height: 1 !important; letter-spacing: -.01em !important; text-decoration: none !important; white-space: nowrap; cursor: pointer;
+  transition: background-color .2s, color .2s, box-shadow .25s, transform .15s cubic-bezier(.2,.7,.1,1) !important;
+}
+html:root:root body :is(.btn-p, .btn-primary, a.btn-primary, .contact .mail, .u-mail, .btn-s, .btn-quiet, .contact .copy, .u-copy):active { transform: translateY(1px); }
+html:root:root body :is(.btn-p, .btn-primary, a.btn-primary, .contact .mail, .u-mail) .ln { background: none !important; }
+
+/* Primary: filled with the accent */
+html:root:root body :is(.btn-p, .btn-primary, a.btn-primary) { background: var(--fr-acc) !important; color: var(--fr-acc-ink) !important; box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--fr-acc) 70%, transparent) !important; }
+html:root:root body :is(.btn-p, .btn-primary, a.btn-primary):hover { background: var(--fr-acc-h) !important; box-shadow: 0 0 0 4px color-mix(in srgb, var(--fr-acc) 22%, transparent), 0 12px 28px -12px color-mix(in srgb, var(--fr-acc) 80%, transparent) !important; }
+/* the contact bands are always night: lilac fill, dark ink */
+html:root:root body :is(.contact .mail, .u-mail) { background: #C3B2FF !important; color: #120D2A !important; box-shadow: 0 8px 24px -10px rgba(195,178,255,.6) !important; }
+html:root:root body :is(.contact .mail, .u-mail):hover { background: #D6CAFF !important; box-shadow: 0 0 0 4px rgba(195,178,255,.25), 0 0 36px rgba(195,178,255,.35) !important; }
+html:root:root body :is(.contact .mail, .u-mail) :is(.arr, span:not(.ln)) { color: inherit !important; }
+
+/* Secondary: outline in the current ink */
+html:root:root body :is(.btn-s, .btn-quiet) { background: transparent !important; color: var(--fr-fg) !important; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fr-fg) 28%, transparent) !important; }
+html:root:root body :is(.btn-s, .btn-quiet):hover { background: color-mix(in srgb, var(--fr-fg) 7%, transparent) !important; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fr-fg) 60%, transparent) !important; }
+html:root:root body :is(.contact .copy, .u-copy) { background: transparent !important; color: #F3F0FC !important; box-shadow: inset 0 0 0 1.5px rgba(243,240,252,.32) !important; }
+html:root:root body :is(.contact .copy, .u-copy):hover { background: rgba(243,240,252,.08) !important; box-shadow: inset 0 0 0 1.5px rgba(243,240,252,.7) !important; }
+html:root:root body :is(.contact .copy, .u-copy).ok { color: #7EE8A8 !important; }
+
+/* Hero sky: ink follows the sky, not the page */
+html:root:root body .sky .btn-s { color: var(--fg) !important; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fg) 40%, transparent) !important; }
+html:root:root body .sky .btn-s:hover { background: color-mix(in srgb, var(--fg) 10%, transparent) !important; box-shadow: inset 0 0 0 1.5px var(--fg) !important; }
+
+/* Small: nav Resume, same type, 36px */
+html:root:root body :is(.top .links .nav-cta, .nav .nav-r > .pill.nav-cta, .nav .menu .pill.nav-cta) { height: 36px !important; padding: 0 14px !important; border-radius: 5px !important; font-family: inherit !important; font-size: 14px !important; font-weight: 500 !important; line-height: 1 !important; background: transparent !important; color: var(--fg, var(--fr-fg)) !important; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--fg, var(--fr-fg)) 28%, transparent) !important; }
+html:root:root body :is(.top .links .nav-cta, .nav .nav-r > .pill.nav-cta, .nav .menu .pill.nav-cta):hover { background: var(--fr-acc) !important; color: var(--fr-acc-ink) !important; box-shadow: none !important; }
+html:root:root body .top.over:not(.scrolled) .links .nav-cta:hover { background: var(--fg) !important; color: var(--bg) !important; }
+
+/* Back to top and pause: same 44px square, same outline */
+html:root:root body .u-top { width: 44px; height: 44px; border-radius: 5px; background: var(--fr-fg) !important; color: var(--fr-bg) !important; }
+html:root:root body .still-btn { border-radius: 5px; }
+
+@media (max-width: 480px) {
+  html:root:root body :is(.btn-p, .btn-s, .contact .mail, .u-mail, .contact .copy, .u-copy) { padding: 0 18px !important; }
+  html:root:root body :is(.contact .mail, .u-mail) { font-size: 14px !important; }
+}
