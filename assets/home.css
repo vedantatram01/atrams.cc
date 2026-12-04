@@ -399,3 +399,19 @@ html.mode-fade, html.mode-fade *, html.mode-fade *::before, html.mode-fade *::af
 }
 @media (max-width: 767.98px) { .nav-c { display: none; } }
 @media (min-width: 768px) { .top .links { position: static !important; } .top .links .nav-cta { width: 94px; justify-content: center; } }
+
+/* Hero deck reacts to the pointer: the stack tilts as one object, layers shift by depth,
+   and a soft light follows the cursor across the front card. Fine pointers only; off when paused or with reduced motion. */
+.deck { --tx: 0; --ty: 0; --px: 0; --py: 0; transform: perspective(1600px) rotateX(calc(var(--ty) * -5deg)) rotateY(calc(var(--tx) * 6deg)); }
+.dk { --dz: 0; translate: calc(var(--px) * var(--dz) * 1px) calc(var(--py) * var(--dz) * 1px); }
+.dk[data-p="0"] { --dz: 14; }
+.dk[data-p="1"] { --dz: 8; }
+.dk[data-p="2"] { --dz: 4; }
+.dk .tag { z-index: 1; }
+.dk::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.22), rgba(255,255,255,0) 55%); transition: opacity .5s var(--ease); }
+.deck.live .dk[data-p="0"]::after { opacity: 1; }
+:root[data-mode="dark"] .dk::after { background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 0%), rgba(255,255,255,.12), rgba(255,255,255,0) 55%); }
+html.still .deck { transform: none; }
+html.still .dk { translate: none; }
+html.still .dk::after { opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .deck { transform: none; } .dk { translate: none; } .dk::after { display: none; } }

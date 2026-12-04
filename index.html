@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/d/th-tv.webp?v=202611282339">
-<link rel="stylesheet" href="assets/home.css?v=202612032036">
+<link rel="stylesheet" href="assets/home.css?v=202612041652">
 <script>(function(){var m;try{m=localStorage.getItem("io-mode")}catch(e){}document.documentElement.setAttribute("data-mode",m||"dark")})();</script>
 <meta name="theme-color" content="#0B0B0A">
 </head>
@@ -198,6 +198,20 @@
     deck.addEventListener('pointerenter',function(){paused=true;deck.classList.add('fan')});
     deck.addEventListener('pointerleave',function(){paused=false;deck.classList.remove('fan')});
     deck.addEventListener('focusin',function(){paused=true});deck.addEventListener('focusout',function(){paused=false});
+    var hero=deck.closest('.hero');
+    if(hero&&!reduce&&matchMedia('(hover: hover) and (pointer: fine)').matches){
+      var gx=0,gy=0,vx=0,vy=0,fr=0,ex=null,ey=null;
+      function tick(){vx+=(gx-vx)*.09;vy+=(gy-vy)*.09;
+        deck.style.setProperty('--tx',vx.toFixed(4));deck.style.setProperty('--ty',vy.toFixed(4));
+        deck.style.setProperty('--px',vx.toFixed(4));deck.style.setProperty('--py',vy.toFixed(4));
+        var f=deck.querySelector('.dk[data-p="0"]');
+        if(f&&ex!==null){var r=f.getBoundingClientRect();f.style.setProperty('--mx',((ex-r.left)/r.width*100).toFixed(1)+'%');f.style.setProperty('--my',((ey-r.top)/r.height*100).toFixed(1)+'%');}
+        fr=(Math.abs(gx-vx)>.001||Math.abs(gy-vy)>.001)?requestAnimationFrame(tick):0;}
+      function kick(){if(!fr)fr=requestAnimationFrame(tick);}
+      hero.addEventListener('pointermove',function(e){if(root.classList.contains('still'))return;var r=deck.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+        gx=Math.max(-1,Math.min(1,(e.clientX-cx)/(r.width*.9)));gy=Math.max(-1,Math.min(1,(e.clientY-cy)/(r.height*.9)));ex=e.clientX;ey=e.clientY;deck.classList.add('live');kick();});
+      hero.addEventListener('pointerleave',function(){gx=0;gy=0;deck.classList.remove('live');kick();});
+    }
   }
   var cur=document.getElementById('cur');
   if(cur&&matchMedia('(hover: hover) and (pointer: fine)').matches&&!reduce){
@@ -213,6 +227,6 @@
   if(!reduce&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){var v=x.target;if(x.isIntersecting){v.preload='auto';var r=v.play();r&&r.catch&&r.catch(function(){});}else v.pause();});},{rootMargin:'200px'});document.querySelectorAll('video.vid').forEach(function(v){v.muted=true;io.observe(v);});}
 })();
 </script>
-<script src="assets/unify.js?v=202612032036" defer></script>
+<script src="assets/unify.js?v=202612041652" defer></script>
 </body>
 </html>
