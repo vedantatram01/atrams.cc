@@ -180,3 +180,6 @@ html:root:root body .nav .logo .lw span { font-weight: 600 !important; }
   :root:not([data-mode="dark"]) .sky { background: linear-gradient(180deg, #EEDFED 0%, #E2D3EC 30%, #B9AAD8 60%, #8F84BA 100%); }
   :root[data-mode="dark"] .sky { background: #1F1844; }
 }
+.stage .m-rb { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; }
+:root:not([data-mode="dark"]) .stage .m-rb { mix-blend-mode: normal; }
+.stage .m-fx { mix-blend-mode: normal; }
