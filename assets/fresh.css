@@ -243,3 +243,7 @@ html:root:root body :is(.top .links .nav-cta, .nav .nav-r > .pill.nav-cta, .nav 
 .stage .ob-phone-b{ width: 12%; left: 124%; top: 0%; }
 @media (max-width: 1279.98px) { .stage .ob-data { left: 102%; top: 52%; } .stage .ob-laptop { left: -34%; } }
 @media (max-width: 1023.98px) { .stage .ob-phone-a { left: 2%; top: 2%; width: 14%; } .stage .ob-watch { left: 84%; top: 0; width: 12%; } }
+
+/* ---------- Logo: the wordmark alone ---------- */
+html:root:root body :is(.top .name, .nav .logo) .wm { font-size: 15px !important; font-weight: 700 !important; letter-spacing: .22em !important; line-height: 1 !important; color: var(--fg, var(--text)) !important; transition: letter-spacing .4s cubic-bezier(.2,.7,.1,1), color .2s; }
+html:root:root body :is(.top .name, .nav .logo):hover .wm { letter-spacing: .28em !important; }
