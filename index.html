@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/d/th-tv.webp?v=202611282339">
-<link rel="stylesheet" href="assets/home.css?v=202612041652">
+<link rel="stylesheet" href="assets/home.css?v=202612041756">
 <script>(function(){var m;try{m=localStorage.getItem("io-mode")}catch(e){}document.documentElement.setAttribute("data-mode",m||"dark")})();</script>
 <meta name="theme-color" content="#0B0B0A">
 </head>
@@ -60,11 +60,14 @@
         <a class="btn btn-s" href="Vedant-Atram-Resume.pdf">Resume <span class="arr" aria-hidden="true">↗</span></a>
       </div>
       </div>
-      <div class="deck in d3" id="deck" aria-label="Recent case studies">
-        <a class="dk" href="treevah.html" data-p="0"><img src="assets/d/th-tv.webp?v=202611282339" alt="" width="1280" height="800"><span class="tag"><b>Treevah</b> AI file manager</span></a>
-        <a class="dk" href="wearable-health.html" data-p="1"><img src="assets/d/th-wh.webp?v=202611282339" alt="" width="1280" height="800"><span class="tag"><b>Wearable Health</b> Health wearables</span></a>
-        <a class="dk" href="national-parks.html" data-p="2"><img src="assets/d/th-np.webp?v=202611282339" alt="" width="1280" height="800"><span class="tag"><b>NPS.gov</b> Information architecture</span></a>
-      </div>
+      <div class="med in d3" id="med" role="img" aria-label="Illustration of Vedant meditating on a rock above still water, his Dalmatian beside him and a glowing lightbulb at his chest"><div class="m-in">
+        <img class="m-bg" src="assets/hero/bg.webp?v=2" alt="" width="840" height="756" fetchpriority="high">
+        <img class="m-sw" src="assets/hero/swirl.webp?v=2" alt="" width="350" height="350">
+        <img class="m-cl m-cl-l" src="assets/hero/cl-l.webp?v=2" alt="" width="256" height="502">
+        <img class="m-cl m-cl-r" src="assets/hero/cl-r.webp?v=2" alt="" width="246" height="502">
+        <img class="m-fg" src="assets/hero/fg.webp?v=2" alt="" width="840" height="756" fetchpriority="high">
+        <canvas class="m-fx" aria-hidden="true"></canvas>
+      </div></div>
       <ul class="facts in d4" aria-label="At a glance">
         <li><b>Product Designer, Intuit</b>2026 to now</li>
         <li><b>UI/UX Designer, Hexaware</b>2020 to 2024</li>
@@ -227,6 +230,7 @@
   if(!reduce&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){var v=x.target;if(x.isIntersecting){v.preload='auto';var r=v.play();r&&r.catch&&r.catch(function(){});}else v.pause();});},{rootMargin:'200px'});document.querySelectorAll('video.vid').forEach(function(v){v.muted=true;io.observe(v);});}
 })();
 </script>
-<script src="assets/unify.js?v=202612041652" defer></script>
+<script src="assets/med.js?v=202612041756" defer></script>
+<script src="assets/unify.js?v=202612041756" defer></script>
 </body>
 </html>

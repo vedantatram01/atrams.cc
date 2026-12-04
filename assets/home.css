@@ -415,3 +415,24 @@ html.still .deck { transform: none; }
 html.still .dk { translate: none; }
 html.still .dk::after { opacity: 0; }
 @media (prefers-reduced-motion: reduce) { .deck { transform: none; } .dk { translate: none; } .dk::after { display: none; } }
+
+/* Hero illustration: layered scene with a canvas light layer (assets/med.js) */
+.med { --nx: 0; --ny: 0; --hv: 0; position: relative; aspect-ratio: 840 / 756; border-radius: 5px; overflow: hidden; isolation: isolate; background: #2B2350; box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 28px 56px -20px rgba(11,11,10,.38); transform: perspective(1400px) rotateX(calc(var(--ny) * -2.2deg)) rotateY(calc(var(--nx) * 2.6deg)); }
+.med .m-in { position: absolute; inset: 0; scale: 1.035; }
+.med .m-in > * { position: absolute; display: block; max-width: none; pointer-events: none; user-select: none; }
+.med .m-bg { inset: 0; width: 100%; height: 100%; translate: calc(var(--nx) * -5px) calc(var(--ny) * -4px); }
+.med .m-sw { left: 16.667%; top: -10.979%; width: 41.667%; height: 46.296%; translate: calc(var(--nx) * -7px) calc(var(--ny) * -5px); animation: m-spin 220s linear infinite; }
+.med .m-cl { top: 11.111%; height: 66.402%; translate: calc(var(--nx) * -9px) calc(var(--ny) * -5px); }
+.med .m-cl-l { left: 0; width: 30.476%; animation: m-drift 26s ease-in-out infinite alternate; }
+.med .m-cl-r { left: 70.714%; width: 29.286%; animation: m-drift 31s ease-in-out -9s infinite alternate-reverse; }
+.med .m-fg, .med .m-fx { inset: 0; width: 100%; height: 100%; translate: calc(var(--nx) * 4px) calc(var(--ny) * 3px - var(--hv) * 4px); }
+.med .m-fg { transform-origin: 50% 96%; animation: m-breathe 5.6s ease-in-out infinite; }
+.med .m-fx { mix-blend-mode: screen; }
+.med::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); pointer-events: none; }
+@keyframes m-spin { to { rotate: 360deg; } }
+@keyframes m-drift { from { transform: translateX(-7px); } to { transform: translateX(7px); } }
+@keyframes m-breathe { 0%, 100% { scale: 1; } 45% { scale: 1.007 1.011; } }
+html.still .med, html.still .med .m-in > * { animation-play-state: paused; }
+html.still .med { transform: none; }
+@media (max-width: 1023.98px) { .med { margin-top: 56px; max-width: 560px; width: 100%; justify-self: center; } }
+@media (prefers-reduced-motion: reduce) { .med, .med .m-in > * { animation: none !important; transform: none; translate: none !important; } .med .m-fx { display: none; } }
