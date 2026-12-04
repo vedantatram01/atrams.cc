@@ -28,7 +28,7 @@
     });
   }
   var titles = [].slice.call(document.querySelectorAll('.sh h2, .contact .big'));
-  var staged = [].slice.call(document.querySelectorAll('#work .card, #skills .col, #writing .posts li, .contact .mailrow, .facts li'));
+  var staged = [].slice.call(document.querySelectorAll('#work .card, #skills .col, #writing .posts li, .contact .mailrow, .stats .st'));
   if (!reduce && 'IntersectionObserver' in window) {
     titles.forEach(splitWords);
     root.classList.add('fx');
@@ -37,11 +37,15 @@
     }, { rootMargin: '0px 0px -12% 0px' });
     titles.concat(staged).forEach(function (el) { io.observe(el); });
     // a small stagger inside each group
-    [['#work .card'], ['#skills .col'], ['#writing .posts li'], ['.facts li']].forEach(function (g) {
+    [['#work .card'], ['#skills .col'], ['#writing .posts li'], ['.stats .st']].forEach(function (g) {
       [].slice.call(document.querySelectorAll(g[0])).forEach(function (el, k) { el.style.setProperty('--k', k % 3); });
     });
   }
 
+  var cu=document.querySelector('.cnt-up');
+  if(cu&&!reduce&&'IntersectionObserver' in window){var to=+cu.dataset.to,done=false;cu.textContent='0';
+    new IntersectionObserver(function(es,ob){if(!es[0].isIntersecting||done)return;done=true;ob.disconnect();var t0=performance.now();
+      (function step(t){var p=Math.min(1,(t-t0)/1100),e=1-Math.pow(1-p,3);cu.textContent=Math.round(e*to);if(p<1)requestAnimationFrame(step);})(t0);}).observe(cu);}
   /* ---------- 2. Reading progress and a band that feels the scroll ---------- */
   var bar = document.createElement('div'); bar.className = 'prog'; bar.setAttribute('aria-hidden', 'true'); document.body.appendChild(bar);
   var mq = document.querySelector('.mq'), mqAnim = null, lastY = scrollY, vel = 0, ticking = 0;

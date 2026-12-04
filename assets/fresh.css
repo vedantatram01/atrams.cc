@@ -247,3 +247,45 @@ html:root:root body :is(.top .links .nav-cta, .nav .nav-r > .pill.nav-cta, .nav 
 /* ---------- Logo: the wordmark alone ---------- */
 html:root:root body :is(.top .name, .nav .logo) .wm { font-size: 15px !important; font-weight: 700 !important; letter-spacing: .22em !important; line-height: 1 !important; color: var(--fg, var(--text)) !important; transition: letter-spacing .4s cubic-bezier(.2,.7,.1,1), color .2s; }
 html:root:root body :is(.top .name, .nav .logo):hover .wm { letter-spacing: .28em !important; }
+
+/* ---------- Experience, up front ---------- */
+.proof { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 12px; margin-top: 26px; font-size: 14px; font-weight: 500; letter-spacing: .01em; color: var(--fg); pointer-events: auto; }
+.proof .pf-n { display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: 14px; font-weight: 600; color: var(--fg); background: color-mix(in srgb, var(--fg) 10%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 22%, transparent); }
+.proof .pf-d { width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .5; }
+
+.stats { display: grid; grid-template-columns: 1.15fr repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 56px; padding: 0; list-style: none; }
+.st { position: relative; display: grid; align-content: start; gap: 6px; min-height: 148px; padding: 20px; border-radius: 5px; background: var(--fr-surface); box-shadow: inset 0 0 0 1px var(--fr-line); transition: transform .35s cubic-bezier(.2,.7,.1,1), box-shadow .35s; }
+.st:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fr-acc) 45%, transparent), 0 18px 40px -24px color-mix(in srgb, var(--fr-acc) 60%, transparent); }
+.st-k { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--fr-acc-text); }
+.st b { font-size: 16px; font-weight: 600; letter-spacing: -.015em; line-height: 1.3; color: var(--fr-fg); }
+.st-l { font-size: 14px; line-height: 1.45; color: var(--fr-muted); }
+.st-xp { background: linear-gradient(150deg, #1F2A6B 0%, #3B2C8E 60%, #5B3FD6 100%); box-shadow: none; color: #fff; overflow: hidden; }
+.st-xp::after { content: ""; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%; border: 1.5px solid rgba(255,200,140,.55); transform: rotateX(70deg); box-shadow: 0 0 18px rgba(255,170,100,.35); pointer-events: none; }
+.st-xp .st-n { display: flex; align-items: baseline; gap: 8px; }
+.st-xp .cnt-up { font-size: 64px; font-weight: 600; letter-spacing: -.05em; line-height: .9; }
+.st-xp .st-u { font-size: 18px; font-weight: 600; }
+.st-xp .st-l { color: rgba(255,255,255,.8); font-size: 15px; }
+@media (max-width: 1100px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .st-xp { grid-row: span 2; } }
+@media (max-width: 720px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .st-xp { grid-column: 1 / -1; grid-row: auto; min-height: 0; } .st { min-height: 0; padding: 16px; } }
+
+/* ---------- Skills as keyword chips ---------- */
+html:root:root body .cols ul.kw { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; padding: 0; border: 0; line-height: 1; }
+html:root:root body .cols ul.kw li { padding: 8px 12px; border-radius: 5px; font-size: 13px; font-weight: 500; color: #E9E4FF; background: rgba(195,178,255,.1); box-shadow: inset 0 0 0 1px rgba(195,178,255,.24); transition: background-color .2s, box-shadow .2s; }
+html:root:root body .cols ul.kw li::before { content: none; }
+html:root:root body .cols .col:hover ul.kw li { background: rgba(195,178,255,.16); box-shadow: inset 0 0 0 1px rgba(195,178,255,.4); }
+
+/* ---------- One type scale, one colour rule ---------- */
+/* violet marks interface accents; amber is only light (glows, rings, progress) */
+.mq span::after { background: var(--fr-acc) !important; box-shadow: 0 0 12px 2px color-mix(in srgb, var(--fr-acc) 55%, transparent) !important; }
+.prog { background: linear-gradient(90deg, var(--fr-acc), #FFB46E); box-shadow: none; }
+.sh h2, .contact.inv .big { font-weight: 600 !important; }
+.sh h2 { font-size: clamp(36px, 4.6vw, 68px) !important; letter-spacing: -.05em !important; }
+.sh p { font-size: 15px; color: var(--fr-muted); }
+#skills.inv .sh p { color: rgba(236,230,255,.7); }
+.cols h3 { font-size: clamp(20px, 1.7vw, 24px) !important; font-weight: 600 !important; letter-spacing: -.02em; }
+.cols p { font-size: 15px; line-height: 1.6; color: rgba(236,230,255,.78); }
+.cap h3 { font-weight: 600; letter-spacing: -.02em; }
+.posts .t { font-weight: 500; }
+.fx .stats .st { opacity: 0; transform: translateY(16px); transition: opacity .7s cubic-bezier(.2,.7,.1,1) calc(var(--k, 0) * 90ms), transform .7s cubic-bezier(.2,.7,.1,1) calc(var(--k, 0) * 90ms), box-shadow .35s; }
+.fx .stats .st.on { opacity: 1; transform: none; }
+.fx .stats .st.on:hover { transform: translateY(-3px); }
