@@ -632,3 +632,20 @@ html.still .stage, html.still .stage * { animation-play-state: paused !important
   .stage .sb { height: 100%; }
 }
 @media (max-width: 720px) { .sky-hx { padding-top: 100px; } .sky h1 { font-size: clamp(28px, 7.4vw, 40px); } }
+
+/* ---------- A cursor you can see: a glowing orb with a trailing ring, in the hero ---------- */
+.sky.has-orb, .sky.has-orb * { cursor: none; }
+.orb, .orb-ring { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; opacity: 0; transition: opacity .3s var(--ease); }
+.orb { width: 0; height: 0; }
+.orb::before { content: ""; position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle, #FFF6E6 0 30%, #FFC98E 55%, #FF9A5C 100%); box-shadow: 0 0 14px 4px rgba(255,170,100,.75), 0 0 46px 10px rgba(255,150,80,.35); transition: transform .3s var(--ease); }
+.orb-ring { width: 0; height: 0; }
+.orb-ring::before { content: ""; position: absolute; left: -26px; top: -26px; width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid rgba(255,214,170,.85); box-shadow: 0 0 18px rgba(255,170,100,.35), inset 0 0 12px rgba(255,170,100,.25); transition: transform .35s var(--ease), border-color .3s, background-color .3s; }
+.sky.orb-on .orb, .sky.orb-on .orb-ring { opacity: 1; }
+.sky.orb-link .orb::before { transform: scale(.45); }
+.sky.orb-link .orb-ring::before { transform: scale(1.35); border-color: #FFE2B8; background: rgba(255,190,120,.14); }
+.sky.orb-pop .orb-ring::before { animation: orbpop .5s var(--ease); }
+@keyframes orbpop { 0% { transform: scale(1); } 40% { transform: scale(.7); } 100% { transform: scale(1); } }
+:root:not([data-mode="dark"]) .orb::before { background: radial-gradient(circle, #FFF3DE 0 25%, #F2A25E 60%, #C9661E 100%); box-shadow: 0 0 12px 3px rgba(214,120,40,.55), 0 0 40px 8px rgba(214,120,40,.22); }
+:root:not([data-mode="dark"]) .orb-ring::before { border-color: rgba(168,78,8,.7); box-shadow: 0 0 14px rgba(214,120,40,.25); }
+:root:not([data-mode="dark"]) .sky.orb-link .orb-ring::before { border-color: #A84E08; background: rgba(168,78,8,.08); }
+@media (prefers-reduced-motion: reduce) { .sky.has-orb, .sky.has-orb * { cursor: auto; } .orb, .orb-ring { display: none; } }

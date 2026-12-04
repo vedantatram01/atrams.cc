@@ -51,8 +51,8 @@
         var vis=sn>0?1:Math.max(0,Math.min(1,(Math.abs(cs)-.62)/.14));if(!vis)continue;
         var f=(1-j/9);dot(R.x+R.rx*cs,R.y+R.ry*sn,(j?3.6:8)*(.7+hv*.4),vis*f*(j?.3:.85),C.spark);}});});
     // the pointer's light
-    fly.x+=(fly.tx-fly.x)*Math.min(1,dt*3.2);fly.y+=(fly.ty-fly.y)*Math.min(1,dt*3.2);fly.a+=(fly.on-fly.a)*Math.min(1,dt*4);
-    if(fly.a>.02){var fb=.5+.12*Math.sin(s*3);dot(fly.x,fly.y,46,.22*fly.a*fb,C.fly);dot(fly.x,fly.y,7,.85*fly.a,C.fly);}
+    fly.x+=(fly.tx-fly.x)*Math.min(1,dt*7);fly.y+=(fly.ty-fly.y)*Math.min(1,dt*7);fly.a+=(fly.on-fly.a)*Math.min(1,dt*4);
+    if(fly.a>.02){var fb=.6+.12*Math.sin(s*3);dot(fly.x,fly.y,90,.18*fly.a*fb,C.fly);dot(fly.x,fly.y,34,.32*fly.a,C.fly);}
     // motes rise; near the light they drift toward it and brighten
     for(var i=0;i<motes.length;i++){var m=motes[i];
       var dx=fly.x-m.x,dy=fly.y-m.y,dd=Math.hypot(dx,dy)||1,pull=fly.a*Math.max(0,1-dd/220);
@@ -61,6 +61,7 @@
       if(m.y<-4){m.y=560;m.x=rnd(0,W);m.vx=m.vy=0;}
       var a=(.3+.3*Math.sin(s*m.w+m.p)+pull*.5)*Math.min(1,(560-m.y)/60);dot(m.x,m.y,m.s*3.2*(1+pull*.6),Math.max(0,a),C.mote);}
     // ripples and the little burst from a tap
+    trail=trail.filter(function(b){b.t+=dt;if(b.t>b.l)return false;b.x+=b.vx*dt;b.y+=b.vy*dt;var p=b.t/b.l;dot(b.x,b.y,b.s*(1-p*.6),.9*(1-p),C.fly);return true;});
     burst=burst.filter(function(b){b.t+=dt;if(b.t>b.l)return false;b.vx*=.94;b.vy=b.vy*.94-8*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;var p=b.t/b.l;dot(b.x,b.y,b.s*(1-p*.4),.8*(1-p),C.spark);return true;});
     boost*=Math.pow(.2,dt);
   }
@@ -79,6 +80,25 @@
   el.addEventListener('animationend',function(e){if(e.animationName==='m-wag')el.classList.remove('wag');});
   (function idle(){setTimeout(function(){wag();idle();},rnd(8000,14000));})();
   var nearDog=false;
+  var orb=null,ring=null,ox=0,oy=0,rx2=0,ry2=0,px=0,py=0,orbOn=false,trail=[],lastPX=null,lastPY=null;
+  if(fine){
+    orb=document.createElement('div');orb.className='orb';orb.setAttribute('aria-hidden','true');
+    ring=document.createElement('div');ring.className='orb-ring';ring.setAttribute('aria-hidden','true');
+    hero.appendChild(ring);hero.appendChild(orb);hero.classList.add('has-orb');
+    (function follow(){
+      ox+=(px-ox)*.35;oy+=(py-oy)*.35;rx2+=(px-rx2)*.14;ry2+=(py-ry2)*.14;
+      orb.style.transform='translate3d('+ox.toFixed(1)+'px,'+oy.toFixed(1)+'px,0)';
+      ring.style.transform='translate3d('+rx2.toFixed(1)+'px,'+ry2.toFixed(1)+'px,0)';
+      requestAnimationFrame(follow);
+    })();
+    hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;
+      if(!orbOn){ox=rx2=px;oy=ry2=py;orbOn=true;hero.classList.add('orb-on');}
+      hero.classList.toggle('orb-link',!!e.target.closest('a,button'));
+      var q=toScene(e);if(lastPX!==null){var d=Math.hypot(q.x-lastPX,q.y-lastPY);var n=Math.min(4,Math.floor(d/6));for(var i=0;i<n;i++)trail.push({x:q.x+rnd(-4,4),y:q.y+rnd(-4,4),vx:rnd(-12,12),vy:rnd(-20,4),t:0,l:rnd(.5,.9),s:rnd(1.6,3.2)});}
+      lastPX=q.x;lastPY=q.y;});
+    hero.addEventListener('pointerleave',function(){orbOn=false;hero.classList.remove('orb-on','orb-link');lastPX=null;});
+    hero.addEventListener('pointerdown',function(){hero.classList.remove('orb-pop');void hero.offsetWidth;hero.classList.add('orb-pop');});
+  }
   if(fine){
     hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();tx=Math.max(-1,Math.min(1,(e.clientX-(r.left+r.width/2))/(r.width*.5)));ty=Math.max(-1,Math.min(1,(e.clientY-(r.top+r.height/2))/(r.height*.5)));
       var q=toScene(e),inside=q.x>0&&q.x<W&&q.y>0&&q.y<H;fly.tx=q.x;fly.ty=q.y;fly.on=inside?1:0;
