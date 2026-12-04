@@ -451,7 +451,6 @@ html.still .dk::after { opacity: 0; }
 .med .m-fg, .med .m-fx { inset: 0; width: 100%; height: 100%; translate: calc(var(--nx) * 5px) calc(var(--ny) * 3px - var(--hv) * 5px); }
 .med .m-fg { transform-origin: 50% 96%; animation: m-breathe 5.6s ease-in-out infinite; }
 .med .m-wt { inset: 0; width: 100%; height: 100%; translate: calc(var(--nx) * -6px) calc(var(--ny) * -4px + var(--sy) * .05px); }
-.med .m-lit { inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; opacity: var(--lit, .35); transform-origin: 50% 96%; animation: m-breathe 5.6s ease-in-out infinite; translate: calc(var(--nx) * 5px) calc(var(--ny) * 3px - var(--hv) * 5px); }
 .med .m-tail { left: 86.667%; top: 84.127%; width: 7.143%; height: 7.937%; transform-origin: 11.7% 76.7%; translate: calc(var(--nx) * 5px) calc(var(--ny) * 3px - var(--hv) * 5px); }
 .med.wag .m-tail { animation: m-wag .9s ease-in-out 2; }
 @keyframes m-wag { 0%, 100% { rotate: 0deg; } 20% { rotate: -16deg; } 45% { rotate: 9deg; } 70% { rotate: -11deg; } 88% { rotate: 4deg; } }
@@ -583,3 +582,30 @@ html.still .orbit *, html.still .mq span::after, html.still .contact.inv::after,
   .orbit *, .mq span::after, .contact.inv::after, .cue i::after { animation: none !important; }
   .night { display: none; }
 }
+
+/* ---------- The hero follows the mode: dusk-into-night when dark, soft dawn when light ---------- */
+.med .m-bg, .med .m-sw, .med .m-cl, .med .m-wt, .sky-bg img, .med .m-fg, .med .m-tail { transition: filter .9s var(--ease); }
+:root[data-mode="dark"] .med .m-bg, :root[data-mode="dark"] .med .m-sw, :root[data-mode="dark"] .med .m-cl, :root[data-mode="dark"] .med .m-wt { filter: brightness(.8) saturate(1.06) hue-rotate(8deg); }
+:root[data-mode="dark"] .sky-bg img { filter: blur(28px) saturate(1.1) brightness(.78) hue-rotate(8deg); }
+:root[data-mode="dark"] .med .m-fg, :root[data-mode="dark"] .med .m-tail { filter: brightness(.95); }
+:root:not([data-mode="dark"]) .med .m-bg, :root:not([data-mode="dark"]) .med .m-sw, :root:not([data-mode="dark"]) .med .m-cl, :root:not([data-mode="dark"]) .med .m-wt { filter: brightness(1.32) saturate(.7) hue-rotate(-16deg) contrast(.9); }
+:root:not([data-mode="dark"]) .sky-bg img { filter: blur(28px) brightness(1.4) saturate(.65) hue-rotate(-16deg) contrast(.85); }
+:root:not([data-mode="dark"]) .med .m-fg, :root:not([data-mode="dark"]) .med .m-tail { filter: brightness(1.05) saturate(.96); }
+:root:not([data-mode="dark"]) .sky { background: linear-gradient(180deg, #EFE3F3 0%, #FBE6DD 60%, #EADFF4 100%); }
+:root:not([data-mode="dark"]) .med .m-fx { mix-blend-mode: normal; }
+
+/* Light mode: dark ink on the dawn sky */
+:root:not([data-mode="dark"]) .sky { --fg: #1F1838; --soft: rgba(31,24,56,.82); --muted: rgba(31,24,56,.6); --line: rgba(31,24,56,.22); --bg: #F8F6FB; }
+:root:not([data-mode="dark"]) .sky-shade { background: linear-gradient(90deg, rgba(250,245,252,.72) 0%, rgba(250,245,252,.45) 34%, rgba(250,245,252,0) 58%), linear-gradient(180deg, rgba(250,245,252,.4) 0, rgba(250,245,252,0) 140px); }
+:root:not([data-mode="dark"]) .sky h1, :root:not([data-mode="dark"]) .sky .lede { text-shadow: 0 1px 24px rgba(255,250,252,.55); }
+:root:not([data-mode="dark"]) .sky .btn-p { background: #1F1838; color: #FBF8FF; }
+:root:not([data-mode="dark"]) .sky .btn-p:hover { background: #2E2558; box-shadow: 0 0 0 4px rgba(168,78,8,.16), 0 0 28px rgba(255,170,100,.35); }
+:root:not([data-mode="dark"]) .sky .btn-s { color: #1F1838; box-shadow: inset 0 0 0 1px rgba(31,24,56,.35); background: rgba(255,255,255,.35); }
+:root:not([data-mode="dark"]) .sky .btn-s:hover { box-shadow: inset 0 0 0 1px rgba(31,24,56,.7); }
+:root:not([data-mode="dark"]) .cue { color: rgba(31,24,56,.7); }
+:root:not([data-mode="dark"]) .cue i { background: rgba(31,24,56,.2); }
+:root:not([data-mode="dark"]) body:not(.m-open) .top.over { --fg: #1F1838; --soft: rgba(31,24,56,.82); --muted: rgba(31,24,56,.6); --line: rgba(31,24,56,.25); --bg: #F8F6FB; }
+:root:not([data-mode="dark"]) body:not(.m-open) .top.over .nav-ind { background: rgba(255,255,255,.55) !important; box-shadow: inset 0 0 0 1px rgba(31,24,56,.12) !important; }
+:root:not([data-mode="dark"]) .sky::after { background: linear-gradient(90deg, transparent, rgba(220,130,60,0) 10%, rgba(220,130,60,.45) 50%, rgba(220,130,60,0) 90%, transparent); box-shadow: 0 0 24px 4px rgba(220,130,60,.12); }
+.cue { left: max(24px, calc(50% - 600px)); translate: 0 0; justify-items: start; }
+.cue.gone { translate: 0 10px; }
