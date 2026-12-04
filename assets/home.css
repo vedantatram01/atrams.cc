@@ -502,3 +502,84 @@ body:not(.m-open) .top.over .nav-ind { background: rgba(255,255,255,.12) !import
 /* Once the page moves, the bar over the sky becomes night glass so the headline never runs under bare links */
 body:not(.m-open) .top.over.scrolled::before { opacity: .94; }
 body:not(.m-open) .top.over.scrolled { box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+
+/* ---------- Theme built around the hero: one night sky, the bulb's light, the rings ---------- */
+/* The sky carries on behind the page */
+.night { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+html, body { overflow-x: clip; }
+:root:not([data-mode="dark"]) body { background: radial-gradient(120% 60% at 70% 0%, #EFE8FA 0%, var(--bg) 60%) fixed; }
+:root[data-mode="dark"] body { background: radial-gradient(110% 70% at 70% 0%, #1B1438 0%, var(--bg) 62%) fixed; }
+/* A longer, softer horizon from the hero into the page */
+:root[data-mode="dark"] .sky-fade { height: 220px; margin-top: -220px; background: linear-gradient(180deg, rgba(18,14,36,0) 0%, rgba(18,14,36,.55) 45%, rgba(18,14,36,0) 100%); }
+:root:not([data-mode="dark"]) .sky-fade { height: 220px; margin-top: -220px; background: linear-gradient(180deg, rgba(248,246,251,0) 0%, rgba(214,200,236,.5) 50%, rgba(248,246,251,0) 100%); }
+.sky::after { content: ""; position: absolute; left: 50%; bottom: -1px; z-index: 0; width: min(1100px, 90vw); height: 2px; translate: -50% 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,190,120,.0) 10%, rgba(255,190,120,.55) 50%, rgba(255,190,120,0) 90%, transparent); filter: blur(.5px); box-shadow: 0 0 24px 4px rgba(255,170,100,.18); }
+
+/* Scroll cue */
+.cue { position: absolute; left: 50%; bottom: 28px; z-index: 2; translate: -50% 0; display: grid; justify-items: center; gap: 10px; color: rgba(246,240,255,.8); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; transition: opacity .4s var(--ease), translate .4s var(--ease); }
+.cue i { position: relative; display: block; width: 1px; height: 40px; overflow: hidden; background: rgba(255,255,255,.22); }
+.cue i::after { content: ""; position: absolute; left: -1px; top: -12px; width: 3px; height: 12px; border-radius: 2px; background: #FFC98E; box-shadow: 0 0 10px #FFB46E; animation: cue 1.8s var(--ease) infinite; }
+.cue:hover { color: #FFF; }
+.cue.gone { opacity: 0; translate: -50% 10px; pointer-events: none; }
+@keyframes cue { to { transform: translateY(54px); } }
+@media (max-width: 1023.98px) { .cue { display: none; } }
+
+/* Reading progress, in the bulb's amber */
+.prog { position: fixed; top: 0; left: 0; z-index: 90; width: 100%; height: 2px; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg, #FF8A5C, #FFB46E 60%, #FFE0A8); box-shadow: 0 0 10px rgba(255,170,100,.6); pointer-events: none; }
+
+/* Titles rise in word by word */
+.fx .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.fx .w > span { display: inline-block; transform: translateY(108%); transition: transform .9s cubic-bezier(.2,.75,.15,1); transition-delay: calc(var(--i, 0) * 55ms); }
+.fx .on .w > span { transform: none; }
+.sh h2 .cnt { display: inline-grid; place-items: center; min-width: 30px; height: 22px; padding: 0 6px; border-radius: 11px; color: #1A1433; background: #FFB46E; box-shadow: 0 0 18px rgba(255,170,100,.55); font-size: 12px; top: .2em; }
+:root:not([data-mode="dark"]) .sh h2 .cnt { background: #A84E08; color: #FFF; box-shadow: 0 0 14px rgba(168,78,8,.35); }
+
+/* Work: images wipe in, cards catch the bulb's light on hover */
+.fx #work .card .media { clip-path: inset(100% 0 0 0 round 5px); transition: clip-path 1.1s cubic-bezier(.7,0,.2,1) calc(var(--k, 0) * 120ms), box-shadow .5s var(--ease); }
+.fx #work .card.on .media { clip-path: inset(0 0 0 0 round 5px); }
+#work .card .media::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .5s var(--ease);
+  background: radial-gradient(70% 60% at 50% 110%, rgba(255,180,110,.28), transparent 70%); }
+#work .card:hover .media::after { opacity: 1; }
+#work .card:hover .media { box-shadow: 0 0 0 1px rgba(255,180,110,.55), 0 30px 70px -30px rgba(255,150,80,.45); }
+#work .card .cap .no { transition: text-shadow .4s var(--ease); }
+#work .card:hover .cap .no { text-shadow: 0 0 14px rgba(255,170,100,.8); }
+.fx .facts li { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease) calc(var(--k, 0) * 90ms), transform .7s var(--ease) calc(var(--k, 0) * 90ms); }
+.fx .facts li.on { opacity: 1; transform: none; }
+
+/* Band: the dots are little bulbs */
+.mq span::after { box-shadow: 0 0 12px 2px rgba(255,170,100,.55); animation: bulb 2.6s ease-in-out infinite; }
+.mq span:nth-child(3n)::after { animation-delay: -.9s; } .mq span:nth-child(3n+1)::after { animation-delay: -1.7s; }
+@keyframes bulb { 0%, 100% { opacity: .65; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }
+
+/* Rings: the hero's orbit, quietly turning behind the dark bands */
+.orbit { position: absolute; z-index: -1; pointer-events: none; color: #FFC57E; }
+.orbit svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.orbit .o1 { transform-origin: 50% 50%; animation: orbit 60s linear infinite; }
+.orbit .o2 { transform-origin: 50% 50%; animation: orbit 90s linear infinite reverse; }
+@keyframes orbit { to { transform: rotate(360deg); } }
+#skills .orbit { right: -16%; top: -120px; width: 520px; aspect-ratio: 1; opacity: .35; }
+.contact .orbit { right: -4%; top: 50%; width: 620px; aspect-ratio: 1; translate: 0 -50%; opacity: .55; }
+@media (max-width: 900px) { #skills .orbit, .contact .orbit { width: 380px; right: -30%; opacity: .35; } }
+
+/* Columns: the top rule fills with light on hover */
+#skills .col::before { background: linear-gradient(90deg, #FFB46E, rgba(255,180,110,.2)); box-shadow: 0 0 10px rgba(255,170,100,.6); }
+#skills .col:hover::before { transform: scaleX(1); }
+#skills .col .no { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; color: #1A1433; background: #FFB46E; box-shadow: 0 0 20px rgba(255,170,100,.5); font-size: 12px; }
+
+/* More work: rows light up from the left */
+.posts a::before { background: linear-gradient(90deg, rgba(255,180,110,.14), transparent 70%); }
+.posts a:hover .arr { color: #FFB46E; }
+
+/* Contact: stars over the night band, a glowing mail button */
+.contact.inv::after { content: ""; position: absolute; z-index: -1; inset: 0 -100vmax; pointer-events: none; opacity: .8; animation: twinkle 5s ease-in-out infinite alternate;
+  background-image: radial-gradient(1.5px 1.5px at 12% 22%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 28% 70%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 46% 14%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 63% 82%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 78% 30%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 88% 64%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 6% 86%, #fff 50%, transparent 51%), radial-gradient(1.5px 1.5px at 54% 48%, #fff 50%, transparent 51%); }
+@keyframes twinkle { from { opacity: .35; } to { opacity: .85; } }
+.contact.inv .mail { transition: box-shadow .4s var(--ease), background-color .25s; }
+.contact.inv .mail:hover { box-shadow: 0 0 0 4px rgba(255,190,120,.22), 0 0 40px rgba(255,170,100,.45); }
+
+html.still .night, html.still .prog { opacity: .0; }
+html.still .orbit *, html.still .mq span::after, html.still .contact.inv::after, html.still .cue i::after { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  .orbit *, .mq span::after, .contact.inv::after, .cue i::after { animation: none !important; }
+  .night { display: none; }
+}
