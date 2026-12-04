@@ -183,3 +183,16 @@ html:root:root body .nav .logo .lw span { font-weight: 600 !important; }
 .stage .m-rb { position: absolute; inset: 0; width: 100%; height: 100%; mix-blend-mode: screen; }
 :root:not([data-mode="dark"]) .stage .m-rb { mix-blend-mode: normal; }
 .stage .m-fx { mix-blend-mode: normal; }
+
+/* ---------- Logo: a small planet with the hero's ring, beside a clean wordmark ---------- */
+html:root:root body .mk { width: 28px !important; height: 28px !important; overflow: visible; }
+html:root:root body .mk .mk-t, html:root:root body .mk .mk-l { display: none; }
+html:root:root body .mk .mk-p { fill: var(--fg, var(--text)); }
+html:root:root body .mk .mk-r { fill: none; stroke: var(--fr-glow, #FFB46E); stroke-width: 1.7; stroke-linecap: round; }
+html:root:root body .mk .mk-s { fill: var(--fr-glow, #FFB46E); }
+:root:not([data-mode="dark"]) html:root:root body .mk .mk-r, :root:not([data-mode="dark"]) .mk .mk-r { stroke: #E07A2E; }
+:root:not([data-mode="dark"]) .mk .mk-s { fill: #E07A2E; }
+html:root:root body :is(.name, .logo):hover .mk { transform: rotate(-14deg); }
+html:root:root body .top .name span, html:root:root body .nav .logo .lw, html:root:root body .nav .logo .lw * { font-weight: 600 !important; letter-spacing: -.02em !important; }
+/* light mode: the bar over the dawn sky gets a clear, light strip so the logo and links read */
+:root:not([data-mode="dark"]) .sky-shade { background: linear-gradient(180deg, rgba(250,246,255,.85) 0, rgba(250,246,255,0) 110px), radial-gradient(70% 42% at 50% 14%, rgba(250,246,255,.75), rgba(250,246,255,0) 70%); }
