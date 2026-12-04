@@ -649,3 +649,31 @@ html.still .stage, html.still .stage * { animation-play-state: paused !important
 :root:not([data-mode="dark"]) .orb-ring::before { border-color: rgba(168,78,8,.7); box-shadow: 0 0 14px rgba(214,120,40,.25); }
 :root:not([data-mode="dark"]) .sky.orb-link .orb-ring::before { border-color: #A84E08; background: rgba(168,78,8,.08); }
 @media (prefers-reduced-motion: reduce) { .sky.has-orb, .sky.has-orb * { cursor: auto; } .orb, .orb-ring { display: none; } }
+
+/* ---------- Deeper 3D and truer colour ---------- */
+.sky { perspective: 900px; }
+.stage { transform: translateZ(calc(var(--sy, 0) * .3px)) rotateX(calc(var(--ny) * -5deg + var(--sy, 0) * .014deg)) rotateY(calc(var(--nx) * 7deg)); }
+.stage .ly { transform: translateZ(calc(var(--z) * 1px)) scale(calc(1 - var(--z) / 900)); }
+.stage .ly-sky { --z: -260; }
+.stage .ly-cl { --z: -150; }
+.stage .ly-fig { --z: 80; }
+.stage .ly-front { --z: 220; pointer-events: none; }
+.stage .m-front { position: absolute; inset: 0; width: 100%; height: 100%; display: block; mix-blend-mode: screen; }
+:root:not([data-mode="dark"]) .stage .m-front { mix-blend-mode: normal; }
+/* colour: no hue shifts; night is deeper and clearer, dawn is lighter and warm */
+:root[data-mode="dark"] .stage .m-bg, :root[data-mode="dark"] .stage .m-sw, :root[data-mode="dark"] .stage .m-cl, :root[data-mode="dark"] .stage .m-wt, :root[data-mode="dark"] .stage .sky-wide { filter: brightness(.9) saturate(1.08) contrast(1.05); }
+:root[data-mode="dark"] .stage .m-fg, :root[data-mode="dark"] .stage .m-tail { filter: brightness(.98) contrast(1.04) saturate(1.03); }
+:root:not([data-mode="dark"]) .stage .m-bg, :root:not([data-mode="dark"]) .stage .m-sw, :root:not([data-mode="dark"]) .stage .m-cl, :root:not([data-mode="dark"]) .stage .m-wt, :root:not([data-mode="dark"]) .stage .sky-wide { filter: brightness(1.16) saturate(.9) contrast(.95) hue-rotate(-5deg); }
+:root:not([data-mode="dark"]) .stage .m-fg, :root:not([data-mode="dark"]) .stage .m-tail { filter: brightness(1.04) contrast(1.02); }
+:root:not([data-mode="dark"]) .sky { background: linear-gradient(180deg, #E9DDF3 0%, #F6E3E6 60%, #E6DCF2 100%); }
+:root[data-mode="dark"] .sky { background: linear-gradient(180deg, #1D1740 0%, #2A2258 100%); }
+@media (prefers-reduced-motion: reduce) { .stage .m-front { display: none; } }
+/* Depth without 3D resampling: each layer moves by its own distance, so the figure stays pixel-sharp on Retina screens */
+.sky { perspective: none; }
+.stage { transform: none; transform-style: flat; }
+.stage .ly { transform: translate3d(calc(var(--nx) * var(--d) * 1px), calc(var(--ny) * var(--d) * .6px + var(--sy, 0) * var(--sp) * 1px), 0) scale(var(--sc)); transform-origin: 50% 70%; }
+.stage .ly-sky { --d: -26; --sp: .28; --sc: 1.06; }
+.stage .ly-cl { --d: -12; --sp: .16; --sc: 1.03; }
+.stage .ly-fig { --d: 10; --sp: 0; --sc: 1; }
+.stage .ly-front { --d: 34; --sp: -.12; --sc: 1; }
+@media (prefers-reduced-motion: reduce) { .stage .ly { transform: none; } }
