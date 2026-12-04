@@ -1,13 +1,13 @@
 /* Shared page ending for every page except the home page, matching it exactly:
    next case study, the inverted contact band and the footer. Same tokens as home.css. */
 .u-next, .u-contact, .u-foot {
-  --u-bg: #F8F6FB; --u-fg: #120E24; --u-soft: #3D3752; --u-muted: #686280; --u-line: #E4DFEC; --u-surface: #EFEBF5; --u-plate: #E7E7E5; --u-acc: #DE1A1A;
+  --u-bg: #F8F6FB; --u-fg: #120E24; --u-soft: #3D3752; --u-muted: #686280; --u-line: #E4DFEC; --u-surface: #EFEBF5; --u-plate: #E7E7E5; --u-acc: #A84E08;
   --u-ease: cubic-bezier(.2,.7,.1,1);
   font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
   -webkit-font-smoothing: antialiased;
 }
 :root[data-mode="dark"] :is(.u-next, .u-contact, .u-foot) {
-  --u-bg: #120E24; --u-fg: #EEEAF6; --u-soft: #C5BFD6; --u-muted: #8F88A8; --u-line: #261F3D; --u-surface: #1A1530; --u-plate: #1C1631; --u-acc: #FF5A55;
+  --u-bg: #120E24; --u-fg: #EEEAF6; --u-soft: #C5BFD6; --u-muted: #8F88A8; --u-line: #261F3D; --u-surface: #1A1530; --u-plate: #1C1631; --u-acc: #FFB46E;
 }
 :is(.u-next, .u-contact, .u-foot) * { font-family: inherit !important; box-sizing: border-box; }
 .u-wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
@@ -35,7 +35,7 @@
 
 /* Contact band: inverted, full width, same as the home page */
 .u-contact { position: relative; z-index: 60; padding: 128px 0; background: var(--u-fg); color: var(--u-bg); }
-:root[data-mode="dark"] .u-contact { --u-acc: #B8141A; }
+:root[data-mode="dark"] .u-contact { --u-acc: #FFB46E; }
 .u-big { margin: 0; max-width: 12em; font-size: clamp(44px, 7vw, 112px) !important; font-weight: 500 !important; line-height: .96 !important; letter-spacing: -.06em !important; color: var(--u-bg) !important; text-wrap: balance; }
 .u-acc { color: var(--u-acc); }
 .u-mailrow { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
@@ -118,7 +118,7 @@ html:root body main summary { min-height: 44px; display: flex; align-items: cent
 /* Back to top on long pages */
 .u-top { position: fixed; right: 20px; bottom: 20px; z-index: 70; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 5px; background: var(--text, #120E24); color: var(--bg, #F8F6FB); box-shadow: 0 8px 24px rgba(0,0,0,.18); cursor: pointer; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .25s, transform .25s; }
 .u-top.on { opacity: 1; transform: none; pointer-events: auto; }
-.u-top:focus-visible { outline: 2px solid #DE1A1A; outline-offset: 3px; }
+.u-top:focus-visible { outline: 2px solid var(--u-acc); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .u-top { transition: none; } }
 html:root body .nav::before { background: var(--bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 
@@ -164,4 +164,4 @@ html.mode-fade, html.mode-fade *, html.mode-fade *::before, html.mode-fade *::af
 .u-contact, :root[data-mode="dark"] .u-contact { --u-bg: #F1EDF8; --u-fg: #1A1433; --u-acc: #FFB46E;
   background: linear-gradient(180deg, rgba(26,20,51,.92) 0%, rgba(26,20,51,.55) 45%, rgba(26,20,51,.82) 100%), url("hero/bg.webp?v=4") center 4% / cover no-repeat, #1A1433; }
 :root[data-mode="dark"] .u-copy.ok, :root:not([data-mode="dark"]) .u-copy.ok { color: #4ADE80; }
-.u-mail span { color: #DE1A1A; }
+.u-mail span { color: #A84E08; }

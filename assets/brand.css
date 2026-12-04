@@ -18,7 +18,7 @@
   --text: var(--black); --soft: #3A3838; --muted: #666464; --line: rgba(1,4,0,.12);
   --g800: var(--black); --g700: #3A3838; --g600: #666464; --g500: #8A8787; --g300: #DCD8D9; --g200: #F5F1F2; --g0: var(--snow);
   --brand: var(--scarlet); --brand-d: var(--scarlet-d); --brand-dd: var(--scarlet-d); --brand-soft: rgba(222,26,26,.08); --brand-l: var(--scarlet);
-  --accent: var(--scarlet-d); --accent-ink: #FFFFFF; --accent-soft: rgba(222,26,26,.08); --pri-d: var(--scarlet-d);
+  --accent: #A84E08; --accent-ink: #FFFFFF; --accent-soft: rgba(168,78,8,.08); --pri-d: #A84E08;
   --risk: var(--scarlet); --risk-d: var(--scarlet-d); --risk-dd: var(--scarlet-d); --risk-soft: rgba(222,26,26,.10);
   --warn: #C98A1B; --warn-d: #8A5A00; --warn-dd: #6B4500; --warn-soft: rgba(201,138,27,.14);
   --unk: #8A8787; --unk-d: #666464; --unk-dd: #3A3838; --unk-soft: rgba(1,4,0,.06);
@@ -31,7 +31,7 @@
   --text: var(--snow); --soft: #D6D2D3; --muted: #A8A6A6; --line: rgba(255,251,252,.14);
   --g800: var(--snow); --g700: #D6D2D3; --g600: #A8A6A6; --g500: #7C7A7A; --g300: #2A2B2A; --g200: #141514; --g0: var(--black);
   --brand: #FF5A55; --brand-d: #FF5A55; --brand-dd: #FF8A86; --brand-soft: rgba(255,90,85,.12); --brand-l: #FF5A55;
-  --accent: #FF5A55; --accent-ink: var(--black); --accent-soft: rgba(255,90,85,.12); --pri-d: #FF5A55;
+  --accent: #FFB46E; --accent-ink: var(--black); --accent-soft: rgba(255,180,110,.12); --pri-d: #FFB46E;
   --risk: #FF5A55; --risk-d: #FF5A55; --risk-dd: #FF8A86; --risk-soft: rgba(255,90,85,.16);
   --warn: #E0A640; --warn-d: #F0C070; --warn-dd: #F6D79E; --warn-soft: rgba(224,166,64,.18);
   --unk: #7C7A7A; --unk-d: #A8A6A6; --unk-dd: #D6D2D3; --unk-soft: rgba(255,251,252,.08);
@@ -40,7 +40,7 @@
   --cover: #0F100F;
 }
 html, body { background: var(--bg) !important; color: var(--text); }
-::selection { background: var(--scarlet); color: #FFFFFF; }
+::selection { background: #A84E08; color: #FFFFFF; }
 :focus-visible { outline-color: var(--brand) !important; }
 
 /* ---------- 30: Black ---------- */
@@ -163,11 +163,11 @@ a:not(.btn):not(.pill):not(.logo):not(.wk-thumb):hover { color: var(--brand-d); 
    Secondary Black outline on Snow, fills Black on hover.
    Both 48px tall, 24px side padding, 8px radius, 16px apart. */
 .btn, a.btn, .btn-primary, .btn-quiet { display: inline-flex !important; align-items: center; justify-content: center; gap: 8px; min-height: 48px !important; height: 48px; padding: 0 24px !important; border-radius: 8px !important; font-size: 15px !important; font-weight: 600 !important; line-height: 1 !important; text-decoration: none !important; transition: background-color .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s; }
-.btn-primary, a.btn-primary { background: var(--scarlet) !important; color: #FFFFFF !important; border: 1px solid var(--scarlet) !important; }
-.btn-primary:hover, .btn-primary:focus-visible { background: var(--scarlet-d) !important; border-color: var(--scarlet-d) !important; box-shadow: 0 8px 16px -8px rgba(222,26,26,.55) !important; transform: translateY(-1px); }
+.btn-primary, a.btn-primary { background: #A84E08 !important; color: #FFFFFF !important; border: 1px solid #A84E08 !important; }
+.btn-primary:hover, .btn-primary:focus-visible { background: #8E4106 !important; border-color: #8E4106 !important; box-shadow: 0 8px 16px -8px rgba(222,26,26,.55) !important; transform: translateY(-1px); }
 .btn-quiet, a.btn-quiet { background: transparent !important; color: var(--text) !important; border: 1px solid var(--text) !important; }
 .btn-quiet:hover, .btn-quiet:focus-visible { background: var(--text) !important; color: var(--bg) !important; box-shadow: none !important; transform: translateY(-1px); }
-:root[data-mode="dark"] .btn-primary, :root[data-mode="dark"] a.btn-primary { background: #FF5A55 !important; border-color: #FF5A55 !important; color: var(--black) !important; }
+:root[data-mode="dark"] .btn-primary, :root[data-mode="dark"] a.btn-primary { background: #FFB46E !important; border-color: #FFB46E !important; color: var(--black) !important; }
 :root[data-mode="dark"] .btn-primary:hover { background: #FF8A86 !important; border-color: #FF8A86 !important; }
 .btn:focus-visible { outline: 2px solid var(--text) !important; outline-offset: 3px; }
 .cta, .hero-cta, .acts, .btns { gap: 16px !important; }

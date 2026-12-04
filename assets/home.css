@@ -1,7 +1,7 @@
 /* Home page. One quiet system: Geist, neutral ink on paper, hairlines, one accent for focus. */
 :root {
   --bg: #F8F6FB; --fg: #120E24; --soft: #3D3752; --muted: #686280; --line: #E4DFEC; --surface: #EFEBF5; --plate: #E7E7E5;
-  --accent: #DE1A1A;
+  --accent: #A84E08;
   --ease: cubic-bezier(.2,.7,.1,1);
   --wrap: 1200px; --gx: 40px;
   --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -9,7 +9,7 @@
 }
 :root[data-mode="dark"] {
   --bg: #120E24; --fg: #EEEAF6; --soft: #C5BFD6; --muted: #8F88A8; --line: #261F3D; --surface: #1A1530; --plate: #1C1631;
-  --accent: #FF5A55;
+  --accent: #FFB46E;
   color-scheme: dark;
 }
 @media (max-width: 767.98px) { :root { --gx: 20px; } }
@@ -333,7 +333,7 @@ main + .wrap .foot, .foot { margin-top: 0; border-top: 0; }
 :root[data-mode="dark"] .dk[data-p="1"] { filter: brightness(.72); }
 :root[data-mode="dark"] .dk[data-p="2"] { filter: brightness(.55); }
 @media (max-width: 1023.98px) { .deck { width: 86%; } }
-:root[data-mode="dark"] .inv { --accent: #B8141A; }
+:root[data-mode="dark"] .inv { --accent: #FFB46E; }
 
 /* Nav: blur lives on a layer behind the bar, so the phone menu can cover the screen;
    scrolling is locked on the page itself, so the bar stays pinned while the menu is open */
@@ -362,7 +362,7 @@ body.m-open .top::before { background: var(--bg); }
 /* Back to top on long pages */
 .u-top { position: fixed; right: 20px; bottom: 20px; z-index: 70; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 5px; background: var(--fg); color: var(--bg); box-shadow: 0 8px 24px rgba(0,0,0,.18); cursor: pointer; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .25s, transform .25s; }
 .u-top.on { opacity: 1; transform: none; pointer-events: auto; }
-.u-top:focus-visible { outline: 2px solid #DE1A1A; outline-offset: 3px; }
+.u-top:focus-visible { outline: 2px solid #A84E08; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .u-top { transition: none; } }
 .top::before { background: var(--bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 
@@ -488,7 +488,7 @@ body:not(.m-open) .top.over .nav-ind { background: rgba(255,255,255,.12) !import
 .sky-hx .hx { pointer-events: auto; }
 
 /* Dusk bands: the dark sections carry the hero's night sky, in both modes */
-.inv, :root[data-mode="dark"] .inv { --bg: #F1EDF8; --fg: #1A1433; --accent: #FF6F66; }
+.inv, :root[data-mode="dark"] .inv { --bg: #F1EDF8; --fg: #1A1433; --accent: #FFB46E; }
 .inv { background: var(--fg); }
 #skills.inv::before, .contact.inv::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0; pointer-events: none; }
 #skills.inv { isolation: isolate; }
@@ -496,3 +496,9 @@ body:not(.m-open) .top.over .nav-ind { background: rgba(255,255,255,.12) !import
 .contact.inv { isolation: isolate; overflow: visible; }
 .contact.inv::before { background: linear-gradient(180deg, rgba(26,20,51,.92) 0%, rgba(26,20,51,.55) 45%, rgba(26,20,51,.82) 100%), url("hero/bg.webp?v=4") center 4% / cover no-repeat; }
 .contact.inv .big .dim { color: #FFB46E; }
+/* Light mode: the dusk thins into a lavender mist instead of cutting to white */
+:root:not([data-mode="dark"]) .sky-fade { height: 150px; margin-top: -150px; background: linear-gradient(180deg, rgba(248,246,251,0) 0%, rgba(214,200,236,.55) 45%, var(--bg) 100%); }
+:root[data-mode="dark"] .sky-fade { height: 130px; margin-top: -130px; }
+/* Once the page moves, the bar over the sky becomes night glass so the headline never runs under bare links */
+body:not(.m-open) .top.over.scrolled::before { opacity: .94; }
+body:not(.m-open) .top.over.scrolled { box-shadow: 0 1px 0 rgba(255,255,255,.08); }

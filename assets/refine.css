@@ -88,7 +88,7 @@ html:root body .nextcs .nx .nx-a { color: var(--text) !important; }
 /* Links and focus */
 html:root body main a:not([class]) { text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
 html:root body main a:not([class]):hover { text-decoration-color: currentColor; }
-html:root body :focus-visible { outline: 2px solid #DE1A1A !important; outline-offset: 3px; border-radius: 5px; }
+html:root body :focus-visible { outline: 2px solid var(--accent, #A84E08) !important; outline-offset: 3px; border-radius: 5px; }
 ::selection { background: rgba(222, 26, 26, .18); }
 
 /* Panels: a hairline frame instead of a floating drop shadow */
