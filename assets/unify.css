@@ -165,4 +165,3 @@ html.mode-fade, html.mode-fade *, html.mode-fade *::before, html.mode-fade *::af
   background: linear-gradient(180deg, rgba(26,20,51,.92) 0%, rgba(26,20,51,.55) 45%, rgba(26,20,51,.82) 100%), url("hero/bg.webp?v=4") center 4% / cover no-repeat, #1A1433; }
 :root[data-mode="dark"] .u-copy.ok, :root:not([data-mode="dark"]) .u-copy.ok { color: #4ADE80; }
 .u-mail span { color: #A84E08; }
-.u-contact, :root[data-mode="dark"] .u-contact { background: #1A1433; }

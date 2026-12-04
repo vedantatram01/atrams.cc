@@ -502,21 +502,3 @@ body:not(.m-open) .top.over .nav-ind { background: rgba(255,255,255,.12) !import
 /* Once the page moves, the bar over the sky becomes night glass so the headline never runs under bare links */
 body:not(.m-open) .top.over.scrolled::before { opacity: .94; }
 body:not(.m-open) .top.over.scrolled { box-shadow: 0 1px 0 rgba(255,255,255,.08); }
-
-/* ---------- Flat pass: 2D and clean ---------- */
-/* No tilt, no blurred backdrop, no vignette, no glow on type: a flat dusk field with the scene set into it */
-.sky { background: linear-gradient(180deg, #221B44 0%, #2E2660 55%, #3A2F6C 100%); }
-.sky-bg, .sky-shade { display: none; }
-.sky h1, .sky .lede { text-shadow: none; }
-.sky .btn-s { -webkit-backdrop-filter: none; backdrop-filter: none; background: transparent; }
-.sky .btn-p:hover { box-shadow: none; background: #EDE6FA; }
-.med { transform: none !important; bottom: 0; height: min(92%, 960px);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 96%, transparent), linear-gradient(180deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 96%, transparent), linear-gradient(180deg, transparent 0, #000 14%); }
-.sky-fade, :root:not([data-mode="dark"]) .sky-fade, :root[data-mode="dark"] .sky-fade { display: none; }
-.contact.inv::before { background: none; }
-#skills.inv::before { background: none; }
-@media (max-width: 1023.98px) {
-  .med { height: auto; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%); mask-image: linear-gradient(180deg, transparent 0, #000 16%); }
-}
-.med { translate: none; }
-.sky-hx { translate: none; opacity: 1; }
