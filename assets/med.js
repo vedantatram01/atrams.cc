@@ -40,7 +40,7 @@
         wx.drawImage(bgi,0,y*sx,bgi.naturalWidth,2*sx,o-3,y,W+6,2);}
       wx.lineCap='round';
       // fade the swaying rows into the still sky at both sides, so there is no seam
-      wx.globalCompositeOperation='destination-in';var fg=wx.createLinearGradient(0,0,W,0);fg.addColorStop(0,'rgba(0,0,0,0)');fg.addColorStop(.18,'#000');fg.addColorStop(.82,'#000');fg.addColorStop(1,'rgba(0,0,0,0)');wx.fillStyle=fg;wx.fillRect(0,0,W,H);wx.globalCompositeOperation='source-over';
+      wx.globalCompositeOperation='destination-in';var fg=wx.createLinearGradient(0,0,W,0);fg.addColorStop(0,'rgba(0,0,0,0)');fg.addColorStop(.32,'#000');fg.addColorStop(.68,'#000');fg.addColorStop(1,'rgba(0,0,0,0)');wx.fillStyle=fg;wx.fillRect(0,0,W,H);wx.globalCompositeOperation='source-over';
       ripples=ripples.filter(function(r){r.t+=dt;var p=r.t/2.4;if(p>=1)return false;if(p<0)return true;var e=1-Math.pow(1-p,3),rx=14+e*230;wx.strokeStyle='rgba('+C.rip+','+(.55*(1-p))+')';wx.lineWidth=1.4;wx.beginPath();wx.ellipse(r.x,r.y,rx,rx*.1,0,0,6.2832);wx.stroke();return true;});
       glints.forEach(function(g){var a=Math.max(0,Math.sin(s*g.w+g.p))*.45;if(a<.02)return;wx.strokeStyle='rgba(255,226,240,'+a+')';wx.lineWidth=1.2;wx.beginPath();wx.moveTo(g.x-g.l/2,g.y);wx.lineTo(g.x+g.l/2,g.y);wx.stroke();});
     }

@@ -614,3 +614,21 @@ html.still .stage, html.still .stage * { animation-play-state: paused !important
   .stage { transform: none; }
   .stage .m-wt, .stage .m-fx { display: none; }
 }
+
+/* ---------- Centre stage: the character is the hero; the words sit above him, centred ---------- */
+.stage .sb { left: 50%; right: auto; translate: -50% 0; height: min(76%, 780px); }
+.stage .ly-fig .sb { translate: -50% calc(var(--hv) * -6px); }
+.stage .sky-wide { left: -119.048%; top: -42.328%; width: 338.095%; height: 142.328%; }
+.sky { min-height: max(720px, min(100svh, 1040px)); }
+.sky-hx { align-items: flex-start; justify-content: center; text-align: center; padding-top: 104px; padding-bottom: 0; }
+.sky .hx { max-width: 900px; margin: 0 auto; }
+.sky h1 { font-size: clamp(32px, 3.5vw, 52px); max-width: 17em; margin-inline: auto; line-height: 1.06; }
+.sky .ctas { justify-content: center; margin-top: 28px; }
+.sky-shade { background: linear-gradient(180deg, rgba(23,17,47,.62) 0%, rgba(23,17,47,.38) 22%, rgba(23,17,47,0) 40%); }
+:root:not([data-mode="dark"]) .sky-shade { background: linear-gradient(180deg, rgba(250,245,252,.78) 0%, rgba(250,245,252,.45) 22%, rgba(250,245,252,0) 40%); }
+@media (max-width: 1023.98px) {
+  .sky { min-height: 0; }
+  .sky-hx { padding-top: 112px; }
+  .stage .sb { height: 100%; }
+}
+@media (max-width: 720px) { .sky-hx { padding-top: 100px; } .sky h1 { font-size: clamp(28px, 7.4vw, 40px); } }
