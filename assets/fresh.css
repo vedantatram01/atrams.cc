@@ -130,3 +130,53 @@ html.still .h-glow, html.still .sky .btn-p::before { animation-play-state: pause
 }
 @media (prefers-reduced-motion: reduce) { .h-glow { animation: none; background-position: 0 0; } html:root:root body .sky .btn-p::before { display: none; } }
 @media (min-width: 1024px) { .stage .sb { height: min(68%, 720px); } .sky { min-height: max(760px, min(100svh, 1060px)); } }
+
+/* ---------- Finishing pass: calm, confident, senior ---------- */
+/* type: one clear hierarchy, no tricks */
+.sky h1 { gap: 18px; }
+.sky h1 .h-name { font-size: clamp(48px, 5.6vw, 84px); font-weight: 600; letter-spacing: -.05em; line-height: 1; }
+.sky h1 .h-role { max-width: 26em; font-size: clamp(17px, 1.55vw, 21px); line-height: 1.45; letter-spacing: -.012em; font-weight: 400; color: var(--fg); }
+.sky h1 .h-role .dim { color: var(--muted); }
+:root[data-mode="dark"] .sky h1 .h-role .dim { color: rgba(236,230,255,.72); }
+/* actions: plain, precise */
+html:root:root body .sky .btn { translate: none !important; height: 48px !important; padding: 0 22px !important; }
+html:root:root body .sky .btn::before, html:root:root body .sky .btn::after { display: none !important; }
+html:root:root body .sky .btn-p { box-shadow: none !important; }
+html:root:root body .sky .btn-p:hover { box-shadow: 0 0 0 4px color-mix(in srgb, var(--fr-acc) 20%, transparent) !important; }
+html:root:root body .sky .ctas { margin-top: 36px; }
+/* native cursor everywhere */
+.sky.has-orb, .sky.has-orb * { cursor: auto; }
+.sky a, .sky button { cursor: pointer; }
+/* quieter sky: fewer, finer shooting stars; softer front specks */
+.shoot i { height: 1.5px; filter: drop-shadow(0 0 3px rgba(255,214,170,.6)); }
+.stage .m-front { opacity: .55; }
+/* legible text over the sky, without blur */
+.sky-shade { background: radial-gradient(70% 42% at 50% 14%, rgba(16,12,36,.55), rgba(16,12,36,0) 70%); }
+:root:not([data-mode="dark"]) .sky-shade { background: radial-gradient(70% 42% at 50% 14%, rgba(250,246,255,.75), rgba(250,246,255,0) 70%); }
+.cue { font-size: 11px; letter-spacing: .14em; }
+
+/* ---------- Logo: a VA ligature in a soft tile, with a two-weight wordmark ---------- */
+html:root:root body .mk { width: 26px !important; height: 26px !important; flex: none; overflow: visible; transition: transform .45s cubic-bezier(.2,.7,.1,1); }
+html:root:root body .mk .mk-t { fill: var(--fg, var(--text)); }
+html:root:root body .mk .mk-l { fill: none; stroke: var(--bg); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+html:root:root body :is(.name, .logo):hover .mk { transform: rotate(-6deg) scale(1.04); }
+html:root:root body .top .name, html:root:root body .nav .logo { gap: 10px !important; font-size: 15px !important; letter-spacing: -.015em !important; color: var(--fg, var(--text)) !important; }
+html:root:root body .top .name span { font-weight: 600; }
+html:root:root body .nav .logo .lw b { font-weight: 600 !important; }
+html:root:root body .nav .logo .lw span { font-weight: 600 !important; }
+
+/* Phones: the scene sits behind the words, as on desktop, so there is no seam */
+@media (max-width: 1023.98px) {
+  .sky { display: block; min-height: 820px; }
+  .stage { position: absolute; inset: 0; width: auto; aspect-ratio: auto; margin: 0; order: 0; }
+  .stage .sb { left: 50%; right: auto; bottom: 0; height: 52%; translate: -50% 0; }
+  .stage .ly-fig .sb { translate: -50% 0; }
+  .sky-hx { padding-top: 104px; min-height: 0; }
+}
+@media (max-width: 720px) { .sky { min-height: 760px; } .stage .sb { height: 48%; } }
+@media (max-width: 380px) { .stage .sb { height: 44%; } }
+@media (max-width: 1023.98px) {
+  .stage .sky-wide { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 26%); mask-image: linear-gradient(180deg, transparent 0, #000 26%); }
+  :root:not([data-mode="dark"]) .sky { background: linear-gradient(180deg, #EEDFED 0%, #E2D3EC 30%, #B9AAD8 60%, #8F84BA 100%); }
+  :root[data-mode="dark"] .sky { background: #1F1844; }
+}

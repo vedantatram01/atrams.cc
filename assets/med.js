@@ -21,7 +21,7 @@
   var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
   var k=1, dpr=1;
   function size(){var r={width:cv.offsetWidth,height:cv.offsetHeight};dpr=Math.min(window.devicePixelRatio||1,2);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);k=cv.width/W;if(wt){wt.width=cv.width;wt.height=cv.height;}
-    if(fr){FW=fr.offsetWidth;FH=fr.offsetHeight;fr.width=Math.round(FW*dpr);fr.height=Math.round(FH*dpr);front=[];for(var j=0;j<14;j++)front.push({x:Math.random()*FW,y:Math.random()*FH,r:3+Math.random()*6,v:6+Math.random()*12,p:Math.random()*6.3,w:.6+Math.random()*1.2});}}
+    if(fr){FW=fr.offsetWidth;FH=fr.offsetHeight;fr.width=Math.round(FW*dpr);fr.height=Math.round(FH*dpr);front=[];for(var j=0;j<6;j++)front.push({x:Math.random()*FW,y:Math.random()*FH,r:3+Math.random()*6,v:6+Math.random()*12,p:Math.random()*6.3,w:.6+Math.random()*1.2});}}
   size(); addEventListener('resize',size);
   function rnd(a,b){return a+Math.random()*(b-a)}
   var motes=[];for(var i=0;i<44;i++)motes.push({x:rnd(0,W),y:rnd(0,560),v:rnd(4,11),s:rnd(.5,1.4),p:rnd(0,6.28),w:rnd(1,2.2),vx:0,vy:0});
@@ -54,7 +54,7 @@
         var f=(1-j/9);dot(R.x+R.rx*cs,R.y+R.ry*sn,(j?3.6:8)*(.7+hv*.4),vis*f*(j?.3:.85),C.spark);}});});
     // the pointer's light
     fly.x+=(fly.tx-fly.x)*Math.min(1,dt*7);fly.y+=(fly.ty-fly.y)*Math.min(1,dt*7);fly.a+=(fly.on-fly.a)*Math.min(1,dt*4);
-    if(fly.a>.02){var fb=.6+.12*Math.sin(s*3);dot(fly.x,fly.y,90,.18*fly.a*fb,C.fly);dot(fly.x,fly.y,34,.32*fly.a,C.fly);}
+    if(fly.a>.02){dot(fly.x,fly.y,70,.1*fly.a,C.fly);}
     // motes rise; near the light they drift toward it and brighten
     for(var i=0;i<motes.length;i++){var m=motes[i];
       var dx=fly.x-m.x,dy=fly.y-m.y,dd=Math.hypot(dx,dy)||1,pull=fly.a*Math.max(0,1-dd/220);
@@ -90,7 +90,7 @@
   (function idle(){setTimeout(function(){wag();idle();},rnd(8000,14000));})();
   var nearDog=false;
   var orb=null,ring=null,ox=0,oy=0,rx2=0,ry2=0,px=0,py=0,orbOn=false,trail=[],lastPX=null,lastPY=null;
-  if(fine){
+  if(false){
     orb=document.createElement('div');orb.className='orb';orb.setAttribute('aria-hidden','true');
     ring=document.createElement('div');ring.className='orb-ring';ring.setAttribute('aria-hidden','true');
     hero.appendChild(ring);hero.appendChild(orb);hero.classList.add('has-orb');
@@ -116,7 +116,7 @@
   }
   hero.addEventListener('click',function(e){if(!run()||e.target.closest('a,button'))return;boost=1;var q=toScene(e);
     if(q.x>620&&q.y>400)wag();
-    for(var i=0;i<18;i++){var an=rnd(0,6.2832),v=rnd(40,140);burst.push({x:q.x,y:q.y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,t:0,l:rnd(.9,1.6),s:rnd(2.5,5)});}
+    for(var i=0;i<0;i++){var an=rnd(0,6.2832),v=rnd(40,140);burst.push({x:q.x,y:q.y,vx:Math.cos(an)*v,vy:Math.sin(an)*v,t:0,l:rnd(.9,1.6),s:rnd(2.5,5)});}
     var wy=q.y>600?q.y:Math.max(610,Math.min(740,q.y+120));
     ripples.push({x:q.x,y:wy,t:0},{x:q.x,y:wy,t:-.4},{x:q.x,y:wy,t:-.8});});
   kick();

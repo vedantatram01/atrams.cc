@@ -14,11 +14,11 @@
       s.style.setProperty('--len',(120+Math.random()*140)+'px');s.style.setProperty('--dur',(0.9+Math.random()*0.6)+'s');
       layer.appendChild(s);setTimeout(function(){s.remove();},1800);
     }
-    setTimeout(fire,2600+Math.random()*4200);
+    setTimeout(fire,9000+Math.random()*9000);
   }
-  setTimeout(fire,1600);
+  setTimeout(fire,5000);
   /* buttons lean toward the pointer */
-  if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+  if(false){
     [].forEach.call(sky.querySelectorAll('.mag'),function(b){
       b.addEventListener('pointermove',function(e){var r=b.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/r.width,y=(e.clientY-r.top-r.height/2)/r.height;
         b.style.setProperty('--mx',(x*10).toFixed(1)+'px');b.style.setProperty('--my',(y*8).toFixed(1)+'px');
