@@ -290,3 +290,18 @@ html:root:root body .cols .col:hover ul.kw li { background: rgba(195,178,255,.16
 .fx .stats .st.on:hover { transform: translateY(-3px); }
 .cue { text-transform: none !important; letter-spacing: .02em !important; font-size: 12px !important; }
 .stats .st { align-content: end; gap: 8px; }
+
+/* ---------- Courtyard backdrop (night / day), no filters ---------- */
+html:root:root body .stage :is(.sky-wide, .m-bg, .m-wt) { filter: none !important; }
+.stage .cw-day { display: none; }
+:root:not([data-mode="dark"]) .stage .cw-day { display: block; }
+:root:not([data-mode="dark"]) .stage .cw-night { display: none; }
+:root[data-mode="dark"] .sky { background: #241E1A; }
+:root:not([data-mode="dark"]) .sky { background: #D8CAB0; }
+.sky-shade { background: radial-gradient(60% 40% at 50% 14%, rgba(12,10,8,.45), rgba(12,10,8,0) 70%); }
+:root:not([data-mode="dark"]) .sky-shade { background: linear-gradient(180deg, rgba(246,239,226,.8) 0, rgba(246,239,226,0) 110px), radial-gradient(60% 40% at 50% 14%, rgba(250,244,232,.6), rgba(250,244,232,0) 70%); }
+:root:not([data-mode="dark"]) .sky { --fg: #221A14; --soft: rgba(34,26,20,.82); --muted: rgba(34,26,20,.62); }
+:root:not([data-mode="dark"]) body:not(.m-open) .top.over { --fg: #221A14; --muted: rgba(34,26,20,.62); }
+:root[data-mode="dark"] .sky h1 .h-role .dim { color: rgba(245,236,222,.74); }
+@media (max-width: 1023.98px) { :root[data-mode="dark"] .sky { background: #0F1D24; } :root:not([data-mode="dark"]) .sky { background: #D3DED6; } }
+:root:not([data-mode="dark"]) .sky h1 .h-role .dim { color: rgba(34,26,20,.78); }

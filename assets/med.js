@@ -16,7 +16,7 @@
   var cv=el.querySelector('.m-fx'), cx=cv.getContext('2d');
   var rb=el.querySelector('.m-rb'), rbx=rb&&rb.getContext('2d');
   var fr=el.querySelector('.m-front'), frx=fr&&fr.getContext('2d'), FW=0, FH=0, front=[];
-  var wt=el.querySelector('.m-wt'), wx=wt&&wt.getContext('2d'), bgi=el.querySelector('.m-bg');
+  var wt=el.querySelector('.m-wt'), wx=wt&&wt.getContext('2d'), bgs={night:el.querySelector('.cb-night'),day:el.querySelector('.cb-day')},bgi=bgs.night;
   var W=840, H=756;
   var RINGS=[{x:416,y:394,rx:172,ry:32,a:[0,Math.PI]},{x:414,y:447,rx:162,ry:16,a:[1.6,1.6+Math.PI]}];
   var fine=matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -35,8 +35,8 @@
   function dot(x,y,r,a,c){var g=cx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+c+','+a+')');g.addColorStop(1,'rgba('+c+',0)');cx.fillStyle=g;cx.beginPath();cx.arc(x,y,r,0,6.2832);cx.fill();}
   function frame(t,dt){
     cx.setTransform(k,0,0,k,0,0);cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
-    var s=t/1000, dk=dark();
-    var C={spark:dk?'255,214,150':'255,196,130',mote:dk?'255,226,236':'255,214,180',fly:dk?'255,200,150':'245,160,90',rip:dk?'255,214,170':'255,255,255'};
+    var s=t/1000, dk=dark(); bgi=dk?bgs.night:bgs.day;
+    var C={spark:dk?'255,214,150':'255,196,130',mote:dk?'255,226,190':'255,214,170',fly:dk?'255,200,150':'245,160,90',rip:dk?'255,214,170':'255,255,255'};
     // water: the reflection sways row by row, more toward the viewer
     if(wx&&bgi.complete&&bgi.naturalWidth){var sx=bgi.naturalWidth/W;wx.setTransform(k,0,0,k,0,0);wx.clearRect(0,0,W,H);
       for(var y=556;y<H;y+=2){var d=(y-556)/(H-556),amp=.3+d*2.2,o=amp*Math.sin(y*.2-s*1.3)+amp*.45*Math.sin(y*.057+s*.7);
@@ -45,7 +45,7 @@
       // fade the swaying rows into the still sky at both sides, so there is no seam
       wx.globalCompositeOperation='destination-in';var fg=wx.createLinearGradient(0,0,W,0);fg.addColorStop(0,'rgba(0,0,0,0)');fg.addColorStop(.32,'#000');fg.addColorStop(.68,'#000');fg.addColorStop(1,'rgba(0,0,0,0)');wx.fillStyle=fg;wx.fillRect(0,0,W,H);wx.globalCompositeOperation='source-over';
       ripples=ripples.filter(function(r){r.t+=dt;var p=r.t/2.4;if(p>=1)return false;if(p<0)return true;var e=1-Math.pow(1-p,3),rx=14+e*230;wx.strokeStyle='rgba('+C.rip+','+(.55*(1-p))+')';wx.lineWidth=1.4;wx.beginPath();wx.ellipse(r.x,r.y,rx,rx*.1,0,0,6.2832);wx.stroke();return true;});
-      glints.forEach(function(g){var a=Math.max(0,Math.sin(s*g.w+g.p))*.45;if(a<.02)return;wx.strokeStyle='rgba(255,226,240,'+a+')';wx.lineWidth=1.2;wx.beginPath();wx.moveTo(g.x-g.l/2,g.y);wx.lineTo(g.x+g.l/2,g.y);wx.stroke();});
+      glints.forEach(function(g){var a=Math.max(0,Math.sin(s*g.w+g.p))*.45;if(a<.02)return;wx.strokeStyle='rgba(255,232,200,'+a+')';wx.lineWidth=1.2;wx.beginPath();wx.moveTo(g.x-g.l/2,g.y);wx.lineTo(g.x+g.l/2,g.y);wx.stroke();});
     }
     // the rings: back half behind the figure, front half in front, drawn crisp
     if(rbx){rbx.setTransform(k,0,0,k,0,0);rbx.clearRect(0,0,W,H);}
