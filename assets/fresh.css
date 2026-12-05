@@ -305,3 +305,13 @@ html:root:root body .stage :is(.sky-wide, .m-bg, .m-wt) { filter: none !importan
 :root[data-mode="dark"] .sky h1 .h-role .dim { color: rgba(245,236,222,.74); }
 @media (max-width: 1023.98px) { :root[data-mode="dark"] .sky { background: #0F1D24; } :root:not([data-mode="dark"]) .sky { background: #D3DED6; } }
 :root:not([data-mode="dark"]) .sky h1 .h-role .dim { color: rgba(34,26,20,.78); }
+
+/* ---------- One colour grade for the courtyard scene ---------- */
+:root[data-mode="dark"] html:root:root body .stage :is(.m-fg, .m-tail), :root[data-mode="dark"] .stage :is(.m-fg, .m-tail) { filter: brightness(.86) contrast(1.04) saturate(.92) sepia(.08) !important; }
+:root:not([data-mode="dark"]) .stage :is(.m-fg, .m-tail) { filter: brightness(1.02) contrast(1.03) saturate(.95) sepia(.06) !important; }
+:root[data-mode="dark"] .stage .ob { filter: brightness(.8) saturate(.85) sepia(.12) !important; }
+:root:not([data-mode="dark"]) .stage .ob { filter: brightness(1) saturate(.85) sepia(.1) !important; }
+/* shared light: warm from the arch, soft falloff to the sides; lifts blacks a touch for a filmic look */
+.stage::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  background: radial-gradient(55% 60% at 50% 62%, rgba(255,196,130,.10), rgba(255,196,130,0) 70%), linear-gradient(180deg, rgba(20,24,28,.0) 60%, rgba(20,24,28,.22) 100%); mix-blend-mode: soft-light; }
+:root:not([data-mode="dark"]) .stage::after { background: radial-gradient(60% 60% at 50% 55%, rgba(255,226,180,.25), rgba(255,226,180,0) 70%); }
