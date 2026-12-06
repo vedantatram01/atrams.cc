@@ -361,3 +361,64 @@ html:root:root body :is(.contact .copy, .u-copy) { color: #F5ECDE !important; bo
 /* contrast on the warm surface */
 :root:not([data-mode="dark"]) :is(.tv-oci dt, .tv-table th, table th) { color: #5E5348 !important; }
 :root:not([data-mode="dark"]) .h.pr { color: #4A36C9 !important; }
+
+/* ==========================================================================
+   Cinematic pass: one grade, one rhythm.
+   Colour: warm key (gold) against a cool ink-navy counterpoint, complementary
+   and used sparingly. Everything else sits in the umber to parchment range.
+   ========================================================================== */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+:root, :root[data-mode="dark"] { --fr-navy: #1B2540; --fr-navy-h: #24304F; }
+
+/* buttons: ink navy with a gold hairline, so the cool colour belongs to the warm scene */
+html:root:root body :is(.btn-p, .btn-primary, a.btn-primary, .contact .mail, .u-mail) { background: var(--fr-navy) !important; box-shadow: inset 0 0 0 1px rgba(227,184,119,.38), 0 10px 24px -14px rgba(10,14,30,.8) !important; }
+html:root:root body :is(.btn-p, .btn-primary, a.btn-primary, .contact .mail, .u-mail):hover { background: var(--fr-navy-h) !important; box-shadow: inset 0 0 0 1px rgba(227,184,119,.7), 0 0 0 4px rgba(227,184,119,.14) !important; }
+html:root:root body .sky .btn-p, html:root:root body .sky .btn-p:hover { box-shadow: inset 0 0 0 1px rgba(227,184,119,.45) !important; }
+.stats .st-xp { background: linear-gradient(155deg, #1B2540 0%, #26243A 50%, #4A3420 100%); box-shadow: inset 0 0 0 1px rgba(227,184,119,.22); }
+
+/* ---------- Hero: light, depth and grain ---------- */
+.stage { animation: cine-in 2.6s cubic-bezier(.2,.7,.1,1) both; }
+@keyframes cine-in { from { opacity: 0; transform: scale(1.06); filter: brightness(.6); } to { opacity: 1; transform: none; filter: none; } }
+/* light falling through the arch */
+.sky::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; mix-blend-mode: screen;
+  background: conic-gradient(from 180deg at 50% -8%, transparent 0deg 168deg, rgba(255,214,160,.16) 174deg, rgba(255,226,186,.22) 180deg, rgba(255,214,160,.16) 186deg, transparent 192deg 360deg);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 92%); mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 92%);
+  animation: beam 9s ease-in-out infinite alternate; }
+@keyframes beam { from { opacity: .7; } to { opacity: 1; } }
+:root:not([data-mode="dark"]) .sky::before { mix-blend-mode: soft-light; opacity: .9; }
+/* vignette and a warm floor haze */
+.sky::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; width: auto; height: auto; left: 0; bottom: 0; translate: none; filter: none; box-shadow: none;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(10,8,6,.42) 100%), linear-gradient(180deg, transparent 72%, rgba(255,196,130,.08) 88%, transparent 100%); }
+:root:not([data-mode="dark"]) .sky::after { background: radial-gradient(120% 90% at 50% 45%, transparent 60%, rgba(60,40,20,.2) 100%); }
+/* film grain over the whole page, very fine */
+body::after { content: ""; position: fixed; inset: -50%; z-index: 200; pointer-events: none; opacity: .055; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+:root:not([data-mode="dark"]) body::after { opacity: .04; }
+/* headline: cinematic weight and a soft key light */
+.sky h1 .h-name { letter-spacing: -.055em; text-shadow: 0 1px 0 rgba(0,0,0,.08); }
+:root[data-mode="dark"] .sky h1 .h-name { text-shadow: 0 0 40px rgba(255,200,140,.18); }
+html.still .stage, html.still .sky::before { animation: none !important; }
+@media (prefers-reduced-motion: reduce) { .stage, .sky::before { animation: none !important; } }
+
+/* ---------- Work: images share the grade ---------- */
+#work .card .media { background: #E9E1D3 !important; }
+#work .card .media :is(img, video) { filter: sepia(.1) saturate(1.04) contrast(1.02); }
+:root[data-mode="dark"] #work .card .media :is(img, video) { filter: sepia(.12) saturate(1.02) brightness(.96) contrast(1.03); }
+#work .card .media { box-shadow: 0 30px 60px -36px rgba(10,8,6,.55); }
+
+/* band: outline words readable, gold dots */
+.mq span:nth-child(2n) { -webkit-text-stroke-color: color-mix(in srgb, var(--fr-fg) 45%, transparent) !important; }
+.mq span::after { background: #E3B877 !important; box-shadow: 0 0 10px rgba(227,184,119,.6) !important; }
+
+/* ---------- One vertical rhythm: 128 / 96 / 72 ---------- */
+:root { --gap-s: 128px; }
+@media (max-width: 1023.98px) { :root { --gap-s: 96px; } }
+@media (max-width: 720px) { :root { --gap-s: 72px; } }
+.stats { margin-top: calc(var(--gap-s) * .5) !important; }
+.band { margin-top: calc(var(--gap-s) * .625) !important; }
+#work, #writing { margin-top: var(--gap-s) !important; }
+#skills.inv { margin-top: var(--gap-s) !important; padding-top: var(--gap-s) !important; padding-bottom: var(--gap-s) !important; }
+.contact.inv { margin-top: var(--gap-s) !important; padding-top: var(--gap-s) !important; padding-bottom: var(--gap-s) !important; }
+.sh { margin-bottom: 48px !important; align-items: end; }
+@media (max-width: 720px) { .sh { margin-bottom: 32px !important; } }
+#writing .posts { margin-top: 0; }
