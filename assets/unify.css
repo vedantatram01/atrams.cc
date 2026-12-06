@@ -1,13 +1,13 @@
 /* Shared page ending for every page except the home page, matching it exactly:
    next case study, the inverted contact band and the footer. Same tokens as home.css. */
 .u-next, .u-contact, .u-foot {
-  --u-bg: #F6F0E6; --u-fg: #15110D; --u-soft: #4A3E33; --u-muted: #74675A; --u-line: #E4D9C7; --u-surface: #EFE6D6; --u-plate: #E7E7E5; --u-acc: #A84E08;
+  --u-bg: #F5F6F8; --u-fg: #0A0D14; --u-soft: #3A4150; --u-muted: #5F6778; --u-line: #DDE1E8; --u-surface: #ECEEF2; --u-plate: #E7E7E5; --u-acc: #A84E08;
   --u-ease: cubic-bezier(.2,.7,.1,1);
   font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
   -webkit-font-smoothing: antialiased;
 }
 :root[data-mode="dark"] :is(.u-next, .u-contact, .u-foot) {
-  --u-bg: #15110D; --u-fg: #F5ECDE; --u-soft: #D6CAB8; --u-muted: #A89A87; --u-line: #2E261E; --u-surface: #1E1913; --u-plate: #1E1913; --u-acc: #FFB46E;
+  --u-bg: #0A0D14; --u-fg: #E9ECF2; --u-soft: #C2C8D4; --u-muted: #8D96A8; --u-line: #1F2635; --u-surface: #121722; --u-plate: #121722; --u-acc: #D9A04A;
 }
 :is(.u-next, .u-contact, .u-foot) * { font-family: inherit !important; box-sizing: border-box; }
 .u-wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
@@ -35,7 +35,7 @@
 
 /* Contact band: inverted, full width, same as the home page */
 .u-contact { position: relative; z-index: 60; padding: 128px 0; background: var(--u-fg); color: var(--u-bg); }
-:root[data-mode="dark"] .u-contact { --u-acc: #FFB46E; }
+:root[data-mode="dark"] .u-contact { --u-acc: #D9A04A; }
 .u-big { margin: 0; max-width: 12em; font-size: clamp(44px, 7vw, 112px) !important; font-weight: 500 !important; line-height: .96 !important; letter-spacing: -.06em !important; color: var(--u-bg) !important; text-wrap: balance; }
 .u-acc { color: var(--u-acc); }
 .u-mailrow { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
@@ -66,7 +66,7 @@ html:root body h1:not(.u-big) { font-size: clamp(48px, 6.4vw, 96px) !important; 
 html:root body .hero h1 { max-width: 12em; }
 @media (max-width: 767.98px) { main + .u-contact, main + .u-next { margin-top: 64px; } }
 /* Labels on tinted panels need a darker grey to reach 4.5:1 */
-html:root body .tv-oci dt, html:root body table th { color: color-mix(in srgb, var(--text, #15110D) 62%, var(--bg, #F6F0E6)) !important; }
+html:root body .tv-oci dt, html:root body table th { color: color-mix(in srgb, var(--text, #0A0D14) 62%, var(--bg, #F5F6F8)) !important; }
 html:root body .tv-oci > div:nth-child(3) dt { color: inherit !important; opacity: .72; }
 
 /* ---------- Nav: identical to the home page on every page ---------- */
@@ -75,15 +75,15 @@ html:root body .nav .logo .lw b, html:root body .nav .logo .lw span { font-weigh
 html:root body .nav-r { gap: 0 !important; margin-right: 0 !important; }
 @media (min-width: 768px) {
   html:root body .nav .menu { gap: 4px !important; margin: 0 !important; }
-  html:root body .nav .menu .pill, html:root body .nav .d-contact { height: 34px !important; min-height: 34px !important; padding: 0 12px !important; margin: 0 !important; display: inline-flex !important; align-items: center !important; font-size: 14px !important; line-height: 22px !important; font-weight: 400 !important; border-radius: 5px !important; color: #4A3E33 !important; background: transparent !important; box-shadow: none !important; border: 0 !important; }
-  :root[data-mode="dark"] body .nav .menu .pill, :root[data-mode="dark"] body .nav .d-contact { color: #D6CAB8 !important; }
+  html:root body .nav .menu .pill, html:root body .nav .d-contact { height: 34px !important; min-height: 34px !important; padding: 0 12px !important; margin: 0 !important; display: inline-flex !important; align-items: center !important; font-size: 14px !important; line-height: 22px !important; font-weight: 400 !important; border-radius: 5px !important; color: #3A4150 !important; background: transparent !important; box-shadow: none !important; border: 0 !important; }
+  :root[data-mode="dark"] body .nav .menu .pill, :root[data-mode="dark"] body .nav .d-contact { color: #C2C8D4 !important; }
   html:root body .nav .menu .pill:hover, html:root body .nav .d-contact:hover { color: var(--text) !important; background: var(--mat) !important; }
   html:root body .nav .menu .pill[aria-current] { color: var(--text) !important; background: var(--mat) !important; box-shadow: inset 0 0 0 1px var(--line) !important; }
   html:root body .nav .d-contact { margin-left: 4px !important; }
   html:root body .nav-r > .mode { margin: 0 -8px 0 12px !important; }
 }
-html:root body .nav-r > .mode, html:root body .nav .menu-btn { width: 36px !important; height: 36px !important; border-radius: 5px !important; color: #4A3E33 !important; }
-:root[data-mode="dark"] body .nav-r > .mode, :root[data-mode="dark"] body .nav .menu-btn { color: #D6CAB8 !important; }
+html:root body .nav-r > .mode, html:root body .nav .menu-btn { width: 36px !important; height: 36px !important; border-radius: 5px !important; color: #3A4150 !important; }
+:root[data-mode="dark"] body .nav-r > .mode, :root[data-mode="dark"] body .nav .menu-btn { color: #C2C8D4 !important; }
 html:root body .nav-r > .mode:hover, html:root body .nav .menu-btn:hover { background: var(--mat) !important; color: var(--text) !important; }
 html:root body .nav-r > .mode svg { width: 18px !important; height: 18px !important; stroke-width: 1.6 !important; }
 @media (max-width: 767.98px) {
@@ -116,7 +116,7 @@ html:root body.menu-open .nav::before { background: var(--bg); }
 /* Expand/collapse rows: full 44px target */
 html:root body main summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
 /* Back to top on long pages */
-.u-top { position: fixed; right: 20px; bottom: 20px; z-index: 70; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 5px; background: var(--text, #15110D); color: var(--bg, #F6F0E6); box-shadow: 0 8px 24px rgba(0,0,0,.18); cursor: pointer; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .25s, transform .25s; }
+.u-top { position: fixed; right: 20px; bottom: 20px; z-index: 70; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 5px; background: var(--text, #0A0D14); color: var(--bg, #F5F6F8); box-shadow: 0 8px 24px rgba(0,0,0,.18); cursor: pointer; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .25s, transform .25s; }
 .u-top.on { opacity: 1; transform: none; pointer-events: auto; }
 .u-top:focus-visible { outline: 2px solid var(--u-acc); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .u-top { transition: none; } }
@@ -145,8 +145,8 @@ html.mode-fade, html.mode-fade *, html.mode-fade *::before, html.mode-fade *::af
 @media (min-width: 768px) {
   html:root body .nav .menu.has-ind .pill:not(.nav-cta), html:root body .nav .menu.has-ind .pill:not(.nav-cta):hover, html:root body .nav .menu.has-ind .pill:not(.nav-cta)[aria-current] { background: transparent !important; box-shadow: none !important; }
 }
-.nav-ind { background: #EFE6D6 !important; box-shadow: inset 0 0 0 1px #DED2BE !important; }
-:root[data-mode="dark"] .nav-ind { background: #1E1913 !important; box-shadow: inset 0 0 0 1px #3A3026 !important; }
+.nav-ind { background: #ECEEF2 !important; box-shadow: inset 0 0 0 1px #D5DAE2 !important; }
+:root[data-mode="dark"] .nav-ind { background: #121722 !important; box-shadow: inset 0 0 0 1px #2A3142 !important; }
 
 /* Nav: links centred in the bar, Resume and mode on the right */
 @media (min-width: 768px) {
@@ -161,7 +161,7 @@ html.mode-fade, html.mode-fade *, html.mode-fade *::before, html.mode-fade *::af
 @media (min-width: 768px) { html:root body .nav .nav-r > .mode { width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important; } }
 
 /* Contact band: the hero's night sky closes every page, in both modes */
-.u-contact, :root[data-mode="dark"] .u-contact { --u-bg: #F1EDF8; --u-fg: #1A1433; --u-acc: #FFB46E;
+.u-contact, :root[data-mode="dark"] .u-contact { --u-bg: #F1EDF8; --u-fg: #1A1433; --u-acc: #D9A04A;
   background: linear-gradient(180deg, rgba(26,20,51,.92) 0%, rgba(26,20,51,.55) 45%, rgba(26,20,51,.82) 100%), url("hero/bg.webp?v=4") center 4% / cover no-repeat, #1A1433; }
 :root[data-mode="dark"] .u-copy.ok, :root:not([data-mode="dark"]) .u-copy.ok { color: #4ADE80; }
 .u-mail span { color: #A84E08; }

@@ -4,15 +4,15 @@
 html:root {
   --f: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --sans: var(--f); --display: var(--f);
-  --bg: #F6F0E6; --surface: #F6F0E6; --mat: #EFE6D6; --text: #15110D; --soft: #4A3E33; --muted: #74675A; --line: #E4D9C7;
-  --g200: #EFE6D6; --g300: #E4D9C7;
-  --d-glass: color-mix(in srgb, #F6F0E6 86%, transparent); --d-hair: #E4D9C7; --d-hi: transparent; --d-chip: transparent; --d-s2: #F2EADC;
+  --bg: #F5F6F8; --surface: #F5F6F8; --mat: #ECEEF2; --text: #0A0D14; --soft: #3A4150; --muted: #5F6778; --line: #DDE1E8;
+  --g200: #ECEEF2; --g300: #DDE1E8;
+  --d-glass: color-mix(in srgb, #F5F6F8 86%, transparent); --d-hair: #DDE1E8; --d-hi: transparent; --d-chip: transparent; --d-s2: #EEF0F4;
   --r-ease: cubic-bezier(.2,.7,.1,1);
 }
 html:root[data-mode="dark"] {
-  --bg: #15110D; --surface: #15110D; --mat: #1E1913; --text: #F5ECDE; --soft: #D6CAB8; --muted: #A89A87; --line: #2E261E;
-  --g200: #1E1913; --g300: #2E261E;
-  --d-glass: color-mix(in srgb, #15110D 86%, transparent); --d-hair: #2E261E; --d-s2: #19140F;
+  --bg: #0A0D14; --surface: #0A0D14; --mat: #121722; --text: #E9ECF2; --soft: #C2C8D4; --muted: #8D96A8; --line: #1F2635;
+  --g200: #121722; --g300: #1F2635;
+  --d-glass: color-mix(in srgb, #0A0D14 86%, transparent); --d-hair: #1F2635; --d-s2: #0E121B;
 }
 
 /* Type */

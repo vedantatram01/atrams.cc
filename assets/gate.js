@@ -1,9 +1,29 @@
-/* Hero: the nav sits clear over the scene until it scrolls away; the picture eases up a touch as you scroll. */
+/* Hero: a two-layer scene (room + figure) sized like object-fit: cover, with parallax.
+   Scroll: the room drifts slower than the figure, the words lift and fade. Pointer: layers shift by depth.
+   Off with reduced motion or "Pause animations". */
 (function(){
   var sky=document.querySelector('.sky'), bar=document.getElementById('topbar'), root=document.documentElement;
   if(!sky) return;
-  var imgs=sky.querySelectorAll('.gate img'), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, q=0;
-  function on(){q=0;var r=sky.getBoundingClientRect();if(bar)bar.classList.toggle('over',r.bottom>72);
-    if(!reduce&&!root.classList.contains('still')){var y=Math.max(0,Math.min(-r.top,r.height))*.14;for(var i=0;i<imgs.length;i++)imgs[i].style.transform='translate3d(0,'+y.toFixed(1)+'px,0)';}}
-  addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(on);},{passive:true});addEventListener('resize',on);on();
+  var box=sky.querySelector('.gbox'), bg=sky.querySelector('.gl-bg'), fig=sky.querySelector('.gl-fig'), hx=sky.querySelector('.sky-hx');
+  var R=3344/1882, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fit(){var w=sky.clientWidth,h=sky.clientHeight,bw=w,bh=w/R;if(bh<h){bh=h;bw=h*R;}if(w<720&&bw>w*2.1){bw=w*2.1;bh=bw/R;}
+    var bleed=1.06;box.style.width=(bw*bleed)+'px';box.style.height=(bh*bleed)+'px';}
+  var px=0,py=0,tx=0,ty=0,sy=0,raf=0;
+  function still(){return reduce||root.classList.contains('still');}
+  function frame(){raf=0;px+=(tx-px)*.08;py+=(ty-py)*.08;
+    var r=sky.getBoundingClientRect();if(bar)bar.classList.toggle('over',r.bottom>72);
+    sy=Math.max(0,Math.min(-r.top,r.height));
+    if(still()){bg.style.transform=fig.style.transform=hx.style.transform='';hx.style.opacity='';return;}
+    bg.style.transform='translate3d('+(px*-10).toFixed(2)+'px,'+(sy*.32+py*-6).toFixed(2)+'px,0) scale('+(1+sy/6000).toFixed(4)+')';
+    fig.style.transform='translate3d('+(px*14).toFixed(2)+'px,'+(sy*.12+py*8).toFixed(2)+'px,0)';
+    hx.style.transform='translate3d(0,'+(sy*-.18).toFixed(1)+'px,0)';hx.style.opacity=Math.max(0,1-sy/520).toFixed(3);
+    if(Math.abs(tx-px)>.002||Math.abs(ty-py)>.002)raf=requestAnimationFrame(frame);}
+  function kick(){if(!raf)raf=requestAnimationFrame(frame);}
+  fit();addEventListener('resize',function(){fit();kick();});
+  addEventListener('scroll',kick,{passive:true});
+  if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+    sky.addEventListener('pointermove',function(e){var r=sky.getBoundingClientRect();tx=(e.clientX-r.left)/r.width*2-1;ty=(e.clientY-r.top)/r.height*2-1;kick();});
+    sky.addEventListener('pointerleave',function(){tx=ty=0;kick();});}
+  new MutationObserver(kick).observe(root,{attributes:true,attributeFilter:['class']});
+  kick();
 })();

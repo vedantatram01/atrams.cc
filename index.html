@@ -21,11 +21,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/hero/gate-day.webp?v=1">
-<link rel="stylesheet" href="assets/home.css?v=202612060152">
-<link rel="stylesheet" href="assets/fresh.css?v=202612060152">
+<link rel="preload" as="image" href="assets/hero/gate2-day-bg.webp?v=1">
+<link rel="stylesheet" href="assets/home.css?v=202612060203">
+<link rel="stylesheet" href="assets/fresh.css?v=202612060203">
 <script>(function(){var m;try{m=localStorage.getItem("io-mode")}catch(e){}document.documentElement.setAttribute("data-mode",m||"dark")})();</script>
-<meta name="theme-color" content="#14110E">
+<meta name="theme-color" content="#0A0D14">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -52,8 +52,10 @@
 <main id="main">
   <section class="hero sky" id="top" aria-labelledby="hero-h">
     <div class="gate" role="img" aria-label="Illustration of Vedant meditating on a polished floor beneath a tall arch, his Dalmatian beside him, with the Chicago skyline across the lake">
-      <img class="g-day" src="assets/hero/gate-day.webp?v=1" alt="" width="3344" height="1882" fetchpriority="high">
-      <img class="g-night" src="assets/hero/gate-night.webp?v=2" alt="" width="3344" height="1882">
+      <div class="gbox">
+        <div class="gl gl-bg"><img class="g-day" src="assets/hero/gate2-day-bg.webp?v=1" alt="" width="3344" height="1882" fetchpriority="high"><img class="g-night" src="assets/hero/gate2-night-bg.webp?v=1" alt="" width="3344" height="1882"></div>
+        <div class="gl gl-fig"><img class="g-day" src="assets/hero/gate2-day-fig.webp?v=1" alt="" width="990" height="756" fetchpriority="high"><img class="g-night" src="assets/hero/gate2-night-fig.webp?v=1" alt="" width="990" height="756"></div>
+      </div>
     </div>
     <div class="sky-shade" aria-hidden="true"></div>
     <div class="wrap sky-hx">
@@ -238,8 +240,8 @@
   if(!reduce&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){var v=x.target;if(x.isIntersecting){v.preload='auto';var r=v.play();r&&r.catch&&r.catch(function(){});}else v.pause();});},{rootMargin:'200px'});document.querySelectorAll('video.vid').forEach(function(v){v.muted=true;io.observe(v);});}
 })();
 </script>
-<script src="assets/gate.js?v=202612060152" defer></script>
-<script src="assets/fx.js?v=202612060152" defer></script>
-<script src="assets/unify.js?v=202612060152" defer></script>
+<script src="assets/gate.js?v=202612060203" defer></script>
+<script src="assets/fx.js?v=202612060203" defer></script>
+<script src="assets/unify.js?v=202612060203" defer></script>
 </body>
 </html>
