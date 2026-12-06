@@ -636,3 +636,5 @@ html:root:root body :is(.nav .menu a[aria-current], .top .links a[aria-current])
 .cap h3 { grid-column: 1 !important; }
 .cap .go { grid-column: 2 !important; }
 .cap .kind { grid-column: 1 / -1 !important; padding-left: 0 !important; }
+html:root:root body :is(.top .name, .nav .logo) .wm { letter-spacing: -.02em !important; font-size: 17px !important; font-weight: 600 !important; text-transform: none !important; }
+html:root:root body :is(.top .name, .nav .logo):hover .wm { letter-spacing: -.02em !important; }
