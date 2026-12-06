@@ -606,7 +606,7 @@ html:root:root body :is(.contact .copy, .u-copy) { color: #E9ECF2 !important; bo
 .gate .gbox { position: absolute; left: 50%; bottom: -2%; translate: -50% 0; width: 100%; height: 100%; }
 .gate .gl { position: absolute; will-change: transform; }
 .gate .gl-bg { inset: 0; }
-.gate .gl-fig { left: 36.827%; top: 52.577%; width: 29.575%; height: 39.692%; }
+.gate .gl-fig { left: 36.827%; top: 52.657%; width: 29.560%; height: 40.515%; }
 .gate .gl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; transition: opacity .8s ease; }
 .gate img.g-night { opacity: 0; }
 :root[data-mode="dark"] .gate img.g-night { opacity: 1; }
