@@ -70,29 +70,41 @@
     window.addEventListener("load", function () { go(id0, false); });
   }
 })();
-/* Side rail steps aside while a wide figure or table passes beneath it, so they never overlap */
+/* Side rail and wide figures share the page without overlapping.
+   On wide screens the rail stays put; any figure or table that would reach under it
+   starts just to the right of the rail instead. No fading in and out while reading. */
 (function () {
   var toc = document.getElementById("toc"); if (!toc) return;
   var wq = matchMedia("(min-width: 1400px)");
-  var wide = [];
-  function collect() {
+  var done = [];
+  function reset() {
+    done.forEach(function (el) { el.style.removeProperty("margin-left"); el.style.removeProperty("width"); el.style.removeProperty("max-width"); el.classList.remove("rail-clear"); });
+    done = [];
+  }
+  function lay() {
+    reset();
+    toc.classList.remove("d-hide");
+    if (!wq.matches) return;
+    var vis = toc.style.visibility; toc.style.visibility = "hidden"; toc.classList.add("measure");
     var tr = toc.getBoundingClientRect();
-    var railRight = tr.width ? tr.right + 16 : 0;
-    wide = Array.prototype.filter.call(document.querySelectorAll("main .sec > *, main .sec figure, main .sec table, main .breakout"), function (el) {
-      var r = el.getBoundingClientRect(); return r.width > 0 && r.left < railRight;
+    toc.classList.remove("measure"); toc.style.visibility = vis;
+    if (!tr.width) return;
+    var edge = tr.right + 32, vw = document.documentElement.clientWidth;
+    var els = document.querySelectorAll("main .sec > *, main .sec figure, main .sec table, main .breakout, main .chap figure, main .chap .wide");
+    Array.prototype.forEach.call(els, function (el) {
+      if (done.some(function (d) { return d.contains(el); })) return;
+      var r = el.getBoundingClientRect();
+      if (!r.width || r.left >= edge || r.width >= vw * 0.98) return;
+      var cs = getComputedStyle(el), d = edge - r.left;
+      el.style.setProperty("margin-left", (parseFloat(cs.marginLeft) + d) + "px", "important");
+      el.style.setProperty("width", (r.width - d) + "px", "important");
+      el.style.setProperty("max-width", "none", "important");
+      el.classList.add("rail-clear");
+      done.push(el);
     });
   }
-  var t = false;
-  function check() {
-    t = false;
-    if (!wq.matches) { toc.classList.remove("d-hide"); return; }
-    var tr = toc.getBoundingClientRect(); var hit = false;
-    for (var i = 0; i < wide.length && !hit; i++) { var r = wide[i].getBoundingClientRect(); if (r.bottom > tr.top - 8 && r.top < tr.bottom + 8) hit = true; }
-    toc.classList.toggle("d-hide", hit);
-  }
-  function on() { if (!t) { t = true; requestAnimationFrame(check); } }
-  function re() { toc.classList.remove("d-hide"); collect(); check(); }
-  window.addEventListener("scroll", on, { passive: true });
-  window.addEventListener("resize", function () { clearTimeout(re.t); re.t = setTimeout(re, 150); });
-  window.addEventListener("load", re); re();
+  window.addEventListener("resize", function () { clearTimeout(lay.t); lay.t = setTimeout(lay, 150); });
+  window.addEventListener("load", lay);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
+  lay();
 })();

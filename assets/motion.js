@@ -27,7 +27,7 @@
   }
 
   /* 2. Sliding numbers: big figures count up once, when they come into view */
-  var nums = document.querySelectorAll(".m-num, .srcs li:not(.q) b, .tv-stats li b, .tv-src li b");
+  var nums = []; /* figures are shown as they are: no count-up, so nothing shifts while scrolling */
   function parse(t) {
     var m = t.match(/^([^0-9]*)([0-9][0-9,]*\.?[0-9]*)(.*)$/);
     if (!m) return null;

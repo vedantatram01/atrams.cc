@@ -528,8 +528,6 @@ body::after { opacity: .03 !important; }
 .sky-hx { align-items: flex-start !important; padding-top: clamp(112px, 15vh, 150px) !important; }
 .sky h1 { gap: 0 !important; }
 .sky h1 .h-name { font-size: clamp(52px, 6.4vw, 96px) !important; font-weight: 600 !important; letter-spacing: -.045em !important; line-height: 1 !important; text-shadow: none !important; }
-.sky h1 .h-rule { display: block; width: 48px; height: 2px; margin: 26px auto 22px; border-radius: 1px; background: #B98A3E; }
-:root[data-mode="dark"] .sky h1 .h-rule { background: #D9A04A; }
 .sky h1 .h-role { font-size: clamp(18px, 1.6vw, 24px) !important; line-height: 1.45 !important; font-weight: 400 !important; color: var(--soft) !important; max-width: 27em !important; }
 .sky h1 .h-role .dim { color: inherit !important; }
 html:root:root body .sky .ctas { margin-top: 36px !important; gap: 20px !important; }
@@ -557,7 +555,10 @@ body:not(.m-open) .top.over.scrolled::before { opacity: .96 !important; }
 html:root:root body .sky .btn-s { background: transparent !important; }
 :root:not([data-mode="dark"]) html:root:root body .sky .btn-s { background: rgba(255,255,255,.4) !important; }
 @media (max-width: 720px) {
-  .gate img { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%); mask-image: linear-gradient(180deg, transparent 0, #000 22%); }
+  /* Phones: the scene sits low; the sky above it continues the scene's own top colour, so there is no seam */
+  html:root:root body .gate { background: linear-gradient(180deg, var(--bg) 0, rgb(234,238,242) 30%); }
+  html:root:root[data-mode="dark"] body .gate { background: linear-gradient(180deg, var(--bg) 0, rgb(38,53,86) 30%); }
+  html:root:root body .gate .gl-bg img { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%); mask-image: linear-gradient(180deg, transparent 0, #000 18%); }
 }
 
 /* ==========================================================================
@@ -605,7 +606,7 @@ html:root:root body :is(.contact .copy, .u-copy) { color: #E9ECF2 !important; bo
 .gate .gbox { position: absolute; left: 50%; bottom: -2%; translate: -50% 0; width: 100%; height: 100%; }
 .gate .gl { position: absolute; will-change: transform; }
 .gate .gl-bg { inset: 0; }
-.gate .gl-fig { left: 36.81%; top: 52.55%; width: 29.6%; height: 40.17%; }
+.gate .gl-fig { left: 36.827%; top: 52.577%; width: 29.575%; height: 39.692%; }
 .gate .gl img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; transition: opacity .8s ease; }
 .gate img.g-night { opacity: 0; }
 :root[data-mode="dark"] .gate img.g-night { opacity: 1; }
@@ -616,13 +617,12 @@ html:root:root body :is(.contact .copy, .u-copy) { color: #E9ECF2 !important; bo
 .sky-fade { display: block !important; height: 120px !important; margin-top: -120px !important; position: relative; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent, var(--fr-bg)) !important; }
 :root:not([data-mode="dark"]) .sky, :root:not([data-mode="dark"]) body:not(.m-open) .top.over { --fg: #12151D; --soft: #3A4150; --muted: #5F6778; --bg: #F5F6F8; }
 :root[data-mode="dark"] .sky, :root[data-mode="dark"] body:not(.m-open) .top.over { --fg: #EEF1F6; --soft: rgba(238,241,246,.8); --muted: rgba(238,241,246,.66); --bg: #0A0D14; }
-.sky h1 .h-rule, :root[data-mode="dark"] .sky h1 .h-rule { background: var(--hl) !important; }
-:root[data-mode="dark"] .sky h1 .h-rule { background: #D9A04A !important; }
 :root:not([data-mode="dark"]) html:root:root body .sky .btn-s, html:root:root body .sky .btn-s { background: transparent !important; }
 :root:not([data-mode="dark"]) body:not(.m-open) .top.over.scrolled::before { background: #F5F6F8 !important; }
 .sky-hx { will-change: transform, opacity; }
 @media (max-width: 720px) {
-  .gate img { -webkit-mask-image: none !important; mask-image: none !important; }
+  .gate .gl-fig img { -webkit-mask-image: none !important; mask-image: none !important; }
+  .gate .gl-bg img { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%) !important; mask-image: linear-gradient(180deg, transparent 0, #000 22%) !important; }
   .gate .gbox { bottom: 0; }
 }
 @media (max-width: 720px) { .gate .gbox { bottom: 0; } .gate { background: linear-gradient(180deg, #F5F6F8, #E3E7EE); } :root[data-mode="dark"] .gate { background: linear-gradient(180deg, #0A0D14, #121A30); } }
@@ -638,3 +638,30 @@ html:root:root body :is(.nav .menu a[aria-current], .top .links a[aria-current])
 .cap .kind { grid-column: 1 / -1 !important; padding-left: 0 !important; }
 html:root:root body :is(.top .name, .nav .logo) .wm { letter-spacing: -.02em !important; font-size: 17px !important; font-weight: 600 !important; text-transform: none !important; }
 html:root:root body :is(.top .name, .nav .logo):hover .wm { letter-spacing: -.02em !important; }
+
+/* ===== Typography system (Dec 2026): one scale, one rhythm =====
+   Scale: 14 meta · 16 reading · 20 subhead · 24 pull · 28–38 section · display.
+   Reading text 16/1.6, meta 14/1.5, headings tight, balanced wrap, weight steps 400/600. */
+html:root:root body { font-kerning: normal; font-optical-sizing: auto; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+html:root:root body :is(h1,h2,h3,h4) { text-wrap: balance; }
+html:root:root body main :is(p,li,figcaption,blockquote) { text-wrap: pretty; }
+html:root:root body main :is(section.sec, section.about, header.intro) :is(p, li, dd, blockquote) { line-height: 1.6 !important; }
+html:root:root body main :is(section.sec, section.about) :is(h2) { font-size: clamp(28px, 2.6vw, 36px) !important; line-height: 1.15 !important; font-weight: 600 !important; letter-spacing: -.028em !important; }
+html:root:root body main :is(section.sec, section.about) h3:not(.h4) { font-size: 20px !important; line-height: 1.35 !important; font-weight: 600 !important; letter-spacing: -.012em !important; }
+html:root:root body main :is(section.sec, section.about) :is(h4, h3.h4) { font-size: 16px !important; line-height: 1.45 !important; font-weight: 600 !important; letter-spacing: -.004em !important; }
+html:root:root body main :is(section.sec, section.about, figure, header.intro) :is(figcaption, .cap, p.k, .fl-k, .st-k, .sb-l, .eb-h, .who, .sb-key, .vf-st, li.h, .own, .pbar i, .pbar s, .why span, .co-k, .candid figcaption) { font-size: 14px !important; line-height: 1.5 !important; }
+html:root:root body main :is(section.sec, figure) figcaption :is(p, li) { font-size: 15px !important; line-height: 1.55 !important; }
+html:root:root body main :is(section.sec, section.about) p.pull { font-size: clamp(21px, 1.9vw, 26px) !important; line-height: 1.3 !important; letter-spacing: -.015em !important; font-weight: 600 !important; }
+html:root:root body main :is(.tv-stats, .stat-row, .stats, .glance, .meta) { font-variant-numeric: tabular-nums; }
+html:root:root body main :is(section.sec, #_t) h3.k { font-size: 20px !important; line-height: 1.35 !important; font-weight: 600 !important; letter-spacing: -.012em !important; }
+html:root:root body main :is(.cb, #_t) h3.ct { font-size: 20px !important; line-height: 1.35 !important; font-weight: 600 !important; letter-spacing: -.012em !important; }
+html:root:root body main :is(.writing, #_t) h2.vh { font-size: clamp(28px, 2.6vw, 36px) !important; line-height: 1.15 !important; font-weight: 600 !important; letter-spacing: -.028em !important; }
+html:root:root body main :is(section.sec, #_t) p.m-num { line-height: .95 !important; }
+html:root:root body main :is(section.sec, #_t) :is(p.m-lead) { line-height: 1.3 !important; letter-spacing: -.012em !important; }
+html:root:root body main :is(section.sec, #_t) :is(p.tv-take, p.nm) { line-height: 1.4 !important; }
+html:root:root body main :is(header.intro, section.about, #_t) p.lede { font-size: clamp(18px, 1.5vw, 20px) !important; line-height: 1.55 !important; }
+@media (max-width: 720px) {
+  html:root:root body main :is(section.sec, section.about) h3:not(.h4) { font-size: 18px !important; }
+}
+/* Hero: name and role separated by space, not a rule */
+html:root:root body .sky h1 .h-role { margin-top: clamp(18px, 2.2vw, 28px) !important; }
