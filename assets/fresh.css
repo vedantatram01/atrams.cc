@@ -261,7 +261,7 @@ html:root:root body :is(.top .name, .nav .logo):hover .wm { letter-spacing: .28e
 .stats .st-xp { background: linear-gradient(150deg, #1F2A6B 0%, #3B2C8E 60%, #5B3FD6 100%); box-shadow: none; color: #fff; overflow: hidden; }
 .st-xp::after { content: ""; position: absolute; right: -40px; top: -40px; width: 150px; height: 150px; border-radius: 50%; border: 1.5px solid rgba(255,200,140,.55); transform: rotateX(70deg); box-shadow: 0 0 18px rgba(255,170,100,.35); pointer-events: none; }
 .st-xp .st-n { display: flex; align-items: baseline; gap: 8px; }
-.st-xp .cnt-up { font-size: 64px; font-weight: 600; letter-spacing: -.05em; line-height: .9; }
+.st-xp .cnt-num, .st-xp .cnt-up { font-size: 64px; font-weight: 600; letter-spacing: -.05em; line-height: .9; }
 .st-xp .st-u { font-size: 18px; font-weight: 600; }
 .stats .st-xp .st-l { color: rgba(255,255,255,.8); font-size: 15px; }
 @media (max-width: 1100px) { .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); } .st-xp { grid-row: span 2; } }
@@ -631,3 +631,8 @@ html:root:root body :is(.contact .copy, .u-copy) { color: #E9ECF2 !important; bo
 #work .card .media :is(img, video), :root[data-mode="dark"] #work .card .media :is(img, video) { filter: none !important; }
 html:root:root body .nav-ind, html:root:root body .top .nav-ind { background: var(--fr-surface) !important; box-shadow: inset 0 0 0 1px var(--fr-line) !important; }
 html:root:root body :is(.nav .menu a[aria-current], .top .links a[aria-current]) { background: transparent; }
+.cols .col { padding-top: 24px; }
+.cap { grid-template-columns: minmax(0, 1fr) auto !important; padding-left: 0 !important; }
+.cap h3 { grid-column: 1 !important; }
+.cap .go { grid-column: 2 !important; }
+.cap .kind { grid-column: 1 / -1 !important; padding-left: 0 !important; }
