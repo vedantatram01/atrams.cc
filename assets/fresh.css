@@ -433,3 +433,76 @@ html:root:root body #skills ul.kw li { font-size: 14px; padding: 9px 13px; }
 html:root:root body #skills ul.kw-tools { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; background: none; line-height: 1; }
 html:root:root body #skills ul.kw-tools li { padding: 9px 13px; border-radius: 5px; font-size: 14px; font-weight: 500; color: #F0D6A6; background: rgba(227,184,119,.12); box-shadow: inset 0 0 0 1px rgba(227,184,119,.45); }
 html:root:root body #skills ul.kw-tools li::before { content: none; }
+
+/* ==========================================================================
+   Colour system (final). 60 / 30 / 10:
+   60  neutrals: warm paper by day, warm ink by night (backgrounds, surfaces)
+   30  ink: text and the dark bands
+   10  two roles only. Navy = action (buttons, links, focus, active states).
+       Gold = a rare highlight (one phrase per band, small badges). No glows.
+   ========================================================================== */
+:root, :root:not([data-mode="dark"]) {
+  --fr-bg: #F7F3EC; --fr-surface: #EFE8DC; --fr-line: #E1D7C6;
+  --fr-fg: #1E1914; --fr-soft: #463C33; --fr-muted: #6B6054;
+  --fr-acc: #1B2540; --fr-acc-h: #26335A; --fr-acc-ink: #FFFFFF; --fr-acc-text: #2A3A6B;
+  --hl: #9A6A24;            /* gold, on light grounds */
+  --hl-on-dark: #E2B972;    /* gold, on dark grounds */
+}
+:root[data-mode="dark"] {
+  --fr-bg: #14110E; --fr-surface: #1C1814; --fr-line: #2C261F;
+  --fr-fg: #F2EBDF; --fr-soft: #D0C5B5; --fr-muted: #A19484;
+  --fr-acc: #2B3A6E; --fr-acc-h: #34467F; --fr-acc-ink: #FFFFFF; --fr-acc-text: #AEBBE6;
+  --hl: #E2B972; --hl-on-dark: #E2B972;
+}
+:root { --fr-navy: #1B2540; --fr-navy-h: #26335A; }
+:root[data-mode="dark"] { --fr-navy: #2B3A6E; --fr-navy-h: #34467F; }
+:root:not([data-mode="dark"]) body { background: var(--fr-bg) !important; }
+:root[data-mode="dark"] body { background: var(--fr-bg) !important; }
+
+/* actions: navy, flat, a clean focus ring; no gold edges, no glow */
+html:root:root body :is(.btn-p, .btn-primary, a.btn-primary, .contact .mail, .u-mail),
+html:root:root body .sky .btn-p { background: var(--fr-navy) !important; color: #fff !important; box-shadow: none !important; }
+html:root:root body :is(.btn-p, .btn-primary, a.btn-primary, .contact .mail, .u-mail):hover,
+html:root:root body .sky .btn-p:hover { background: var(--fr-navy-h) !important; box-shadow: none !important; }
+html:root:root body :is(.contact .mail, .u-mail) { box-shadow: inset 0 0 0 1px rgba(255,255,255,.16) !important; }
+html:root:root body :focus-visible { outline: 2px solid var(--fr-acc-text) !important; outline-offset: 3px; }
+html:root:root body :is(.top .links .nav-cta, .nav .nav-r > .pill.nav-cta, .nav .menu .pill.nav-cta):hover { background: var(--fr-navy) !important; color: #fff !important; }
+::selection { background: #2A3A6B !important; color: #fff !important; }
+
+/* highlights: gold, used once per area, never glowing */
+.contact.inv .big .dim, .u-contact .u-acc { color: var(--hl-on-dark) !important; text-shadow: none !important; }
+.sh h2 .cnt, :root:not([data-mode="dark"]) .sh h2 .cnt { background: transparent !important; color: var(--fr-muted) !important; box-shadow: inset 0 0 0 1px var(--fr-line) !important; }
+#skills .col .no { background: transparent !important; color: var(--hl-on-dark) !important; box-shadow: inset 0 0 0 1px rgba(226,185,114,.45) !important; }
+#skills .col::before { background: rgba(242,235,223,.16) !important; box-shadow: none !important; }
+#skills .col:hover::before { background: var(--hl-on-dark) !important; }
+html:root:root body .cols ul.kw li, html:root:root body #skills ul.kw-tools li { color: #E9E0D2 !important; background: rgba(242,235,223,.05) !important; box-shadow: inset 0 0 0 1px rgba(242,235,223,.16) !important; }
+html:root:root body .cols .col:hover ul.kw li { background: rgba(242,235,223,.08) !important; box-shadow: inset 0 0 0 1px rgba(242,235,223,.26) !important; }
+#skills.inv::before, .contact.inv::before { background: #1A1612 !important; }
+.inv, .u-contact, :root[data-mode="dark"] .u-contact { background: #1A1612; }
+:root[data-mode="dark"] .inv, :root[data-mode="dark"] #skills.inv::before, :root[data-mode="dark"] .contact.inv::before { background: #1C1814 !important; }
+
+/* experience: one solid navy card, the rest neutral */
+.stats .st-xp { background: var(--fr-navy) !important; box-shadow: none !important; }
+.st-xp::after { display: none !important; }
+.stats .st { background: var(--fr-surface); box-shadow: inset 0 0 0 1px var(--fr-line); }
+.stats .st:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fr-acc-text) 40%, var(--fr-line)) !important; }
+
+/* work: neutral frames, navy hover, no glow */
+#work .card:hover .media { box-shadow: 0 0 0 1px color-mix(in srgb, var(--fr-acc-text) 55%, transparent) !important; }
+#work .card .media::after { display: none !important; }
+.cap .no, #work .card .cap .no { color: var(--fr-muted) !important; text-shadow: none !important; }
+#work .card:hover .cap .no { color: var(--fr-acc-text) !important; text-shadow: none !important; }
+.posts a::before { background: color-mix(in srgb, var(--fr-acc-text) 6%, transparent) !important; }
+.posts a:hover .arr { color: var(--fr-acc-text) !important; }
+
+/* band: ink dots, no pulse */
+.mq span::after { background: var(--fr-muted) !important; box-shadow: none !important; animation: none !important; transform: none !important; opacity: .7 !important; }
+/* progress: one quiet line */
+.prog { background: var(--fr-acc-text) !important; box-shadow: none !important; height: 2px; }
+.orbit { opacity: .18 !important; color: #F2EBDF !important; }
+.orbit circle { display: none; }
+/* hero: keep the scene, lose the haze and the glowing type */
+:root[data-mode="dark"] .sky h1 .h-name { text-shadow: none !important; }
+.sky::before { opacity: .55 !important; animation: none !important; }
+body::after { opacity: .03 !important; }
+.mq span:nth-child(2n) { color: transparent !important; -webkit-text-stroke: 1px var(--fr-muted) !important; }

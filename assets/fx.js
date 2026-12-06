@@ -90,7 +90,7 @@
     var dt = Math.min(.05, last ? (t - last) / 1000 : .016); last = t;
     var s = t / 1000, dark = root.getAttribute('data-mode') === 'dark', y0 = scrollY;
     cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
-    var star = dark ? '255,238,214' : '150,118,80', mote = dark ? '255,200,140' : '200,140,70';
+    var star = dark ? '242,235,223' : '120,105,90', mote = dark ? '226,185,114' : '154,106,36';
     for (var i = 0; i < stars.length; i++) {
       var o = stars[i], y = ((o.y - y0 * o.d) % (H * 1.6) + H * 1.6) % (H * 1.6);
       if (y > H) continue;
