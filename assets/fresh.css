@@ -422,3 +422,14 @@ html.still .stage, html.still .sky::before { animation: none !important; }
 .sh { margin-bottom: 48px !important; align-items: end; }
 @media (max-width: 720px) { .sh { margin-bottom: 32px !important; } }
 #writing .posts { margin-top: 0; }
+
+/* ---------- Tools row under the three columns ---------- */
+#skills .tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 64px; align-items: start; margin-top: 64px; padding-top: 32px; border-top: 1px solid rgba(245,236,222,.14); }
+#skills .tools-h { margin: 6px 0 0; font-size: clamp(18px, 1.5vw, 21px); font-weight: 600; letter-spacing: -.02em; color: #F5ECDE; }
+html:root:root body #skills ul.kw-tools { margin-top: 0; }
+html:root:root body #skills ul.kw-tools li { color: #1C1611; background: #E3B877; box-shadow: none; font-weight: 600; }
+html:root:root body #skills ul.kw li { font-size: 14px; padding: 9px 13px; }
+@media (max-width: 900px) { #skills .tools { grid-template-columns: 1fr; gap: 16px; margin-top: 48px; } }
+html:root:root body #skills ul.kw-tools { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; background: none; line-height: 1; }
+html:root:root body #skills ul.kw-tools li { padding: 9px 13px; border-radius: 5px; font-size: 14px; font-weight: 500; color: #F0D6A6; background: rgba(227,184,119,.12); box-shadow: inset 0 0 0 1px rgba(227,184,119,.45); }
+html:root:root body #skills ul.kw-tools li::before { content: none; }
