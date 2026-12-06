@@ -506,3 +506,56 @@ html:root:root body .cols .col:hover ul.kw li { background: rgba(242,235,223,.08
 .sky::before { opacity: .55 !important; animation: none !important; }
 body::after { opacity: .03 !important; }
 .mq span:nth-child(2n) { color: transparent !important; -webkit-text-stroke: 1px var(--fr-muted) !important; }
+
+/* ==========================================================================
+   Hero: the gateway. One calm picture, words above, nothing floating.
+   ========================================================================== */
+.sky { background: #F3E9DC !important; min-height: max(680px, min(100svh, 1080px)) !important; perspective: none !important; }
+:root[data-mode="dark"] .sky { background: #17120E !important; }
+.sky::before, .sky::after, body::after { display: none !important; }
+.sky-shade { display: none !important; }
+.gate { position: absolute; inset: 0; z-index: -1; overflow: hidden; animation: gate-in 1.6s cubic-bezier(.2,.7,.1,1) both; }
+.gate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; transition: opacity .8s ease; will-change: transform; }
+.gate .g-night { opacity: 0; }
+:root[data-mode="dark"] .gate .g-night { opacity: 1; }
+:root[data-mode="dark"] .gate .g-day { opacity: 0; }
+@keyframes gate-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* light: ink on cream; dark: cream on night */
+:root:not([data-mode="dark"]) .sky, :root:not([data-mode="dark"]) body:not(.m-open) .top.over { --fg: #1E1914; --soft: #4A4037; --muted: #6B6054; --bg: #F7F3EC; }
+:root[data-mode="dark"] .sky, :root[data-mode="dark"] body:not(.m-open) .top.over { --fg: #F4EDE2; --soft: rgba(244,237,226,.84); --muted: rgba(244,237,226,.7); --bg: #14110E; }
+
+.sky-hx { align-items: flex-start !important; padding-top: clamp(112px, 15vh, 150px) !important; }
+.sky h1 { gap: 0 !important; }
+.sky h1 .h-name { font-size: clamp(52px, 6.4vw, 96px) !important; font-weight: 600 !important; letter-spacing: -.045em !important; line-height: 1 !important; text-shadow: none !important; }
+.sky h1 .h-rule { display: block; width: 48px; height: 2px; margin: 26px auto 22px; border-radius: 1px; background: #B98A3E; }
+:root[data-mode="dark"] .sky h1 .h-rule { background: #E2B972; }
+.sky h1 .h-role { font-size: clamp(18px, 1.6vw, 24px) !important; line-height: 1.45 !important; font-weight: 400 !important; color: var(--soft) !important; max-width: 27em !important; }
+.sky h1 .h-role .dim { color: inherit !important; }
+html:root:root body .sky .ctas { margin-top: 36px !important; gap: 20px !important; }
+html:root:root body .sky .btn { height: 54px !important; min-width: 180px; padding: 0 28px !important; font-size: 17px !important; }
+html:root:root body .sky .btn-s { background: rgba(255,255,255,.35) !important; color: var(--fg) !important; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 35%, transparent) !important; }
+:root[data-mode="dark"] html:root:root body .sky .btn-s, :root[data-mode="dark"] .sky .btn-s { background: rgba(20,17,14,.35) !important; }
+html:root:root body .sky .btn-s:hover { box-shadow: inset 0 0 0 1px var(--fg) !important; }
+body:not(.m-open) .top.over::before { opacity: 0 !important; }
+body:not(.m-open) .top.over.scrolled::before { opacity: .96 !important; }
+:root:not([data-mode="dark"]) body:not(.m-open) .top.over.scrolled::before { background: #F7F3EC !important; }
+@media (max-width: 1023.98px) {
+  .sky { min-height: 880px !important; display: block !important; }
+  .gate img { object-position: 49% 100%; }
+}
+@media (max-width: 720px) {
+  .sky { min-height: 780px !important; }
+  .sky-hx { padding-top: 104px !important; }
+  html:root:root body .sky .btn { min-width: 0; height: 50px !important; font-size: 16px !important; padding: 0 20px !important; }
+  .gate img { object-fit: cover; height: 62%; top: auto; bottom: 0; }
+  .gate { background: linear-gradient(#F3E9DC, #F2E7D9); }
+  :root[data-mode="dark"] .gate { background: #17120E; }
+}
+@media (prefers-reduced-motion: reduce) { .gate { animation: none; } }
+:root[data-mode="dark"] html:root:root body .sky .btn-s, html:root:root body :root[data-mode="dark"] .sky .btn-s { background: transparent !important; }
+html:root:root body .sky .btn-s { background: transparent !important; }
+:root:not([data-mode="dark"]) html:root:root body .sky .btn-s { background: rgba(255,255,255,.4) !important; }
+@media (max-width: 720px) {
+  .gate img { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%); mask-image: linear-gradient(180deg, transparent 0, #000 22%); }
+}

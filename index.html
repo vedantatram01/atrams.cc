@@ -21,9 +21,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/hero/fg.webp?v=hd7">
-<link rel="stylesheet" href="assets/home.css?v=202612060140">
-<link rel="stylesheet" href="assets/fresh.css?v=202612060140">
+<link rel="preload" as="image" href="assets/hero/gate-day.webp?v=1">
+<link rel="stylesheet" href="assets/home.css?v=202612060152">
+<link rel="stylesheet" href="assets/fresh.css?v=202612060152">
 <script>(function(){var m;try{m=localStorage.getItem("io-mode")}catch(e){}document.documentElement.setAttribute("data-mode",m||"dark")})();</script>
 <meta name="theme-color" content="#14110E">
 </head>
@@ -51,35 +51,14 @@
 
 <main id="main">
   <section class="hero sky" id="top" aria-labelledby="hero-h">
-    <div class="stage" id="med" role="img" aria-label="Illustration of Vedant meditating on a rock above still water, his Dalmatian beside him and a glowing lightbulb at his chest">
-      <div class="ly ly-sky"><div class="sb">
-        <img class="sky-wide cw-night" src="assets/hero/court-night.webp?v=3" alt="" width="5680" height="2152" fetchpriority="high">
-        <img class="sky-wide cw-day" src="assets/hero/court-day.webp?v=3" alt="" width="5680" height="2152">
-        <img class="m-bg cb-night" src="assets/hero/court-bg-night.webp?v=3" alt="" width="2520" height="2268" style="opacity:0">
-        <img class="m-bg cb-day" src="assets/hero/court-bg-day.webp?v=3" alt="" width="2520" height="2268" style="opacity:0">
-        <canvas class="m-wt" aria-hidden="true"></canvas>
-      </div></div>
-      <div class="ly ly-obj"><div class="sb">
-        <img class="ob ob-paper" src="assets/hero/obj/paper.webp?v=3" alt="" width="612" height="687">
-        <img class="ob ob-laptop" src="assets/hero/obj/laptop.webp?v=3" alt="" width="714" height="520">
-        <img class="ob ob-phone-a" src="assets/hero/obj/phone-a.webp?v=3" alt="" width="482" height="610">
-        <img class="ob ob-tablet" src="assets/hero/obj/tablet.webp?v=3" alt="" width="658" height="724">
-        <img class="ob ob-watch" src="assets/hero/obj/watch.webp?v=3" alt="" width="414" height="721">
-        <img class="ob ob-data" src="assets/hero/obj/data.webp?v=3" alt="" width="784" height="605">
-        <img class="ob ob-phone-b" src="assets/hero/obj/phone-b.webp?v=3" alt="" width="419" height="607">
-      </div></div>
-      <div class="ly ly-fig"><div class="sb">
-        <canvas class="m-rb" aria-hidden="true"></canvas>
-        <img class="m-fg" src="assets/hero/fg.webp?v=hd7" alt="" width="2520" height="2268" fetchpriority="high">
-        <img class="m-tail" src="assets/hero/tail.webp?v=hd2" alt="" width="60" height="60">
-        <canvas class="m-fx" aria-hidden="true"></canvas>
-      </div></div>
-      <div class="ly ly-front"><canvas class="m-front" aria-hidden="true"></canvas></div>
+    <div class="gate" role="img" aria-label="Illustration of Vedant meditating on a polished floor beneath a tall arch, his Dalmatian beside him, with the Chicago skyline across the lake">
+      <img class="g-day" src="assets/hero/gate-day.webp?v=1" alt="" width="3344" height="1882" fetchpriority="high">
+      <img class="g-night" src="assets/hero/gate-night.webp?v=2" alt="" width="3344" height="1882">
     </div>
     <div class="sky-shade" aria-hidden="true"></div>
     <div class="wrap sky-hx">
       <div class="hx">
-      <h1 id="hero-h" class="in d1"><span class="h-name">I’m Vedant,</span> <span class="h-role">a product designer and UX researcher <span class="dim">building data&#8209;driven, system&#8209;level and AI&#8209;native products.</span></span></h1>
+      <h1 id="hero-h" class="in d1"><span class="h-name">I’m Vedant,</span><span class="h-rule" aria-hidden="true"></span><span class="h-role">a product designer and UX researcher <span class="dim">building data&#8209;driven, system&#8209;level and AI&#8209;native products.</span></span></h1>
       <div class="ctas in d3">
         <a class="btn btn-p mag" href="#work"><span class="bt">View work</span> <svg class="bi bi-down" aria-hidden="true" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5"/></svg></a>
         <a class="btn btn-s mag" href="Vedant-Atram-Resume.pdf" target="_blank" rel="noopener"><span class="bt">Resume</span> <svg class="bi bi-out" aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11 11 5M6 5h5v5"/></svg><span class="vh"> (opens in a new tab)</span></a>
@@ -259,9 +238,8 @@
   if(!reduce&&'IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(x){var v=x.target;if(x.isIntersecting){v.preload='auto';var r=v.play();r&&r.catch&&r.catch(function(){});}else v.pause();});},{rootMargin:'200px'});document.querySelectorAll('video.vid').forEach(function(v){v.muted=true;io.observe(v);});}
 })();
 </script>
-<script src="assets/med.js?v=202612060140" defer></script>
-<script src="assets/hfx.js?v=202612060140" defer></script>
-<script src="assets/fx.js?v=202612060140" defer></script>
-<script src="assets/unify.js?v=202612060140" defer></script>
+<script src="assets/gate.js?v=202612060152" defer></script>
+<script src="assets/fx.js?v=202612060152" defer></script>
+<script src="assets/unify.js?v=202612060152" defer></script>
 </body>
 </html>
