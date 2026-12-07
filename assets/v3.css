@@ -1,13 +1,13 @@
 /* atrams.cc v3 — built from the wireframe: logo left, three links right, one-line intro,
    one large rounded stage. Quiet chrome so the illustration and the work carry the page.
-   Colour 60-30-10: neutral ground, ink and navy structure, amber accent only. */
+   Colour 60-30-10: 60 neutral ground and surfaces, 30 ink and navy structure, 10 emerald accent. */
 
 :root {
   --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --bg: #F6F7F9; --surface: #FFFFFF; --sunk: #EDEFF3; --line: #E2E5EB;
   --fg: #11141B; --soft: #3A4150; --muted: #5F6778;
   --navy: #1B2A55; --navy-h: #24376E; --on-navy: #FFFFFF;
-  --acc: #D9963F; --acc-t: #9A6418; --dot: #10B981;
+  --acc: #10B981; --acc-t: #047857; --dot: #10B981; --band: #16224A; --band-t: #EEF1F8; --band-m: #A9B4CF; --band-acc: #6EE7B7;
   --stage-l: #E9EDF3; --stage-d: #1A2440;
   --ease: cubic-bezier(.2,.7,.1,1);
   --r-card: 24px; --r-btn: 5px;
@@ -18,7 +18,7 @@
   --bg: #0A0D14; --surface: #121722; --sunk: #0F131C; --line: #1F2635;
   --fg: #ECEFF4; --soft: #C2C8D4; --muted: #8D96A8;
   --navy: #2C4287; --navy-h: #354E9C; --on-navy: #FFFFFF;
-  --acc: #E6A955; --acc-t: #E6A955; --dot: #047857;
+  --acc: #34D399; --acc-t: #34D399; --dot: #047857; --band: #111A33; --band-t: #ECEFF4; --band-m: #9AA3B8; --band-acc: #6EE7B7;
   color-scheme: dark;
 }
 
@@ -212,7 +212,7 @@ html.still .gate .fl .fi { animation: none; }
 .btn-p:hover { background: #354E9C; }
 .btn-s { background: transparent; border-color: rgba(255,255,255,.22); color: #ECEFF4; }
 .btn-s:hover { border-color: rgba(255,255,255,.5); }
-.btn-s.ok { border-color: #E6A955; }
+.btn-s.ok { border-color: var(--band-acc); }
 
 /* Footer */
 .ft { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding-top: 48px; padding-bottom: 48px; margin-top: clamp(64px, 8vw, 112px); background: linear-gradient(var(--line), var(--line)) 50% 0 / calc(100% - var(--gut) * 2) 1px no-repeat; font-size: 15px; color: var(--muted); }
@@ -246,3 +246,31 @@ html.still .rv { opacity: 1; transform: none; transition: none; }
 /* Intro is the headline alone; the work follows */
 .intro { padding-bottom: 0; }
 .intro + .sec { padding-top: clamp(56px, 7vw, 104px); }
+
+/* ===== Hierarchy pass: one dominant headline, quiet section heads, clear card titles ===== */
+.intro h1 { font-size: clamp(40px, 5.4vw, 80px); font-weight: 400; line-height: 1.02; letter-spacing: -.045em; max-width: 16ch; }
+.intro + .sec { padding-top: clamp(72px, 9vw, 136px); }
+.sec { padding-top: clamp(104px, 12vw, 176px); }
+.sh { margin-bottom: clamp(24px, 2.6vw, 36px); padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.sh h2 { font-size: clamp(22px, 1.9vw, 28px); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
+.sh p { font-size: 15px; }
+.card h3 { font-size: clamp(20px, 1.7vw, 24px); font-weight: 500; letter-spacing: -.022em; }
+.card .kind { font-size: 15px; margin-top: 2px; }
+.card .media { background: var(--sunk); }
+:root:not([data-mode="dark"]) .card .media { background: #E7E7E7; }
+.col { background: var(--surface); padding: 32px; gap: 10px; }
+.col h3 { font-size: 20px; }
+.col p { color: var(--muted); }
+.kw { gap: 6px; margin-top: 14px; }
+.kw li { background: transparent; border: 1px solid var(--line); color: var(--soft); font-size: 13.5px; padding: 5px 10px; }
+.tools { background: transparent; }
+.posts .t { font-size: 18px; }
+.ct-card { background: var(--band); color: var(--band-t); border: 0; }
+:root[data-mode="dark"] .ct-card { background: var(--band); border: 1px solid #1E2944; }
+.ct-card h2 { font-size: clamp(32px, 4.2vw, 60px); }
+.ct-card .dim { color: var(--band-acc); }
+.mail-t { color: var(--band-m); }
+.ct-card .btn-p { background: #3550A8; }
+.ct-card .btn-p:hover { background: #4060BE; }
+.nav a[aria-current] { color: var(--fg); }
+:root[data-mode="dark"] .card .media img, :root[data-mode="dark"] .card .media video { filter: brightness(.9); }

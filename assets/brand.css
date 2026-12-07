@@ -31,7 +31,7 @@
   --text: var(--snow); --soft: #D6D2D3; --muted: #A8A6A6; --line: rgba(255,251,252,.14);
   --g800: var(--snow); --g700: #D6D2D3; --g600: #A8A6A6; --g500: #7C7A7A; --g300: #2A2B2A; --g200: #141514; --g0: var(--black);
   --brand: #FF5A55; --brand-d: #FF5A55; --brand-dd: #FF8A86; --brand-soft: rgba(255,90,85,.12); --brand-l: #FF5A55;
-  --accent: #D9A04A; --accent-ink: var(--black); --accent-soft: rgba(217,160,74,.12); --pri-d: #D9A04A;
+  --accent: #34D399; --accent-ink: var(--black); --accent-soft: rgba(217,160,74,.12); --pri-d: #34D399;
   --risk: #FF5A55; --risk-d: #FF5A55; --risk-dd: #FF8A86; --risk-soft: rgba(255,90,85,.16);
   --warn: #E0A640; --warn-d: #F0C070; --warn-dd: #F6D79E; --warn-soft: rgba(224,166,64,.18);
   --unk: #7C7A7A; --unk-d: #A8A6A6; --unk-dd: #D6D2D3; --unk-soft: rgba(255,251,252,.08);
@@ -167,7 +167,7 @@ a:not(.btn):not(.pill):not(.logo):not(.wk-thumb):hover { color: var(--brand-d); 
 .btn-primary:hover, .btn-primary:focus-visible { background: #8E4106 !important; border-color: #8E4106 !important; box-shadow: 0 8px 16px -8px rgba(222,26,26,.55) !important; transform: translateY(-1px); }
 .btn-quiet, a.btn-quiet { background: transparent !important; color: var(--text) !important; border: 1px solid var(--text) !important; }
 .btn-quiet:hover, .btn-quiet:focus-visible { background: var(--text) !important; color: var(--bg) !important; box-shadow: none !important; transform: translateY(-1px); }
-:root[data-mode="dark"] .btn-primary, :root[data-mode="dark"] a.btn-primary { background: #D9A04A !important; border-color: #D9A04A !important; color: var(--black) !important; }
+:root[data-mode="dark"] .btn-primary, :root[data-mode="dark"] a.btn-primary { background: #34D399 !important; border-color: #34D399 !important; color: var(--black) !important; }
 :root[data-mode="dark"] .btn-primary:hover { background: #FF8A86 !important; border-color: #FF8A86 !important; }
 .btn:focus-visible { outline: 2px solid var(--text) !important; outline-offset: 3px; }
 .cta, .hero-cta, .acts, .btns { gap: 16px !important; }

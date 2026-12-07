@@ -15,7 +15,7 @@
 :root[data-mode="dark"] {
   --fr-bg: #0A0D14; --fr-fg: #E9ECF2; --fr-soft: #C2C8D4; --fr-muted: #8D96A8; --fr-line: #1F2635; --fr-surface: #121722;
   --fr-acc: #C3B2FF; --fr-acc-h: #D6CAFF; --fr-acc-ink: #120D2A; --fr-acc-text: #C3B2FF;
-  --fr-glow: #D9A04A;
+  --fr-glow: #34D399;
 }
 /* homepage tokens */
 :root { --bg: var(--fr-bg); --fg: var(--fr-fg); --soft: var(--fr-soft); --muted: var(--fr-muted); --line: var(--fr-line); --surface: var(--fr-surface); --accent: var(--fr-acc-text); }
@@ -188,8 +188,8 @@ html:root:root body .nav .logo .lw span { font-weight: 600 !important; }
 html:root:root body .mk { width: 28px !important; height: 28px !important; overflow: visible; }
 html:root:root body .mk .mk-t, html:root:root body .mk .mk-l { display: none; }
 html:root:root body .mk .mk-p { fill: var(--fg, var(--text)); }
-html:root:root body .mk .mk-r { fill: none; stroke: var(--fr-glow, #D9A04A); stroke-width: 1.7; stroke-linecap: round; }
-html:root:root body .mk .mk-s { fill: var(--fr-glow, #D9A04A); }
+html:root:root body .mk .mk-r { fill: none; stroke: var(--fr-glow, #34D399); stroke-width: 1.7; stroke-linecap: round; }
+html:root:root body .mk .mk-s { fill: var(--fr-glow, #34D399); }
 :root:not([data-mode="dark"]) html:root:root body .mk .mk-r, :root:not([data-mode="dark"]) .mk .mk-r { stroke: #E07A2E; }
 :root:not([data-mode="dark"]) .mk .mk-s { fill: #E07A2E; }
 html:root:root body :is(.name, .logo):hover .mk { transform: rotate(-14deg); }
@@ -276,7 +276,7 @@ html:root:root body .cols .col:hover ul.kw li { background: rgba(195,178,255,.16
 /* ---------- One type scale, one colour rule ---------- */
 /* violet marks interface accents; amber is only light (glows, rings, progress) */
 .mq span::after { background: var(--fr-acc) !important; box-shadow: 0 0 12px 2px color-mix(in srgb, var(--fr-acc) 55%, transparent) !important; }
-.prog { background: linear-gradient(90deg, var(--fr-acc), #D9A04A); box-shadow: none; }
+.prog { background: linear-gradient(90deg, var(--fr-acc), #34D399); box-shadow: none; }
 .sh h2, .contact.inv .big { font-weight: 600 !important; }
 .sh h2 { font-size: clamp(36px, 4.6vw, 68px) !important; letter-spacing: -.05em !important; }
 .sh p { font-size: 15px; color: var(--fr-muted); }
@@ -326,7 +326,7 @@ html:root:root body .stage :is(.sky-wide, .m-bg, .m-wt) { filter: none !importan
 }
 :root[data-mode="dark"] {
   --fr-bg: #0A0D14; --fr-fg: #E9ECF2; --fr-soft: #C2C8D4; --fr-muted: #8D96A8; --fr-line: #1F2635; --fr-surface: #121722;
-  --fr-acc: #D9A04A; --fr-acc-h: #EEC88E; --fr-acc-ink: #1A140E; --fr-acc-text: #D9A04A; --fr-glow: #F0B86A;
+  --fr-acc: #34D399; --fr-acc-h: #EEC88E; --fr-acc-ink: #1A140E; --fr-acc-text: #34D399; --fr-glow: #F0B86A;
 }
 :root:not([data-mode="dark"]) body { background: radial-gradient(120% 60% at 70% 0%, #F1E6D2 0%, var(--fr-bg) 60%) fixed; }
 :root[data-mode="dark"] body { background: radial-gradient(110% 70% at 70% 0%, #221B14 0%, var(--fr-bg) 62%) fixed; }
@@ -334,17 +334,17 @@ html:root:root body .stage :is(.sky-wide, .m-bg, .m-wt) { filter: none !importan
 :root:not([data-mode="dark"]) .sky-fade { background: linear-gradient(180deg, rgba(246,240,230,0) 0%, rgba(232,218,194,.55) 50%, rgba(246,240,230,0) 100%); }
 
 /* night bands: warm umber, gold details */
-.inv, :root[data-mode="dark"] .inv { --bg: #E9ECF2; --fg: #0E121B; --accent: #D9A04A; }
-.u-contact, :root[data-mode="dark"] .u-contact { --u-bg: #E9ECF2; --u-fg: #0E121B; --u-acc: #D9A04A; background: #0E121B; }
-.contact.inv .big .dim, .u-contact .u-acc { color: #D9A04A !important; }
-#skills .col .no { background: #D9A04A; color: #0E121B; box-shadow: 0 0 18px rgba(227,184,119,.4); }
-#skills .col::before { background: linear-gradient(90deg, #D9A04A, rgba(227,184,119,.15)); box-shadow: 0 0 10px rgba(227,184,119,.45); }
+.inv, :root[data-mode="dark"] .inv { --bg: #E9ECF2; --fg: #0E121B; --accent: #34D399; }
+.u-contact, :root[data-mode="dark"] .u-contact { --u-bg: #E9ECF2; --u-fg: #0E121B; --u-acc: #34D399; background: #0E121B; }
+.contact.inv .big .dim, .u-contact .u-acc { color: #34D399 !important; }
+#skills .col .no { background: #34D399; color: #0E121B; box-shadow: 0 0 18px rgba(227,184,119,.4); }
+#skills .col::before { background: linear-gradient(90deg, #34D399, rgba(227,184,119,.15)); box-shadow: 0 0 10px rgba(227,184,119,.45); }
 #skills.inv::before { background: radial-gradient(60% 80% at 85% 0%, rgba(227,170,100,.10), transparent 70%), radial-gradient(50% 70% at 10% 100%, rgba(120,140,100,.10), transparent 70%); }
 #skills.inv .sh p, .cols p { color: rgba(245,236,222,.74); }
 html:root:root body .cols ul.kw li { color: #F1E6D2; background: rgba(227,184,119,.08); box-shadow: inset 0 0 0 1px rgba(227,184,119,.26); }
 html:root:root body .cols .col:hover ul.kw li { background: rgba(227,184,119,.14); box-shadow: inset 0 0 0 1px rgba(227,184,119,.42); }
 html:root:root body :is(.contact .copy, .u-copy) { color: #E9ECF2 !important; box-shadow: inset 0 0 0 1.5px rgba(245,236,222,.32) !important; }
-.orbit { color: #D9A04A; }
+.orbit { color: #34D399; }
 
 /* experience card: navy to deep umber, gold ring */
 .stats .st-xp { background: linear-gradient(150deg, #1F2A6B 0%, #2B2A45 55%, #4A3524 100%); }
@@ -408,7 +408,7 @@ html.still .stage, html.still .sky::before { animation: none !important; }
 
 /* band: outline words readable, gold dots */
 .mq span:nth-child(2n) { -webkit-text-stroke-color: color-mix(in srgb, var(--fr-fg) 45%, transparent) !important; }
-.mq span::after { background: #D9A04A !important; box-shadow: 0 0 10px rgba(227,184,119,.6) !important; }
+.mq span::after { background: #34D399 !important; box-shadow: 0 0 10px rgba(227,184,119,.6) !important; }
 
 /* ---------- One vertical rhythm: 128 / 96 / 72 ---------- */
 :root { --gap-s: 128px; }
@@ -427,7 +427,7 @@ html.still .stage, html.still .sky::before { animation: none !important; }
 #skills .tools { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 64px; align-items: start; margin-top: 64px; padding-top: 32px; border-top: 1px solid rgba(245,236,222,.14); }
 #skills .tools-h { margin: 6px 0 0; font-size: clamp(18px, 1.5vw, 21px); font-weight: 600; letter-spacing: -.02em; color: #E9ECF2; }
 html:root:root body #skills ul.kw-tools { margin-top: 0; }
-html:root:root body #skills ul.kw-tools li { color: #0E121B; background: #D9A04A; box-shadow: none; font-weight: 600; }
+html:root:root body #skills ul.kw-tools li { color: #0E121B; background: #34D399; box-shadow: none; font-weight: 600; }
 html:root:root body #skills ul.kw li { font-size: 14px; padding: 9px 13px; }
 @media (max-width: 900px) { #skills .tools { grid-template-columns: 1fr; gap: 16px; margin-top: 48px; } }
 html:root:root body #skills ul.kw-tools { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; background: none; line-height: 1; }
@@ -445,14 +445,14 @@ html:root:root body #skills ul.kw-tools li::before { content: none; }
   --fr-bg: #F5F6F8; --fr-surface: #ECEEF2; --fr-line: #DDE1E8;
   --fr-fg: #12151D; --fr-soft: #3A4150; --fr-muted: #5F6778;
   --fr-acc: #1B2540; --fr-acc-h: #26335A; --fr-acc-ink: #FFFFFF; --fr-acc-text: #2A3A6B;
-  --hl: #9A6A24;            /* gold, on light grounds */
-  --hl-on-dark: #D9A04A;    /* gold, on dark grounds */
+  --hl: #047857;            /* gold, on light grounds */
+  --hl-on-dark: #34D399;    /* gold, on dark grounds */
 }
 :root[data-mode="dark"] {
   --fr-bg: #0A0D14; --fr-surface: #121722; --fr-line: #1F2635;
   --fr-fg: #E9ECF2; --fr-soft: #C2C8D4; --fr-muted: #8D96A8;
   --fr-acc: #2B3A6E; --fr-acc-h: #34467F; --fr-acc-ink: #FFFFFF; --fr-acc-text: #AEBBE6;
-  --hl: #D9A04A; --hl-on-dark: #D9A04A;
+  --hl: #34D399; --hl-on-dark: #34D399;
 }
 :root { --fr-navy: #1B2540; --fr-navy-h: #26335A; }
 :root[data-mode="dark"] { --fr-navy: #2B3A6E; --fr-navy-h: #34467F; }
@@ -472,7 +472,7 @@ html:root:root body :is(.top .links .nav-cta, .nav .nav-r > .pill.nav-cta, .nav 
 /* highlights: gold, used once per area, never glowing */
 .contact.inv .big .dim, .u-contact .u-acc { color: var(--hl-on-dark) !important; text-shadow: none !important; }
 .sh h2 .cnt, :root:not([data-mode="dark"]) .sh h2 .cnt { background: transparent !important; color: var(--fr-muted) !important; box-shadow: inset 0 0 0 1px var(--fr-line) !important; }
-#skills .col .no { background: transparent !important; color: var(--hl-on-dark) !important; box-shadow: inset 0 0 0 1px rgba(226,185,114,.45) !important; }
+#skills .col .no { background: transparent !important; color: var(--hl-on-dark) !important; box-shadow: inset 0 0 0 1px rgba(52,211,153,.45) !important; }
 #skills .col::before { background: rgba(242,235,223,.16) !important; box-shadow: none !important; }
 #skills .col:hover::before { background: var(--hl-on-dark) !important; }
 html:root:root body .cols ul.kw li, html:root:root body #skills ul.kw-tools li { color: #E9E0D2 !important; background: rgba(242,235,223,.05) !important; box-shadow: inset 0 0 0 1px rgba(242,235,223,.16) !important; }
@@ -565,19 +565,19 @@ html:root:root body .sky .btn-s { background: transparent !important; }
    Final palette: no beige. 60 cool neutrals / 30 ink / 10 accent.
    60  paper  #F5F6F8 day, #0A0D14 night (backgrounds, cards)
    30  ink    #12151D day, #E9ECF2 night (text, the dark bands)
-   10  navy   actions only; amber #D9A04A a single thin highlight
+   10  navy   actions only; amber #34D399 a single thin highlight
    ========================================================================== */
 :root, :root:not([data-mode="dark"]) {
   --fr-bg: #F5F6F8; --fr-surface: #ECEEF2; --fr-line: #DDE1E8;
   --fr-fg: #12151D; --fr-soft: #3A4150; --fr-muted: #5F6778;
   --fr-acc: #1B2A55; --fr-acc-h: #24376E; --fr-acc-ink: #FFFFFF; --fr-acc-text: #24376E;
-  --hl: #A8701F; --hl-on-dark: #D9A04A;
+  --hl: #047857; --hl-on-dark: #34D399;
 }
 :root[data-mode="dark"] {
   --fr-bg: #0A0D14; --fr-surface: #121722; --fr-line: #1F2635;
   --fr-fg: #E9ECF2; --fr-soft: #C2C8D4; --fr-muted: #8D96A8;
   --fr-acc: #2C4287; --fr-acc-h: #354E9C; --fr-acc-ink: #FFFFFF; --fr-acc-text: #A9BBF0;
-  --hl: #D9A04A; --hl-on-dark: #D9A04A;
+  --hl: #34D399; --hl-on-dark: #34D399;
 }
 :root { --fr-navy: #1B2A55; --fr-navy-h: #24376E; }
 :root[data-mode="dark"] { --fr-navy: #2C4287; --fr-navy-h: #354E9C; }

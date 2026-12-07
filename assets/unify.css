@@ -7,7 +7,7 @@
   -webkit-font-smoothing: antialiased;
 }
 :root[data-mode="dark"] :is(.u-next, .u-contact, .u-foot) {
-  --u-bg: #0A0D14; --u-fg: #E9ECF2; --u-soft: #C2C8D4; --u-muted: #8D96A8; --u-line: #1F2635; --u-surface: #121722; --u-plate: #121722; --u-acc: #D9A04A;
+  --u-bg: #0A0D14; --u-fg: #E9ECF2; --u-soft: #C2C8D4; --u-muted: #8D96A8; --u-line: #1F2635; --u-surface: #121722; --u-plate: #121722; --u-acc: #34D399;
 }
 :is(.u-next, .u-contact, .u-foot) * { font-family: inherit !important; box-sizing: border-box; }
 .u-wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
@@ -35,7 +35,7 @@
 
 /* Contact band: inverted, full width, same as the home page */
 .u-contact { position: relative; z-index: 60; padding: 128px 0; background: var(--u-fg); color: var(--u-bg); }
-:root[data-mode="dark"] .u-contact { --u-acc: #D9A04A; }
+:root[data-mode="dark"] .u-contact { --u-acc: #34D399; }
 .u-big { margin: 0; max-width: 12em; font-size: clamp(44px, 7vw, 112px) !important; font-weight: 500 !important; line-height: .96 !important; letter-spacing: -.06em !important; color: var(--u-bg) !important; text-wrap: balance; }
 .u-acc { color: var(--u-acc); }
 .u-mailrow { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
@@ -161,7 +161,7 @@ html.mode-fade, html.mode-fade *, html.mode-fade *::before, html.mode-fade *::af
 @media (min-width: 768px) { html:root body .nav .nav-r > .mode { width: 36px !important; height: 36px !important; min-width: 36px !important; min-height: 36px !important; } }
 
 /* Contact band: the hero's night sky closes every page, in both modes */
-.u-contact, :root[data-mode="dark"] .u-contact { --u-bg: #F1EDF8; --u-fg: #1A1433; --u-acc: #D9A04A;
+.u-contact, :root[data-mode="dark"] .u-contact { --u-bg: #F1EDF8; --u-fg: #1A1433; --u-acc: #34D399;
   background: linear-gradient(180deg, rgba(26,20,51,.92) 0%, rgba(26,20,51,.55) 45%, rgba(26,20,51,.82) 100%), url("hero/bg.webp?v=4") center 4% / cover no-repeat, #1A1433; }
 :root[data-mode="dark"] .u-copy.ok, :root:not([data-mode="dark"]) .u-copy.ok { color: #4ADE80; }
 .u-mail span { color: #A84E08; }
