@@ -718,8 +718,8 @@ html.still .gate .fl .fi { animation: none; }
    Logo left (amber dot + "Atrams"), Work, About and Resume on the right as plain links, theme toggle. */
 html:root:root body .nav { height: 76px !important; padding-inline: max(clamp(20px, 4vw, 48px), calc((100% - 1200px) / 2)) !important; }
 html:root:root body .nav .logo { position: relative !important; display: inline-flex !important; align-items: center !important; height: 44px !important; padding-left: 14px !important; }
-html:root:root body .nav .logo-dot { position: absolute; left: 0; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; background: #E8B26A; opacity: .85; transition: transform .5s cubic-bezier(.2,.7,.1,1); }
-html:root:root[data-mode="dark"] body .nav .logo-dot { background: #9A6420; }
+html:root:root body .nav .logo-dot { position: absolute; left: 0; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; background: #10B981; opacity: .85; transition: transform .5s cubic-bezier(.2,.7,.1,1); }
+html:root:root[data-mode="dark"] body .nav .logo-dot { background: #047857; }
 html:root:root body .nav .logo:hover .logo-dot { transform: scale(1.12); }
 html:root:root body .nav .logo-t { position: relative; font-family: var(--font, "Geist", system-ui, sans-serif); font-size: 21px !important; font-weight: 600 !important; letter-spacing: -.025em !important; color: var(--text, currentColor); }
 @media (min-width: 768px) {
