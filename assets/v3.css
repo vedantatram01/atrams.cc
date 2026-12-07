@@ -235,3 +235,10 @@ html.still .rv { opacity: 1; transform: none; transition: none; }
 }
 @media print { .hd, .still-btn, .gl-fx { display: none; } .rv { opacity: 1; transform: none; } }
 @media (max-width: 720px) { .stage { height: auto; aspect-ratio: 4 / 5; min-height: 0; } .intro h1 { max-width: 18ch; } }
+
+/* No frame around the scene: it runs edge to edge and dissolves into the page at top and bottom */
+.stage { width: 100vw; margin-left: calc(50% - 50vw); border-radius: 0; box-shadow: none !important; background: transparent !important; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 82%, transparent 100%); }
+.gate::after { display: none; }
+.still-btn { right: max(var(--gut), calc((100vw - var(--wrap)) / 2)); bottom: 12%; }
+@media (max-width: 720px) { .stage { aspect-ratio: 4 / 5; } }
+@media (max-width: 720px) { .still-btn { top: 18%; bottom: auto; } }
