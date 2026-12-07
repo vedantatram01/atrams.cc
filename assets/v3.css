@@ -242,3 +242,7 @@ html.still .rv { opacity: 1; transform: none; transition: none; }
 .still-btn { right: max(var(--gut), calc((100vw - var(--wrap)) / 2)); bottom: 12%; }
 @media (max-width: 720px) { .stage { aspect-ratio: 4 / 5; } }
 @media (max-width: 720px) { .still-btn { top: 18%; bottom: auto; } }
+
+/* Intro is the headline alone; the work follows */
+.intro { padding-bottom: 0; }
+.intro + .sec { padding-top: clamp(56px, 7vw, 104px); }

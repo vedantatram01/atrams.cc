@@ -38,7 +38,7 @@
   /* Pause animations */
   var sb = document.getElementById('still');
   function setStill(on) { root.classList.toggle('still', on); sb.setAttribute('aria-pressed', on ? 'true' : 'false'); sb.querySelector('.vh').textContent = on ? 'Play animations' : 'Pause animations'; try { localStorage.setItem('io-still', on ? '1' : '0'); } catch (e) {} }
-  if (sb) { setStill(root.classList.contains('still')); sb.addEventListener('click', function () { setStill(!root.classList.contains('still')); kick(); vids(); }); }
+  if (sb) { setStill(root.classList.contains('still')); sb.addEventListener('click', function () { setStill(!root.classList.contains('still')); vids(); }); }
 
   /* Reveal on scroll */
   var rv = [].slice.call(document.querySelectorAll('.card, .col, .tools, .posts li, .sh, .ct-card'));
@@ -50,6 +50,7 @@
 
   /* Stage: the scene fills the rounded card like object-fit: cover, anchored to the floor; layers move by depth */
   var stage = document.getElementById('stage');
+  if (stage) {
   var box = stage.querySelector('.gbox'), bg = stage.querySelector('.gl-bg'), fig = stage.querySelector('.gl-fig');
   var fls = [].slice.call(stage.querySelectorAll('.fl')).map(function (e) { return [e, parseFloat(getComputedStyle(e).getPropertyValue('--d')) || 1]; });
   var R = 3344 / 1882;
@@ -77,11 +78,15 @@
     stage.addEventListener('pointerleave', function () { tx = ty = 0; kick(); });
   }
 
-  /* Work videos play while in view, unless paused */
-  var vs = [].slice.call(document.querySelectorAll('video.vid')), seen = new Set();
-  function vids() { vs.forEach(function (v) { if (!still() && seen.has(v)) { v.preload = 'auto'; var q = v.play(); q && q.then && q.then(function () { v.classList.add('on'); }).catch(function () {}); } else { v.pause(); } }); }
-  if (!reduce && 'IntersectionObserver' in window) {
-    var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }); vids(); }, { rootMargin: '200px' });
-    vs.forEach(function (v) { v.muted = true; vo.observe(v); });
   }
+
+  /* Work videos play only while a card is hovered or focused, so nothing moves on its own */
+  function vids() {}
+  if (!reduce) [].slice.call(document.querySelectorAll('.card')).forEach(function (c) {
+    var v = c.querySelector('video.vid'); if (!v) return; v.muted = true;
+    function on() { if (still()) return; v.preload = 'auto'; var q = v.play(); q && q.then && q.then(function () { v.classList.add('on'); }).catch(function () {}); }
+    function off() { v.pause(); v.classList.remove('on'); }
+    c.addEventListener('pointerenter', on); c.addEventListener('focus', on);
+    c.addEventListener('pointerleave', off); c.addEventListener('blur', off);
+  });
 })();
