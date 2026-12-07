@@ -4,8 +4,8 @@
 
 :root {
   --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --bg: #F6F7F9; --surface: #FFFFFF; --sunk: #EDEFF3; --line: #E2E5EB;
-  --fg: #11141B; --soft: #3A4150; --muted: #5F6778;
+  --bg: #F5F6F8; --surface: #FFFFFF; --sunk: #ECEEF2; --line: #DDE1E8;
+  --fg: #12151D; --soft: #3A4150; --muted: #5F6778;
   --navy: #1B2A55; --navy-h: #24376E; --on-navy: #FFFFFF;
   --acc: #10B981; --acc-t: #047857; --dot: #10B981; --band: #16224A; --band-t: #EEF1F8; --band-m: #A9B4CF; --band-acc: #6EE7B7;
   --stage-l: #E9EDF3; --stage-d: #1A2440;
@@ -274,3 +274,8 @@ html.still .rv { opacity: 1; transform: none; transition: none; }
 .ct-card .btn-p:hover { background: #4060BE; }
 .nav a[aria-current] { color: var(--fg); }
 :root[data-mode="dark"] .card .media img, :root[data-mode="dark"] .card .media video { filter: brightness(.9); }
+
+/* Shared scale with the inner pages */
+.sh h2 { font-size: clamp(26px, 2.4vw, 32px); font-weight: 500; letter-spacing: -.025em; }
+.ft { font-size: 15px; }
+.intro { padding-top: clamp(92px, 7.8vw, 112px); }

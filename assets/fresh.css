@@ -737,3 +737,27 @@ html:root:root body .nav .logo-t { position: relative; font-family: var(--font, 
   html:root:root body .nav .nav-r > .pill.nav-cta.d-only { order: 2 !important; }
   html:root:root body .nav .nav-r > .mode { order: 3 !important; margin-left: 6px !important; width: 44px !important; height: 44px !important; }
 }
+
+/* ===== Consistency with the homepage (v3): one headline style, one section-head scale,
+   the same navy contact card, the same footer, navy buttons everywhere ===== */
+html:root:root body h1:not(.vh) { font-size: clamp(40px, 5.4vw, 80px) !important; font-weight: 400 !important; letter-spacing: -.045em !important; line-height: 1.02 !important; }
+html:root:root body main :is(section.sec, section.about, .writing, #_t) h2:not(.vh):not(.u-big) { font-size: clamp(26px, 2.4vw, 32px) !important; font-weight: 500 !important; letter-spacing: -.025em !important; line-height: 1.2 !important; }
+html:root:root body .u-contact { background: transparent !important; padding: clamp(104px, 12vw, 176px) max(clamp(20px, 4vw, 48px), calc((100% - 1200px) / 2)) 0 !important; border: 0 !important; }
+html:root:root body .u-contact .u-wrap { max-width: none !important; margin: 0 !important; padding: clamp(32px, 5vw, 72px) !important; border-radius: 24px !important; background: #16224A !important; color: #EEF1F8 !important; }
+html:root:root[data-mode="dark"] body .u-contact .u-wrap { background: #111A33 !important; box-shadow: inset 0 0 0 1px #1E2944 !important; }
+html:root:root body .u-contact .u-big { font-size: clamp(32px, 4.2vw, 60px) !important; font-weight: 400 !important; line-height: 1.1 !important; letter-spacing: -.035em !important; max-width: 20ch !important; color: #EEF1F8 !important; }
+html:root:root body .u-contact .u-acc { color: #6EE7B7 !important; }
+html:root:root body .u-contact .u-mailrow { display: flex !important; flex-wrap: wrap !important; align-items: center !important; gap: 12px 16px !important; margin-top: 32px !important; }
+html:root:root body .u-contact .u-mail { display: inline-flex !important; align-items: center !important; gap: 10px !important; height: 48px !important; padding: 0 22px !important; border-radius: 5px !important; background: #3550A8 !important; color: #fff !important; font-size: 16px !important; font-weight: 500 !important; text-decoration: none !important; box-shadow: none !important; }
+html:root:root body .u-contact .u-mail:hover { background: #4060BE !important; }
+html:root:root body .u-contact .u-copy { display: inline-flex !important; align-items: center !important; gap: 10px !important; height: 48px !important; padding: 0 22px !important; border-radius: 5px !important; background: transparent !important; border: 1px solid rgba(255,255,255,.22) !important; color: #ECEFF4 !important; font-size: 16px !important; font-weight: 500 !important; box-shadow: none !important; }
+html:root:root body .u-contact .u-copy:hover { border-color: rgba(255,255,255,.5) !important; }
+html:root:root body .u-contact .u-copy.ok { border-color: #6EE7B7 !important; }
+html:root:root body .u-contact .u-addr { font-size: 15px; color: #A9B4CF; margin-left: 4px; }
+html:root:root body .u-foot { background: transparent !important; border: 0 !important; padding: 0 max(clamp(20px, 4vw, 48px), calc((100% - 1200px) / 2)) !important; margin-top: clamp(64px, 8vw, 112px) !important; }
+html:root:root body .u-foot .u-wrap { max-width: none !important; margin: 0 !important; display: flex !important; justify-content: space-between !important; align-items: center !important; gap: 16px !important; flex-wrap: wrap !important; padding: 48px 0 !important; border-top: 1px solid var(--fr-line, #DDE1E8) !important; font-size: 15px !important; color: var(--fr-muted, #5F6778) !important; }
+html:root:root body .u-foot nav { display: flex !important; gap: 24px !important; flex-wrap: wrap !important; }
+html:root:root body .u-foot p, html:root:root body .u-foot a { font-size: 15px !important; color: inherit !important; }
+html:root:root body .u-foot a:hover { color: var(--fr-fg, #12151D) !important; }
+html:root:root body .u-go { background: #1B2A55 !important; color: #fff !important; border-radius: 5px !important; }
+html:root:root[data-mode="dark"] body .u-go { background: #2C4287 !important; }
