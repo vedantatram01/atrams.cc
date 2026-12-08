@@ -290,3 +290,22 @@ html.still .rv { opacity: 1; transform: none; transition: none; }
 @media (max-width: 720px) { .hd-in { gap: 4px; } }
 body.menu-open .hd { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
 @media (max-width: 720px) { .mpanel { border-top: 0; padding-top: 4px; } }
+
+/* ===== Laws of UX pass =====
+   Jakob: a one-line value statement and a clear first action under the headline.
+   Fitts: large primary targets, roomier footer and article hit areas.
+   Doherty: quicker reveals so content never waits on animation.
+   Miller and choice overload: six tags per column. */
+.lede { margin-top: clamp(16px, 1.6vw, 24px); max-width: 52ch; font-size: clamp(17px, 1.35vw, 20px); line-height: 1.55; color: var(--soft); }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(24px, 2.4vw, 32px); }
+.btn-p { background: var(--navy); color: var(--on-navy); }
+.btn-p:hover { background: var(--navy-h); }
+.btn-o { background: transparent; color: var(--fg); border-color: var(--line); }
+.btn-o:hover { border-color: var(--fg); }
+.btn svg { transition: transform .3s var(--ease); }
+.btn-p:hover svg { transform: translateY(2px); }
+.intro h1 { max-width: 15ch; }
+.ft a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
+.ft nav { gap: 20px; }
+.rv { transform: translateY(10px); transition-duration: .5s; }
+@media (max-width: 520px) { .cta .btn { flex: 1 1 auto; justify-content: center; } }

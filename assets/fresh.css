@@ -799,3 +799,10 @@ html:root:root body .nav .mode, html:root:root body .nav .menu-btn { width: 44px
   html:root:root body .nav .menu .pill.nav-cta.m-only .cta-a { display: inline !important; margin-left: 8px !important; color: var(--fr-muted) !important; font-size: 18px !important; }
 }
 @media (max-width: 767.98px) { html:root:root body .nav .menu-btn { margin-right: 0 !important; margin-left: 0 !important; } html:root:root body .nav .nav-r { gap: 4px !important; margin-right: 0 !important; } }
+/* Reading progress on case studies (goal-gradient) */
+.readbar { position: fixed; left: 0; right: 0; top: var(--navh, 76px); height: 2px; z-index: 60; background: #10B981; transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+html[data-mode="dark"] .readbar { background: #34D399; }
+@media (max-width: 767.98px) { .readbar { top: 64px; } }
+/* Fitts: roomier footer targets on inner pages */
+html:root:root body .u-foot nav a { display: inline-flex !important; align-items: center !important; min-height: 44px !important; }
+html:root:root body .u-foot nav { gap: 20px !important; }
