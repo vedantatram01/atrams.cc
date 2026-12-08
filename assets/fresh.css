@@ -8,12 +8,12 @@
 
 /* ---------- Palette ---------- */
 :root, :root:not([data-mode="dark"]) {
-  --fr-bg: #F5F6F8; --fr-fg: #0E121B; --fr-soft: #3A4150; --fr-muted: #5F6778; --fr-line: #DDE1E8; --fr-surface: #ECEEF2;
+  --fr-bg: #F5F6F8; --fr-fg: #0E121B; --fr-soft: #3A4150; --fr-muted: #4B5263; --fr-line: #DDE1E8; --fr-surface: #ECEEF2;
   --fr-acc: #5B3FD6; --fr-acc-h: #4A30BF; --fr-acc-ink: #FFFFFF; --fr-acc-text: #5B3FD6;
   --fr-glow: #FF9F5A;
 }
 :root[data-mode="dark"] {
-  --fr-bg: #0A0D14; --fr-fg: #E9ECF2; --fr-soft: #C2C8D4; --fr-muted: #8D96A8; --fr-line: #1F2635; --fr-surface: #121722;
+  --fr-bg: #0A0D14; --fr-fg: #E9ECF2; --fr-soft: #C2C8D4; --fr-muted: #A3ABBC; --fr-line: #1F2635; --fr-surface: #121722;
   --fr-acc: #C3B2FF; --fr-acc-h: #D6CAFF; --fr-acc-ink: #120D2A; --fr-acc-text: #C3B2FF;
   --fr-glow: #34D399;
 }
@@ -321,11 +321,11 @@ html:root:root body .stage :is(.sky-wide, .m-bg, .m-wt) { filter: none !importan
    umber night; soft gold accent; navy buttons kept. No violet anywhere.
    ========================================================================== */
 :root, :root:not([data-mode="dark"]) {
-  --fr-bg: #F5F6F8; --fr-fg: #221A14; --fr-soft: #3A4150; --fr-muted: #5F6778; --fr-line: #DDE1E8; --fr-surface: #ECEEF2;
+  --fr-bg: #F5F6F8; --fr-fg: #221A14; --fr-soft: #3A4150; --fr-muted: #4B5263; --fr-line: #DDE1E8; --fr-surface: #ECEEF2;
   --fr-acc: #8A5A2B; --fr-acc-h: #74491F; --fr-acc-ink: #FFFFFF; --fr-acc-text: #8A5A2B; --fr-glow: #E3A25A;
 }
 :root[data-mode="dark"] {
-  --fr-bg: #0A0D14; --fr-fg: #E9ECF2; --fr-soft: #C2C8D4; --fr-muted: #8D96A8; --fr-line: #1F2635; --fr-surface: #121722;
+  --fr-bg: #0A0D14; --fr-fg: #E9ECF2; --fr-soft: #C2C8D4; --fr-muted: #A3ABBC; --fr-line: #1F2635; --fr-surface: #121722;
   --fr-acc: #34D399; --fr-acc-h: #EEC88E; --fr-acc-ink: #1A140E; --fr-acc-text: #34D399; --fr-glow: #F0B86A;
 }
 :root:not([data-mode="dark"]) body { background: radial-gradient(120% 60% at 70% 0%, #F1E6D2 0%, var(--fr-bg) 60%) fixed; }
@@ -443,14 +443,14 @@ html:root:root body #skills ul.kw-tools li::before { content: none; }
    ========================================================================== */
 :root, :root:not([data-mode="dark"]) {
   --fr-bg: #F5F6F8; --fr-surface: #ECEEF2; --fr-line: #DDE1E8;
-  --fr-fg: #12151D; --fr-soft: #3A4150; --fr-muted: #5F6778;
+  --fr-fg: #12151D; --fr-soft: #3A4150; --fr-muted: #4B5263;
   --fr-acc: #1B2540; --fr-acc-h: #26335A; --fr-acc-ink: #FFFFFF; --fr-acc-text: #2A3A6B;
   --hl: #047857;            /* gold, on light grounds */
   --hl-on-dark: #34D399;    /* gold, on dark grounds */
 }
 :root[data-mode="dark"] {
   --fr-bg: #0A0D14; --fr-surface: #121722; --fr-line: #1F2635;
-  --fr-fg: #E9ECF2; --fr-soft: #C2C8D4; --fr-muted: #8D96A8;
+  --fr-fg: #E9ECF2; --fr-soft: #C2C8D4; --fr-muted: #A3ABBC;
   --fr-acc: #2B3A6E; --fr-acc-h: #34467F; --fr-acc-ink: #FFFFFF; --fr-acc-text: #AEBBE6;
   --hl: #34D399; --hl-on-dark: #34D399;
 }
@@ -522,7 +522,7 @@ body::after { opacity: .03 !important; }
 @keyframes gate-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* light: ink on cream; dark: cream on night */
-:root:not([data-mode="dark"]) .sky, :root:not([data-mode="dark"]) body:not(.m-open) .top.over { --fg: #12151D; --soft: #4A4037; --muted: #5F6778; --bg: #F5F6F8; }
+:root:not([data-mode="dark"]) .sky, :root:not([data-mode="dark"]) body:not(.m-open) .top.over { --fg: #12151D; --soft: #4A4037; --muted: #4B5263; --bg: #F5F6F8; }
 :root[data-mode="dark"] .sky, :root[data-mode="dark"] body:not(.m-open) .top.over { --fg: #F4EDE2; --soft: rgba(244,237,226,.84); --muted: rgba(244,237,226,.7); --bg: #0A0D14; }
 
 .sky-hx { align-items: flex-start !important; padding-top: clamp(112px, 15vh, 150px) !important; }
@@ -569,13 +569,13 @@ html:root:root body .sky .btn-s { background: transparent !important; }
    ========================================================================== */
 :root, :root:not([data-mode="dark"]) {
   --fr-bg: #F5F6F8; --fr-surface: #ECEEF2; --fr-line: #DDE1E8;
-  --fr-fg: #12151D; --fr-soft: #3A4150; --fr-muted: #5F6778;
+  --fr-fg: #12151D; --fr-soft: #3A4150; --fr-muted: #4B5263;
   --fr-acc: #1B2A55; --fr-acc-h: #24376E; --fr-acc-ink: #FFFFFF; --fr-acc-text: #24376E;
   --hl: #047857; --hl-on-dark: #34D399;
 }
 :root[data-mode="dark"] {
   --fr-bg: #0A0D14; --fr-surface: #121722; --fr-line: #1F2635;
-  --fr-fg: #E9ECF2; --fr-soft: #C2C8D4; --fr-muted: #8D96A8;
+  --fr-fg: #E9ECF2; --fr-soft: #C2C8D4; --fr-muted: #A3ABBC;
   --fr-acc: #2C4287; --fr-acc-h: #354E9C; --fr-acc-ink: #FFFFFF; --fr-acc-text: #A9BBF0;
   --hl: #34D399; --hl-on-dark: #34D399;
 }
@@ -615,7 +615,7 @@ html:root:root body :is(.contact .copy, .u-copy) { color: #E9ECF2 !important; bo
   background: radial-gradient(120% 85% at 50% 55%, transparent 60%, rgba(10,13,20,.18) 100%), linear-gradient(180deg, rgba(245,246,248,.55) 0%, rgba(245,246,248,0) 26%); }
 :root[data-mode="dark"] .gate::after { background: radial-gradient(120% 85% at 50% 55%, transparent 55%, rgba(0,0,0,.5) 100%), linear-gradient(180deg, rgba(7,10,17,.6) 0%, rgba(7,10,17,0) 30%); }
 .sky-fade { display: block !important; height: 120px !important; margin-top: -120px !important; position: relative; z-index: 1; pointer-events: none; background: linear-gradient(180deg, transparent, var(--fr-bg)) !important; }
-:root:not([data-mode="dark"]) .sky, :root:not([data-mode="dark"]) body:not(.m-open) .top.over { --fg: #12151D; --soft: #3A4150; --muted: #5F6778; --bg: #F5F6F8; }
+:root:not([data-mode="dark"]) .sky, :root:not([data-mode="dark"]) body:not(.m-open) .top.over { --fg: #12151D; --soft: #3A4150; --muted: #4B5263; --bg: #F5F6F8; }
 :root[data-mode="dark"] .sky, :root[data-mode="dark"] body:not(.m-open) .top.over { --fg: #EEF1F6; --soft: rgba(238,241,246,.8); --muted: rgba(238,241,246,.66); --bg: #0A0D14; }
 :root:not([data-mode="dark"]) html:root:root body .sky .btn-s, html:root:root body .sky .btn-s { background: transparent !important; }
 :root:not([data-mode="dark"]) body:not(.m-open) .top.over.scrolled::before { background: #F5F6F8 !important; }
@@ -698,7 +698,7 @@ html.still .gate .fl .fi { animation: none; }
 .gate .fl .dot { fill: #fff; stroke: #D9963F; stroke-width: 2.2; }
 .gate .fl .p1 { fill: rgba(217,150,63,.22); } .gate .fl .p2 { fill: rgba(44,66,135,.16); } .gate .fl .p3 { fill: rgba(20,24,38,.09); }
 .gate .fl .scr { fill: url(#gScrL); }
-.gate .fl .av1 { fill: #D9963F; stroke: #fff; } .gate .fl .av2 { fill: #2C4287; stroke: #fff; } .gate .fl .av3 { fill: #8D96A8; stroke: #fff; }
+.gate .fl .av1 { fill: #D9963F; stroke: #fff; } .gate .fl .av2 { fill: #2C4287; stroke: #fff; } .gate .fl .av3 { fill: #A3ABBC; stroke: #fff; }
 :root[data-mode="dark"] .gate .fl .fi { filter: drop-shadow(0 22px 34px rgba(0,0,0,.45)) drop-shadow(0 0 1px rgba(255,255,255,.08)); }
 :root[data-mode="dark"] .gate .fl .gls { fill: url(#gGlassD); } :root[data-mode="dark"] .gate .fl .edg { stroke: url(#gEdgeD); } :root[data-mode="dark"] .gate .fl .out { stroke: rgba(0,0,0,.35); }
 :root[data-mode="dark"] .gate .fl .txt { fill: #EEF1F6; } :root[data-mode="dark"] .gate .fl .mut { fill: #9AA3B8; }
@@ -755,9 +755,28 @@ html:root:root body .u-contact .u-copy:hover { border-color: rgba(255,255,255,.5
 html:root:root body .u-contact .u-copy.ok { border-color: #6EE7B7 !important; }
 html:root:root body .u-contact .u-addr { font-size: 15px; color: #A9B4CF; margin-left: 4px; }
 html:root:root body .u-foot { background: transparent !important; border: 0 !important; padding: 0 max(clamp(20px, 4vw, 48px), calc((100% - 1200px) / 2)) !important; margin-top: clamp(64px, 8vw, 112px) !important; }
-html:root:root body .u-foot .u-wrap { max-width: none !important; margin: 0 !important; display: flex !important; justify-content: space-between !important; align-items: center !important; gap: 16px !important; flex-wrap: wrap !important; padding: 48px 0 !important; border-top: 1px solid var(--fr-line, #DDE1E8) !important; font-size: 15px !important; color: var(--fr-muted, #5F6778) !important; }
+html:root:root body .u-foot .u-wrap { max-width: none !important; margin: 0 !important; display: flex !important; justify-content: space-between !important; align-items: center !important; gap: 16px !important; flex-wrap: wrap !important; padding: 48px 0 !important; border-top: 1px solid var(--fr-line, #DDE1E8) !important; font-size: 15px !important; color: var(--fr-muted, #4B5263) !important; }
 html:root:root body .u-foot nav { display: flex !important; gap: 24px !important; flex-wrap: wrap !important; }
 html:root:root body .u-foot p, html:root:root body .u-foot a { font-size: 15px !important; color: inherit !important; }
 html:root:root body .u-foot a:hover { color: var(--fr-fg, #12151D) !important; }
 html:root:root body .u-go { background: #1B2A55 !important; color: #fff !important; border-radius: 5px !important; }
 html:root:root[data-mode="dark"] body .u-go { background: #2C4287 !important; }
+
+/* ===== Colour contrast and 60-30-10 on inner pages =====
+   Meta text raised to about 7:1. Coral and violet retired: emphasis is emerald (the 10%),
+   data and "good" states are navy, "in between" is slate, and only critical stays red, deepened. */
+html:root:root { --muted: #4B5263; --fr-muted: #4B5263; --g600: #4B5263;
+  --brand: #05694D; --brand-d: #05694D; --brand-dd: #065F46; --brand-l: #05694D; --brand-soft: rgba(16,185,129,.10);
+  --cat: #05694D; --c2: #05694D; --cmp2: #05694D; --d-at: #05694D; --accent: #05694D; --pri-d: #05694D; --accent-soft: rgba(16,185,129,.10);
+  --risk: #B42318; --risk-d: #B42318; --risk-dd: #912018; --risk-soft: rgba(180,35,24,.08); --neg: #B42318; --neg-d: #912018;
+  --sem-good: #1B2A55; --sem-mid: #55627F; --sem-good-soft: rgba(27,42,85,.08); --sem-mid-soft: rgba(85,98,127,.10); --d-good: #1B2A55; }
+html:root:root[data-mode="dark"] { --muted: #A3ABBC; --fr-muted: #A3ABBC; --g600: #A3ABBC;
+  --brand: #34D399; --brand-d: #34D399; --brand-dd: #6EE7B7; --brand-l: #34D399; --brand-soft: rgba(52,211,153,.12);
+  --cat: #34D399; --c2: #34D399; --cmp2: #34D399; --d-at: #34D399; --accent: #34D399; --pri-d: #34D399; --accent-soft: rgba(52,211,153,.12);
+  --risk: #F28B82; --risk-d: #F28B82; --risk-dd: #F6ADA7; --risk-soft: rgba(242,139,130,.14); --neg: #F28B82; --neg-d: #F6ADA7;
+  --sem-good: #8EA6EE; --sem-mid: #B7C0D6; --sem-good-soft: rgba(142,166,238,.14); --sem-mid-soft: rgba(183,192,214,.14); --d-good: #8EA6EE; }
+html:root:root[data-mode="dark"] body .g3, html:root:root[data-mode="dark"] body .v2 { background: #34D399 !important; color: #0A0D14 !important; }
+html:root:root body span.pr.c { color: var(--risk) !important; background: var(--risk-soft) !important; }
+html:root:root body span.pr.h { color: var(--sem-good) !important; background: var(--sem-good-soft) !important; }
+html:root:root body main small, html:root:root body main span.pr, html:root:root body main b.sbw { font-size: 14px !important; }
+html:root:root[data-mode="dark"] body .u-k { color: #34D399 !important; }

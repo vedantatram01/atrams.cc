@@ -4,13 +4,13 @@
 html:root {
   --f: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --sans: var(--f); --display: var(--f);
-  --bg: #F5F6F8; --surface: #F5F6F8; --mat: #ECEEF2; --text: #0A0D14; --soft: #3A4150; --muted: #5F6778; --line: #DDE1E8;
+  --bg: #F5F6F8; --surface: #F5F6F8; --mat: #ECEEF2; --text: #0A0D14; --soft: #3A4150; --muted: #4B5263; --line: #DDE1E8;
   --g200: #ECEEF2; --g300: #DDE1E8;
   --d-glass: color-mix(in srgb, #F5F6F8 86%, transparent); --d-hair: #DDE1E8; --d-hi: transparent; --d-chip: transparent; --d-s2: #EEF0F4;
   --r-ease: cubic-bezier(.2,.7,.1,1);
 }
 html:root[data-mode="dark"] {
-  --bg: #0A0D14; --surface: #0A0D14; --mat: #121722; --text: #E9ECF2; --soft: #C2C8D4; --muted: #8D96A8; --line: #1F2635;
+  --bg: #0A0D14; --surface: #0A0D14; --mat: #121722; --text: #E9ECF2; --soft: #C2C8D4; --muted: #A3ABBC; --line: #1F2635;
   --g200: #121722; --g300: #1F2635;
   --d-glass: color-mix(in srgb, #0A0D14 86%, transparent); --d-hair: #1F2635; --d-s2: #0E121B;
 }
@@ -88,7 +88,7 @@ html:root body .nextcs .nx .nx-a { color: var(--text) !important; }
 /* Links and focus */
 html:root body main a:not([class]) { text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
 html:root body main a:not([class]):hover { text-decoration-color: currentColor; }
-html:root body :focus-visible { outline: 2px solid var(--accent, #A84E08) !important; outline-offset: 3px; border-radius: 5px; }
+html:root body :focus-visible { outline: 2px solid var(--accent, #05694D) !important; outline-offset: 3px; border-radius: 5px; }
 ::selection { background: rgba(222, 26, 26, .18); }
 
 /* Panels: a hairline frame instead of a floating drop shadow */

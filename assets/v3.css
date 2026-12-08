@@ -5,9 +5,9 @@
 :root {
   --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --bg: #F5F6F8; --surface: #FFFFFF; --sunk: #ECEEF2; --line: #DDE1E8;
-  --fg: #12151D; --soft: #3A4150; --muted: #5F6778;
+  --fg: #12151D; --soft: #3A4150; --muted: #4B5263;
   --navy: #1B2A55; --navy-h: #24376E; --on-navy: #FFFFFF;
-  --acc: #10B981; --acc-t: #047857; --dot: #10B981; --band: #16224A; --band-t: #EEF1F8; --band-m: #A9B4CF; --band-acc: #6EE7B7;
+  --acc: #10B981; --acc-t: #05694D; --dot: #10B981; --band: #16224A; --band-t: #EEF1F8; --band-m: #A9B4CF; --band-acc: #6EE7B7;
   --stage-l: #E9EDF3; --stage-d: #1A2440;
   --ease: cubic-bezier(.2,.7,.1,1);
   --r-card: 24px; --r-btn: 5px;
@@ -16,7 +16,7 @@
 }
 :root[data-mode="dark"] {
   --bg: #0A0D14; --surface: #121722; --sunk: #0F131C; --line: #1F2635;
-  --fg: #ECEFF4; --soft: #C2C8D4; --muted: #8D96A8;
+  --fg: #ECEFF4; --soft: #C2C8D4; --muted: #A3ABBC;
   --navy: #2C4287; --navy-h: #354E9C; --on-navy: #FFFFFF;
   --acc: #34D399; --acc-t: #34D399; --dot: #047857; --band: #111A33; --band-t: #ECEFF4; --band-m: #9AA3B8; --band-acc: #6EE7B7;
   color-scheme: dark;

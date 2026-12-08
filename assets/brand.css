@@ -18,7 +18,7 @@
   --text: var(--black); --soft: #3A3838; --muted: #666464; --line: rgba(1,4,0,.12);
   --g800: var(--black); --g700: #3A3838; --g600: #666464; --g500: #8A8787; --g300: #DCD8D9; --g200: #F5F1F2; --g0: var(--snow);
   --brand: var(--scarlet); --brand-d: var(--scarlet-d); --brand-dd: var(--scarlet-d); --brand-soft: rgba(222,26,26,.08); --brand-l: var(--scarlet);
-  --accent: #A84E08; --accent-ink: #FFFFFF; --accent-soft: rgba(168,78,8,.08); --pri-d: #A84E08;
+  --accent: #05694D; --accent-ink: #FFFFFF; --accent-soft: rgba(168,78,8,.08); --pri-d: #05694D;
   --risk: var(--scarlet); --risk-d: var(--scarlet-d); --risk-dd: var(--scarlet-d); --risk-soft: rgba(222,26,26,.10);
   --warn: #C98A1B; --warn-d: #8A5A00; --warn-dd: #6B4500; --warn-soft: rgba(201,138,27,.14);
   --unk: #8A8787; --unk-d: #666464; --unk-dd: #3A3838; --unk-soft: rgba(1,4,0,.06);
@@ -40,7 +40,7 @@
   --cover: #0F100F;
 }
 html, body { background: var(--bg) !important; color: var(--text); }
-::selection { background: #A84E08; color: #FFFFFF; }
+::selection { background: #05694D; color: #FFFFFF; }
 :focus-visible { outline-color: var(--brand) !important; }
 
 /* ---------- 30: Black ---------- */
@@ -163,7 +163,7 @@ a:not(.btn):not(.pill):not(.logo):not(.wk-thumb):hover { color: var(--brand-d); 
    Secondary Black outline on Snow, fills Black on hover.
    Both 48px tall, 24px side padding, 8px radius, 16px apart. */
 .btn, a.btn, .btn-primary, .btn-quiet { display: inline-flex !important; align-items: center; justify-content: center; gap: 8px; min-height: 48px !important; height: 48px; padding: 0 24px !important; border-radius: 8px !important; font-size: 15px !important; font-weight: 600 !important; line-height: 1 !important; text-decoration: none !important; transition: background-color .2s, color .2s, border-color .2s, transform .2s, box-shadow .2s; }
-.btn-primary, a.btn-primary { background: #A84E08 !important; color: #FFFFFF !important; border: 1px solid #A84E08 !important; }
+.btn-primary, a.btn-primary { background: #05694D !important; color: #FFFFFF !important; border: 1px solid #05694D !important; }
 .btn-primary:hover, .btn-primary:focus-visible { background: #8E4106 !important; border-color: #8E4106 !important; box-shadow: 0 8px 16px -8px rgba(222,26,26,.55) !important; transform: translateY(-1px); }
 .btn-quiet, a.btn-quiet { background: transparent !important; color: var(--text) !important; border: 1px solid var(--text) !important; }
 .btn-quiet:hover, .btn-quiet:focus-visible { background: var(--text) !important; color: var(--bg) !important; box-shadow: none !important; transform: translateY(-1px); }
