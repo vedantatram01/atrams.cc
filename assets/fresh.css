@@ -819,3 +819,10 @@ html:root:root body main { font-variant-numeric: tabular-nums; }
 html:root:root body main :is(.work .wk, .shot, .tv-chart, .lc, .pmx, .lanes, .study, figure.breakout, .gal > li, .flist > li, .beta3 > div, .tv-areas > div) { animation: none !important; opacity: 1 !important; translate: none !important; }
 html:root:root body main .sec { opacity: 1 !important; transform: none !important; }
 .readbar { display: none !important; }
+
+/* ===== Serif throughout on inner pages ===== */
+html:root:root body, html:root:root body :is(#_z, *):not(svg):not(svg *):not(code):not(kbd):not(pre):not(samp) { font-family: "Newsreader", "Iowan Old Style", Georgia, serif !important; }
+html:root:root body { font-optical-sizing: auto; }
+html:root:root body main :is(section.sec, section.about, header.intro) :is(p, li, dd) { font-size: 17.5px; }
+html:root:root body .nav .logo-t { font-size: 23px !important; font-weight: 600 !important; letter-spacing: -.015em !important; }
+@media (min-width: 768px) { html:root:root body .nav .menu .pill, html:root:root body .nav .nav-r > .pill.nav-cta.d-only { font-size: 17px !important; } }

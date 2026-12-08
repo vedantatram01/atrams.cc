@@ -324,3 +324,17 @@ main { font-variant-numeric: tabular-nums; }
 .card .media { background: #E6E9EE; }
 .rv { opacity: 1 !important; transform: none !important; }
 .rise { animation: none !important; }
+
+/* ===== Serif throughout: Newsreader for reading, interface and display ===== */
+:root { --font: "Newsreader", "Iowan Old Style", Georgia, serif; }
+body { font-family: var(--font); font-optical-sizing: auto; font-size: 18px; }
+.nav a { font-size: 17px; }
+.logo-t { font-family: var(--font); font-size: 23px; font-weight: 600; letter-spacing: -.015em; }
+.btn { font-size: 17px; }
+.card h3 { font-size: clamp(22px, 1.8vw, 25px); font-weight: 500; letter-spacing: -.01em; }
+.card .kind, .posts .p, .ft, .mail-t, .sh p { font-size: 16px; }
+.col h3 { font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
+.col p { font-size: 17px; }
+.kw li { font-size: 15px; }
+.posts .t { font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
+.mpanel a { font-family: var(--font); }
