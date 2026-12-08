@@ -279,3 +279,14 @@ html.still .rv { opacity: 1; transform: none; transition: none; }
 .sh h2 { font-size: clamp(26px, 2.4vw, 32px); font-weight: 500; letter-spacing: -.025em; }
 .ft { font-size: 15px; }
 .intro { padding-top: clamp(92px, 7.8vw, 112px); }
+
+/* Phone menu: a full-screen sheet under the bar, same as the inner pages */
+@media (max-width: 720px) {
+  .mpanel { position: fixed; left: 0; right: 0; top: 64px; bottom: 0; overflow-y: auto; z-index: 49; padding: 8px var(--gut) 32px; border-top: 1px solid var(--line); background: var(--bg); }
+  .mpanel a { padding: 14px 0; font-size: 22px; }
+  body.menu-open { overflow: hidden; }
+}
+.mpanel a .ar { margin-left: 8px; color: var(--muted); font-size: 18px; }
+@media (max-width: 720px) { .hd-in { gap: 4px; } }
+body.menu-open .hd { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }
+@media (max-width: 720px) { .mpanel { border-top: 0; padding-top: 4px; } }

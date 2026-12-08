@@ -17,14 +17,14 @@
 
   /* Mobile menu */
   var mb = document.getElementById('mbtn'), mp = document.getElementById('mpanel');
-  function mset(o, f) { mb.setAttribute('aria-expanded', o); mp.hidden = !o; if (o) { var a = mp.querySelector('a'); a && a.focus(); } else if (f) mb.focus(); }
+  function mset(o, f) { mb.setAttribute('aria-expanded', o); mp.hidden = !o; document.body.classList.toggle('menu-open', !!o); if (o) { var a = mp.querySelector('a'); a && a.focus(); } else if (f) mb.focus(); }
   mb.addEventListener('click', function () { mset(mb.getAttribute('aria-expanded') !== 'true'); });
   mp.addEventListener('click', function (e) { if (e.target.closest('a')) mset(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !mp.hidden) mset(false, true); });
   matchMedia('(min-width: 721px)').addEventListener('change', function (e) { if (e.matches) mset(false); });
 
   /* Current section in nav */
-  var wl = document.querySelector('.nav a[href="#work"]'), ws = document.getElementById('work');
+  var wl = document.querySelector('.nav a[href="#work"]'), ws = document.querySelector('#work .grid');
   if (wl && ws && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) wl.setAttribute('aria-current', 'true'); else wl.removeAttribute('aria-current'); }); }, { rootMargin: '-40% 0px -55% 0px' }).observe(ws);
 
   /* Copy email */

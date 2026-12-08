@@ -780,3 +780,22 @@ html:root:root body span.pr.c { color: var(--risk) !important; background: var(-
 html:root:root body span.pr.h { color: var(--sem-good) !important; background: var(--sem-good-soft) !important; }
 html:root:root body main small, html:root:root body main span.pr, html:root:root body main b.sbw { font-size: 14px !important; }
 html:root:root[data-mode="dark"] body .u-k { color: #34D399 !important; }
+
+/* ===== Navigation, matched to the homepage header =====
+   Same link metrics and colours, an emerald underline on the current page, 44px targets,
+   a 64px bar on phones and the same full-screen menu with every item styled alike. */
+@media (min-width: 768px) {
+  html:root:root body .nav .menu .pill, html:root:root body .nav .nav-r > .pill.nav-cta.d-only { position: relative !important; line-height: 1.6 !important; height: auto !important; color: var(--fr-soft, #3A4150) !important; }
+  html:root:root body .nav .menu .pill[aria-current] { color: var(--fr-fg, #12151D) !important; }
+  html:root:root body .nav .menu .pill[aria-current]::after { content: "" !important; position: absolute !important; left: 14px !important; right: 14px !important; bottom: 5px !important; top: auto !important; width: auto !important; height: 1.5px !important; border-radius: 1px !important; background: #10B981 !important; display: block !important; }
+  html:root:root[data-mode="dark"] body .nav .menu .pill[aria-current]::after { background: #34D399 !important; }
+  html:root:root body .nav .menu .pill::before { display: none !important; }
+  html:root:root body .nav .nav-r > .mode { margin-left: 6px !important; margin-right: 0 !important; }
+}
+html:root:root body .nav .mode, html:root:root body .nav .menu-btn { width: 44px !important; height: 44px !important; border-radius: 5px !important; }
+@media (max-width: 767.98px) {
+  html:root:root body .nav { height: 64px !important; }
+  html:root:root body .nav .menu .pill, html:root:root body .nav .menu .pill.nav-cta.m-only { height: auto !important; width: 100% !important; padding: 14px 0 !important; border: 0 !important; border-bottom: 1px solid var(--fr-line, #DDE1E8) !important; border-radius: 0 !important; box-shadow: none !important; background: transparent !important; font-size: 22px !important; font-weight: 500 !important; line-height: 1.4 !important; letter-spacing: -.015em !important; color: var(--fr-fg, #12151D) !important; justify-content: flex-start !important; }
+  html:root:root body .nav .menu .pill.nav-cta.m-only .cta-a { display: inline !important; margin-left: 8px !important; color: var(--fr-muted) !important; font-size: 18px !important; }
+}
+@media (max-width: 767.98px) { html:root:root body .nav .menu-btn { margin-right: 0 !important; margin-left: 0 !important; } html:root:root body .nav .nav-r { gap: 4px !important; margin-right: 0 !important; } }
