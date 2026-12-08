@@ -40,14 +40,6 @@
   function setStill(on) { root.classList.toggle('still', on); sb.setAttribute('aria-pressed', on ? 'true' : 'false'); sb.querySelector('.vh').textContent = on ? 'Play animations' : 'Pause animations'; try { localStorage.setItem('io-still', on ? '1' : '0'); } catch (e) {} }
   if (sb) { setStill(root.classList.contains('still')); sb.addEventListener('click', function () { setStill(!root.classList.contains('still')); vids(); }); }
 
-  /* Reveal on scroll */
-  var rv = [].slice.call(document.querySelectorAll('.card, .col, .tools, .posts li, .sh, .ct-card'));
-  rv.forEach(function (el) { el.classList.add('rv'); });
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -8% 0px' });
-    rv.forEach(function (el, i) { el.style.transitionDelay = (el.matches('.col, .posts li, .card') ? (i % 3) * 80 : 0) + 'ms'; io.observe(el); });
-  } else rv.forEach(function (el) { el.classList.add('in'); });
-
   /* Stage: the scene fills the rounded card like object-fit: cover, anchored to the floor; layers move by depth */
   var stage = document.getElementById('stage');
   if (stage) {
@@ -80,13 +72,5 @@
 
   }
 
-  /* Work videos play only while a card is hovered or focused, so nothing moves on its own */
   function vids() {}
-  if (!reduce) [].slice.call(document.querySelectorAll('.card')).forEach(function (c) {
-    var v = c.querySelector('video.vid'); if (!v) return; v.muted = true;
-    function on() { if (still()) return; v.preload = 'auto'; var q = v.play(); q && q.then && q.then(function () { v.classList.add('on'); }).catch(function () {}); }
-    function off() { v.pause(); v.classList.remove('on'); }
-    c.addEventListener('pointerenter', on); c.addEventListener('focus', on);
-    c.addEventListener('pointerleave', off); c.addEventListener('blur', off);
-  });
 })();

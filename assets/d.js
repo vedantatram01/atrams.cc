@@ -108,18 +108,3 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(lay);
   lay();
 })();
-
-/* Goal-gradient: a thin reading-progress line under the bar on case studies */
-(function () {
-  if (!document.getElementById("toc")) return;
-  var bar = document.createElement("div"); bar.className = "readbar"; bar.setAttribute("aria-hidden", "true");
-  document.body.appendChild(bar);
-  var main = document.querySelector("main") || document.body, tick = false;
-  function upd() {
-    tick = false;
-    var r = main.getBoundingClientRect(), total = r.height - innerHeight, p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
-    bar.style.transform = "scaleX(" + p.toFixed(4) + ")";
-  }
-  addEventListener("scroll", function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
-  addEventListener("resize", upd); upd();
-})();

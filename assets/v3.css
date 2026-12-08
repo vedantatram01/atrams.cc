@@ -309,3 +309,18 @@ body.menu-open .hd { -webkit-backdrop-filter: none; backdrop-filter: none; backg
 .ft nav { gap: 20px; }
 .rv { transform: translateY(10px); transition-duration: .5s; }
 @media (max-width: 520px) { .cta .btn { flex: 1 1 auto; justify-content: center; } }
+
+/* ===== Anti-slop pass =====
+   Type: Newsreader for display (h1, h2, contact), Geist for reading and UI.
+   Numbers tabular. No scroll-fade on content. */
+:root { --display: "Newsreader", "Iowan Old Style", Georgia, serif; }
+.intro h1, .sh h2, .ct-card h2 { font-family: var(--display); font-optical-sizing: auto; }
+.intro h1 { font-weight: 400; font-size: clamp(44px, 6vw, 88px); line-height: 1.0; letter-spacing: -.025em; max-width: 18ch; }
+.sh h2 { font-weight: 400; font-size: clamp(28px, 2.6vw, 36px); letter-spacing: -.015em; line-height: 1.15; }
+.ct-card h2 { font-weight: 400; letter-spacing: -.02em; line-height: 1.08; }
+.card h3 { font-size: clamp(20px, 1.6vw, 22px); font-weight: 600; letter-spacing: -.015em; }
+.lede { text-wrap: balance; }
+main { font-variant-numeric: tabular-nums; }
+.card .media { background: #E6E9EE; }
+.rv { opacity: 1 !important; transform: none !important; }
+.rise { animation: none !important; }

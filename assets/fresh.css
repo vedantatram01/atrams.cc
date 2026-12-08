@@ -806,3 +806,16 @@ html[data-mode="dark"] .readbar { background: #34D399; }
 /* Fitts: roomier footer targets on inner pages */
 html:root:root body .u-foot nav a { display: inline-flex !important; align-items: center !important; min-height: 44px !important; }
 html:root:root body .u-foot nav { gap: 20px !important; }
+
+/* ===== Anti-slop pass on inner pages =====
+   Newsreader for h1, section h2, the contact heading and next-case titles; Geist for the rest.
+   Anchors clear the sticky bar. Numbers tabular. No rise-in on figures. */
+html:root:root { scroll-padding-top: 96px !important; }
+html:root:root body h1:not(.vh), html:root:root body main :is(section.sec, section.about, .writing, #_t) h2:not(.vh), html:root:root body .u-contact .u-big, html:root:root body .u-t { font-family: "Newsreader", "Iowan Old Style", Georgia, serif !important; font-optical-sizing: auto; font-weight: 400 !important; }
+html:root:root body h1:not(.vh) { font-size: clamp(44px, 6vw, 88px) !important; letter-spacing: -.025em !important; line-height: 1.0 !important; }
+html:root:root body main :is(section.sec, section.about, .writing, #_t) h2:not(.vh):not(.u-big) { font-size: clamp(28px, 2.6vw, 36px) !important; letter-spacing: -.015em !important; line-height: 1.15 !important; }
+html:root:root body .u-contact .u-big { letter-spacing: -.02em !important; line-height: 1.08 !important; }
+html:root:root body main { font-variant-numeric: tabular-nums; }
+html:root:root body main :is(.work .wk, .shot, .tv-chart, .lc, .pmx, .lanes, .study, figure.breakout, .gal > li, .flist > li, .beta3 > div, .tv-areas > div) { animation: none !important; opacity: 1 !important; translate: none !important; }
+html:root:root body main .sec { opacity: 1 !important; transform: none !important; }
+.readbar { display: none !important; }
