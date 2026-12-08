@@ -325,16 +325,8 @@ main { font-variant-numeric: tabular-nums; }
 .rv { opacity: 1 !important; transform: none !important; }
 .rise { animation: none !important; }
 
-/* ===== Serif throughout: Newsreader for reading, interface and display ===== */
-:root { --font: "Newsreader", "Iowan Old Style", Georgia, serif; }
-body { font-family: var(--font); font-optical-sizing: auto; font-size: 18px; }
-.nav a { font-size: 17px; }
-.logo-t { font-family: var(--font); font-size: 23px; font-weight: 600; letter-spacing: -.015em; }
-.btn { font-size: 17px; }
-.card h3 { font-size: clamp(22px, 1.8vw, 25px); font-weight: 500; letter-spacing: -.01em; }
-.card .kind, .posts .p, .ft, .mail-t, .sh p { font-size: 16px; }
-.col h3 { font-size: 22px; font-weight: 500; letter-spacing: -.01em; }
-.col p { font-size: 17px; }
-.kw li { font-size: 15px; }
-.posts .t { font-size: 20px; font-weight: 500; letter-spacing: -.01em; }
-.mpanel a { font-family: var(--font); }
+/* Sans only: Geist for everything, display headings set light and tight */
+:root { --display: var(--font); }
+.intro h1 { font-weight: 400; font-size: clamp(42px, 5.6vw, 84px); line-height: 1.02; letter-spacing: -.045em; max-width: 18ch; }
+.sh h2 { font-weight: 500; font-size: clamp(26px, 2.4vw, 32px); letter-spacing: -.025em; line-height: 1.15; }
+.ct-card h2 { font-weight: 400; letter-spacing: -.035em; line-height: 1.08; }

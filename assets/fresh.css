@@ -820,9 +820,9 @@ html:root:root body main :is(.work .wk, .shot, .tv-chart, .lc, .pmx, .lanes, .st
 html:root:root body main .sec { opacity: 1 !important; transform: none !important; }
 .readbar { display: none !important; }
 
-/* ===== Serif throughout on inner pages ===== */
-html:root:root body, html:root:root body :is(#_z, *):not(svg):not(svg *):not(code):not(kbd):not(pre):not(samp) { font-family: "Newsreader", "Iowan Old Style", Georgia, serif !important; }
-html:root:root body { font-optical-sizing: auto; }
-html:root:root body main :is(section.sec, section.about, header.intro) :is(p, li, dd) { font-size: 17.5px; }
-html:root:root body .nav .logo-t { font-size: 23px !important; font-weight: 600 !important; letter-spacing: -.015em !important; }
-@media (min-width: 768px) { html:root:root body .nav .menu .pill, html:root:root body .nav .nav-r > .pill.nav-cta.d-only { font-size: 17px !important; } }
+/* Sans only on inner pages too */
+html:root:root body h1:not(.vh), html:root:root body main :is(section.sec, section.about, .writing, #_t) h2:not(.vh), html:root:root body .u-contact .u-big, html:root:root body .u-t { font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important; }
+html:root:root body h1:not(.vh) { font-size: clamp(42px, 5.6vw, 84px) !important; letter-spacing: -.045em !important; line-height: 1.02 !important; }
+html:root:root body main :is(section.sec, section.about, .writing, #_t) h2:not(.vh):not(.u-big) { font-weight: 500 !important; font-size: clamp(26px, 2.4vw, 32px) !important; letter-spacing: -.025em !important; }
+html:root:root body .u-contact .u-big { letter-spacing: -.035em !important; }
+html:root:root body .u-t { font-weight: 500 !important; letter-spacing: -.02em !important; }
