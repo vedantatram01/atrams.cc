@@ -57,10 +57,10 @@ button { font: inherit; color: inherit; }
 :root[data-mode="dark"] .ib .sun { display: none; }
 :root[data-mode="dark"] .ib .moon { display: block; }
 .mb { display: none; }
-.bars { display: grid; gap: 5px; width: 18px; }
+.bars { display: grid; gap: 4px; width: 18px; }
 .bars i { display: block; height: 1.6px; background: currentColor; border-radius: 1px; transition: transform .3s var(--ease); }
-.mb[aria-expanded="true"] .bars i:first-child { transform: translateY(3.3px) rotate(45deg); }
-.mb[aria-expanded="true"] .bars i:last-child { transform: translateY(-3.3px) rotate(-45deg); }
+.mb[aria-expanded="true"] .bars i:first-child { transform: translateY(2.8px) rotate(45deg); }
+.mb[aria-expanded="true"] .bars i:last-child { transform: translateY(-2.8px) rotate(-45deg); }
 .mpanel { border-top: 1px solid var(--line); padding: 8px var(--gut) 20px; background: var(--bg); }
 .mpanel a { display: block; padding: 14px 0; font-size: 22px; font-weight: 500; letter-spacing: -.015em; border-bottom: 1px solid var(--line); }
 @media (max-width: 720px) {
@@ -367,3 +367,54 @@ main { font-variant-numeric: tabular-nums; }
 .mail-t { font-size: 14px; }
 .ft, .ft a { font-size: 14px; }
 @media (max-width: 720px) { .logo-t { font-size: 18px; } }
+
+/* ===== 8px spacing grid: every gap, padding and margin is 8, 16, 24, 32, 48, 64, 96 or 128 ===== */
+:root { --gut: 48px; }
+@media (max-width: 1023px) { :root { --gut: 32px; } }
+@media (max-width: 599px) { :root { --gut: 24px; } }
+.skip { padding: 8px 16px; }
+.hd-in { height: 72px; gap: 8px; }
+.logo { padding-left: 16px; height: 40px; }
+.logo-dot { width: 32px; height: 32px; margin-top: -16px; }
+.nav { gap: 0; margin-right: 8px; }
+.nav a { padding: 8px 16px; }
+.nav a[aria-current]::after { left: 16px; right: 16px; bottom: 4px; }
+.ib { width: 40px; height: 40px; padding: 0; }
+.intro { padding-top: 96px; }
+.intro + .sec { padding-top: 64px; }
+.sec { padding-top: 128px; }
+.sh { margin-bottom: 32px; padding-bottom: 16px; }
+.grid { gap: 48px 32px; }
+.card .cap { padding-top: 16px; column-gap: 16px; }
+.card .kind { margin-top: 0; }
+.card .go { width: 40px; height: 40px; }
+.cols { gap: 16px; }
+.col { padding: 32px; gap: 8px; }
+.kw { gap: 8px; margin-top: 16px; }
+.kw li { padding: 8px 16px; line-height: 1.2; }
+.tools { padding: 24px 32px; gap: 16px 32px; margin-top: 16px; }
+.tools-h { padding-top: 8px; }
+.posts a { padding: 24px 0; gap: 24px; }
+.posts a:hover { padding-left: 16px; }
+.ct-card { padding: 64px; }
+.ct-row { gap: 16px; margin-top: 32px; }
+.mail-t { margin-left: 0; }
+.btn { height: 48px; padding: 0 24px; gap: 8px; }
+.ft { padding-top: 48px; padding-bottom: 48px; margin-top: 128px; }
+.ft nav { gap: 24px; }
+.ft a { padding: 0; }
+.mpanel { padding: 8px var(--gut) 32px; }
+.mpanel a { padding: 16px 0; }
+.still-btn { right: 16px; bottom: 16px; }
+@media (max-width: 720px) {
+  .hd-in { height: 64px; }
+  .intro { padding-top: 64px; }
+  .intro + .sec { padding-top: 48px; }
+  .sec { padding-top: 96px; }
+  .grid { gap: 48px 0; }
+  .col { padding: 24px; }
+  .tools { padding: 24px; }
+  .ct-card { padding: 32px 24px; }
+  .ft { margin-top: 96px; padding-top: 32px; padding-bottom: 32px; }
+  .mpanel { top: 64px; }
+}

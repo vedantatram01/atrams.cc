@@ -837,3 +837,64 @@ html:root:root body .u-t { font-size: clamp(20px, 1.8vw, 26px) !important; font-
 html:root:root body .nav .logo-t { font-size: 19px !important; letter-spacing: -.02em !important; }
 @media (min-width: 768px) { html:root:root body .nav .menu .pill, html:root:root body .nav .nav-r > .pill.nav-cta.d-only { font-size: 15px !important; } }
 html:root:root body .u-foot .u-wrap, html:root:root body .u-foot p, html:root:root body .u-foot a { font-size: 14px !important; }
+
+/* ===== 8px spacing grid on inner pages (chrome and the few off-grid spots) ===== */
+html:root:root body .nav { height: 72px !important; padding-inline: max(48px, calc((100% - 1200px) / 2)) !important; }
+@media (max-width: 1023px) { html:root:root body .nav { padding-inline: 32px !important; } }
+@media (max-width: 599px) { html:root:root body .nav { padding-inline: 24px !important; } }
+html:root:root body .nav .logo { padding-left: 16px !important; gap: 8px !important; height: 40px !important; }
+html:root:root body .nav .logo-dot { width: 32px !important; height: 32px !important; margin-top: -16px !important; }
+html:root:root body .nav .nav-r { gap: 8px !important; }
+html:root:root body .nav .menu { gap: 0 !important; }
+@media (min-width: 768px) {
+  html:root:root body .nav .menu .pill, html:root:root body .nav .nav-r > .pill.nav-cta.d-only { padding: 8px 16px !important; }
+  html:root:root body .nav .menu .pill[aria-current]::after { left: 16px !important; right: 16px !important; bottom: 4px !important; }
+  html:root:root body .nav .nav-r > .mode { margin-left: 8px !important; }
+}
+html:root:root body .nav .mode, html:root:root body .nav .menu-btn { width: 40px !important; height: 40px !important; padding: 0 !important; }
+@media (max-width: 767.98px) { html:root:root body .nav { height: 64px !important; } html:root:root body .nav .menu .pill, html:root:root body .nav .menu .pill.nav-cta.m-only { padding: 16px 0 !important; } }
+html:root:root body .u-contact { padding-top: 128px !important; padding-inline: max(48px, calc((100% - 1200px) / 2)) !important; }
+@media (max-width: 1023px) { html:root:root body .u-contact { padding-inline: 32px !important; } }
+@media (max-width: 599px) { html:root:root body .u-contact { padding-top: 96px !important; padding-inline: 24px !important; } }
+html:root:root body .u-contact .u-wrap { padding: 64px !important; }
+@media (max-width: 720px) { html:root:root body .u-contact .u-wrap { padding: 32px 24px !important; } }
+html:root:root body .u-contact .u-mailrow { gap: 16px !important; margin-top: 32px !important; }
+html:root:root body .u-contact :is(.u-mail, .u-copy) { height: 48px !important; padding: 0 24px !important; gap: 8px !important; }
+html:root:root body .u-contact .u-addr { margin-left: 0 !important; }
+html:root:root body .u-foot { margin-top: 128px !important; padding-inline: max(48px, calc((100% - 1200px) / 2)) !important; }
+@media (max-width: 1023px) { html:root:root body .u-foot { padding-inline: 32px !important; } }
+@media (max-width: 599px) { html:root:root body .u-foot { padding-inline: 24px !important; margin-top: 96px !important; } html:root:root body .u-foot .u-wrap { padding: 32px 0 !important; } }
+html:root:root body .u-foot nav { gap: 24px !important; }
+html:root:root body .u-go { padding: 0 16px !important; }
+html:root:root body .u-top { padding: 0 !important; }
+html:root:root body main :is(header.intro, section.about) p.lede { margin-top: 24px !important; }
+html:root:root body main dl.meta { padding-top: 24px !important; }
+html:root:root body main :is(section.sec, #_t) h3.k { margin-top: 16px !important; }
+html:root:root body main .sb { gap: 0 !important; }
+html:root:root body main .btn { padding-inline: 24px !important; }
+html:root:root body .nav a.pill, html:root:root body main a.u-all { gap: 8px !important; }
+html:root:root body :is(main, #_t) p.lede { margin-top: 24px !important; }
+html:root:root body :is(main, #_t) dl.meta { padding-top: 24px !important; }
+html:root:root body :is(main, #_t) p.k { margin-top: 16px !important; }
+html:root:root body :is(main, #_t) a.btn { padding-inline: 24px !important; }
+html:root:root body :is(main, #_t) .tv-areas { gap: 24px !important; }
+html:root:root body :is(main, #_t) .vt-tab { padding-left: 16px !important; padding-right: 16px !important; }
+html:root:root body :is(main, #_t) ul.srcs { column-gap: 24px !important; }
+@media (max-width: 767.98px) { html:root:root body :is(main, #_t, .u-next) .u-wrap:not(.u-contact .u-wrap) { padding-left: 24px !important; padding-right: 24px !important; } }
+/* 8px grid, stronger overrides for the case-study body */
+html:root:root body:is(body,#_a):is(body,#_b) main :is(section.sec, div.col, section.about) > p:not(:first-child) { margin-top: 24px !important; }
+
+html:root:root body:is(body,#_a):is(body,#_b) main dl.meta dd { margin-top: 8px !important; }
+html:root:root body:is(body,#_a):is(body,#_b) main p.lede { margin-top: 24px !important; }
+html:root:root body:is(body,#_a):is(body,#_b) .u-t { margin-top: 8px !important; }
+html:root:root body:is(body,#_a):is(body,#_b) a.u-all { gap: 8px !important; margin-top: 40px; }
+html:root:root body:is(body,#_a):is(body,#_b) main :is(.beta3, .mcards, dl.tv-oci) { gap: 24px !important; }
+html:root:root body:is(body,#_a):is(body,#_b) main p.fl-k { margin-top: 16px !important; }
+html:root:root body:is(body,#_a):is(body,#_b) .hero dl.meta { padding-top: 24px !important; margin-top: 56px !important; }
+html:root:root body:is(body,#_a):is(body,#_b) .hero dl.meta dd { margin-top: 8px !important; }
+html:root:root body:is(body,#_a):is(body,#_b) :is(.hero .title > p:not(.rt):not(.tv-sub), .intro .lede, .intro > p) { margin-top: 24px !important; }
+html:root:root body:is(body,#_a):is(body,#_b) :is(.intro .links, main .contact .links) { margin-top: 32px !important; }
+html:root:root body:is(body,#_a):is(body,#_b) :is(ul.quiet-list, div.tv-out, figure.moment) { margin-top: 24px !important; }
+html:root:root body:is(body,#_a):is(body,#_b) ol.cards { gap: 24px !important; }
+html:root:root body:is(body,#_a):is(body,#_b) .u-go { margin-top: 24px !important; height: 48px !important; }
+@media (max-width: 767.98px) { html:root:root { --gx: 24px !important; } }
