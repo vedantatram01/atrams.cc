@@ -488,3 +488,7 @@ main { font-variant-numeric: tabular-nums; }
 /* Contact: same navy panel, finer corners and type */
 .ct-card { border-radius: 16px; }
 .ct-card h2 { font-weight: 500; }
+/* Intro sub-lines: focus and location under the headline */
+.intro .sub { margin-top: 16px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.5; color: var(--soft); }
+.intro .loc { margin-top: 8px; font-size: 14px; color: var(--muted); }
+@media (max-width: 600px) { .intro .sub { font-size: 14px; margin-top: 12px; } .intro .loc { font-size: 13px; } }
