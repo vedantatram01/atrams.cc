@@ -429,3 +429,5 @@ main { font-variant-numeric: tabular-nums; }
 .posts .t { font-weight: 500; letter-spacing: -.005em; }
 .intro h1 { font-size: min(clamp(22px, 2.25vw, 32px), calc(min(var(--wrap), 100vw - var(--gut) * 2) / 20.2)); }
 @media (max-width: 600px) { .sh h2 { font-size: 15px; } .card h3 { font-size: 15px; } }
+.card .media, :root:not([data-mode="dark"]) .card .media { background: #E7E7E7; }
+.card .media, .card.wide .media { aspect-ratio: 16 / 10; } /* show the full mockup, never cropped */

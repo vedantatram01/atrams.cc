@@ -72,5 +72,13 @@
 
   }
 
+  /* Work videos play while a card is hovered or focused */
   function vids() {}
+  if (!reduce) [].slice.call(document.querySelectorAll('.card')).forEach(function (c) {
+    var v = c.querySelector('video.vid'); if (!v) return; v.muted = true;
+    function on() { if (still()) return; v.preload = 'auto'; var q = v.play(); q && q.then && q.then(function () { v.classList.add('on'); }).catch(function () {}); }
+    function off() { v.pause(); v.classList.remove('on'); }
+    c.addEventListener('pointerenter', on); c.addEventListener('focus', on);
+    c.addEventListener('pointerleave', off); c.addEventListener('blur', off);
+  });
 })();
