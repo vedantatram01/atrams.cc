@@ -100,3 +100,20 @@
     cards.forEach(function (c) { vo.observe(c.querySelector('video.vid')); });
   }
 })();
+
+/* Process reel: plays muted while in view; its own pause button is remembered.
+   Reduced motion: it stays on the poster until someone presses play. */
+(function () {
+  var v = document.getElementById('reelv'), b = document.getElementById('reelb'), bar = document.getElementById('reelp');
+  if (!v || !b) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var off = reduce; try { var k = localStorage.getItem('reel'); if (k === '0') off = true; if (k === '1' && !reduce) off = false; } catch (e) {}
+  var inView = false;
+  function ui() { var p = v.paused; b.classList.toggle('is-paused', p); b.setAttribute('aria-pressed', p ? 'true' : 'false'); b.querySelector('.vh').textContent = p ? 'Play reel' : 'Pause reel'; }
+  function sync() { if (!off && inView) { v.preload = 'auto'; var q = v.play(); q && q.catch && q.catch(function () {}); } else v.pause(); }
+  v.addEventListener('play', ui); v.addEventListener('pause', ui);
+  v.addEventListener('timeupdate', function () { if (v.duration) bar.style.width = (v.currentTime / v.duration * 100) + '%'; });
+  b.addEventListener('click', function () { off = !v.paused; try { localStorage.setItem('reel', off ? '0' : '1'); } catch (e) {} if (off) v.pause(); else { inView = true; sync(); } });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }, { threshold: .35 }).observe(v);
+  ui();
+})();
