@@ -117,3 +117,12 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { inView = es[0].isIntersecting; sync(); }, { threshold: .35 }).observe(v);
   ui();
 })();
+
+/* Reel sound: off by default (browsers block autoplay with sound); one tap turns the score on. */
+(function () {
+  var v = document.getElementById('reelv'), s = document.getElementById('reels'), b = document.getElementById('reelb');
+  if (!v || !s) return;
+  function ui() { var on = !v.muted; s.setAttribute('aria-pressed', on ? 'true' : 'false'); s.querySelector('.vh').textContent = on ? 'Turn sound off' : 'Turn sound on'; }
+  s.addEventListener('click', function () { v.muted = !v.muted; if (!v.muted && v.paused) { b.click(); } ui(); });
+  v.addEventListener('volumechange', ui); ui();
+})();

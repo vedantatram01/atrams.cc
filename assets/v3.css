@@ -505,3 +505,7 @@ main { font-variant-numeric: tabular-nums; }
 .rbar span { display: block; height: 100%; width: 0; background: var(--acc); }
 @media (max-width: 600px) { .reel { border-radius: 12px; } .rp { width: 32px; height: 32px; right: 12px; bottom: 14px; } }
 :root[data-mode="dark"] .reel { border-color: rgba(255,255,255,.08); } :root[data-mode="dark"] .reel video { filter: brightness(.9); }
+.rs { right: 64px; }
+.rs .i-on { display: none; } .rs[aria-pressed="true"] .i-on { display: block; } .rs[aria-pressed="true"] .i-off { display: none; }
+.rs[aria-pressed="true"] { background: #10B981; border-color: #10B981; color: #0B132B; }
+@media (max-width: 600px) { .rs { right: 52px; } }
