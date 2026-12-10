@@ -2,7 +2,7 @@
    One type family (Geist), neutral ink on paper, hairlines instead of shadows,
    medium weights instead of heavy ones, no labels stacked above headings. */
 html:root {
-  --f: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --sans: var(--f); --display: var(--f);
   --bg: #F5F6F8; --surface: #F5F6F8; --mat: #ECEEF2; --text: #0A0D14; --soft: #3A4150; --muted: #4B5263; --line: #DDE1E8;
   --g200: #ECEEF2; --g300: #DDE1E8;

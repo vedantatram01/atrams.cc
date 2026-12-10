@@ -721,7 +721,7 @@ html:root:root body .nav .logo { position: relative !important; display: inline-
 html:root:root body .nav .logo-dot { position: absolute; left: 0; top: 50%; width: 30px; height: 30px; margin-top: -15px; border-radius: 50%; background: #10B981; opacity: .85; transition: transform .5s cubic-bezier(.2,.7,.1,1); }
 html:root:root[data-mode="dark"] body .nav .logo-dot { background: #047857; }
 html:root:root body .nav .logo:hover .logo-dot { transform: scale(1.12); }
-html:root:root body .nav .logo-t { position: relative; font-family: var(--font, "Geist", system-ui, sans-serif); font-size: 21px !important; font-weight: 600 !important; letter-spacing: -.025em !important; color: var(--text, currentColor); }
+html:root:root body .nav .logo-t { position: relative; font-family: var(--font, "Inter", system-ui, sans-serif); font-size: 21px !important; font-weight: 600 !important; letter-spacing: -.025em !important; color: var(--text, currentColor); }
 @media (min-width: 768px) {
   html:root:root body .nav .nav-r { gap: 6px !important; }
   html:root:root body .nav .menu { gap: 6px !important; position: static !important; left: auto !important; transform: none !important; translate: none !important; margin: 0 !important; }
@@ -821,7 +821,7 @@ html:root:root body main .sec { opacity: 1 !important; transform: none !importan
 .readbar { display: none !important; }
 
 /* Sans only on inner pages too */
-html:root:root body h1:not(.vh), html:root:root body main :is(section.sec, section.about, .writing, #_t) h2:not(.vh), html:root:root body .u-contact .u-big, html:root:root body .u-t { font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important; }
+html:root:root body h1:not(.vh), html:root:root body main :is(section.sec, section.about, .writing, #_t) h2:not(.vh), html:root:root body .u-contact .u-big, html:root:root body .u-t { font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important; }
 html:root:root body h1:not(.vh) { font-size: clamp(42px, 5.6vw, 84px) !important; letter-spacing: -.045em !important; line-height: 1.02 !important; }
 html:root:root body main :is(section.sec, section.about, .writing, #_t) h2:not(.vh):not(.u-big) { font-weight: 500 !important; font-size: clamp(26px, 2.4vw, 32px) !important; letter-spacing: -.025em !important; }
 html:root:root body .u-contact .u-big { letter-spacing: -.035em !important; }
@@ -898,3 +898,13 @@ html:root:root body:is(body,#_a):is(body,#_b) :is(ul.quiet-list, div.tv-out, fig
 html:root:root body:is(body,#_a):is(body,#_b) ol.cards { gap: 24px !important; }
 html:root:root body:is(body,#_a):is(body,#_b) .u-go { margin-top: 24px !important; height: 48px !important; }
 @media (max-width: 767.98px) { html:root:root { --gx: 24px !important; } }
+
+/* ===== Type pairing on inner pages: Montserrat for display, Inter for reading and UI ===== */
+html:root:root body:is(body,#_a) :is(h1:not(.vh), main :is(section.sec, section.about, .writing) h2:not(.vh), main :is(section.sec, section.about) h3, .u-contact .u-big, .u-t, .nav .logo-t, .cb h3.ct) { font-family: "Montserrat", "Inter", ui-sans-serif, system-ui, sans-serif !important; }
+html:root:root body:is(body,#_a) h1:not(.vh) { font-weight: 600 !important; letter-spacing: -.02em !important; }
+html:root:root body:is(body,#_a) main :is(section.sec, section.about, .writing) h2:not(.vh):not(.u-big) { font-weight: 600 !important; letter-spacing: -.012em !important; }
+html:root:root body:is(body,#_a) main :is(section.sec, section.about) h3 { letter-spacing: -.005em !important; }
+html:root:root body:is(body,#_a) .u-contact .u-big { font-weight: 500 !important; letter-spacing: -.015em !important; }
+html:root:root body:is(body,#_a) .nav .logo-t { letter-spacing: -.01em !important; }
+@media (min-width: 768px) { html:root:root body:is(body,#_a) .nav .nav-r { gap: 0 !important; } html:root:root body:is(body,#_a) .nav .nav-r > .mode { margin-left: 16px !important; } }
+html:root:root body:is(body,#_a) .nav :is(.mode, .menu-btn) { width: 40px !important; height: 40px !important; min-width: 40px !important; }

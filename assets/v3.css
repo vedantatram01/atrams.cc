@@ -3,7 +3,7 @@
    Colour 60-30-10: 60 neutral ground and surfaces, 30 ink and navy structure, 10 emerald accent. */
 
 :root {
-  --font: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --bg: #F5F6F8; --surface: #FFFFFF; --sunk: #ECEEF2; --line: #DDE1E8;
   --fg: #12151D; --soft: #3A4150; --muted: #4B5263;
   --navy: #1B2A55; --navy-h: #24376E; --on-navy: #FFFFFF;
@@ -418,3 +418,14 @@ main { font-variant-numeric: tabular-nums; }
   .ft { margin-top: 96px; padding-top: 32px; padding-bottom: 32px; }
   .mpanel { top: 64px; }
 }
+
+/* ===== Type pairing: Montserrat for display, Inter for reading and UI ===== */
+:root { --display: "Montserrat", "Inter", ui-sans-serif, system-ui, sans-serif; }
+.logo-t, .intro h1, .sh h2, .card h3, .col h3, .ct-card h2, .posts .t { font-family: var(--display); }
+.logo-t { font-weight: 600; letter-spacing: -.01em; }
+.intro h1 { font-weight: 500; letter-spacing: -.015em; }
+.sh h2, .card h3, .col h3 { font-weight: 600; letter-spacing: -.01em; }
+.ct-card h2 { font-weight: 500; letter-spacing: -.015em; }
+.posts .t { font-weight: 500; letter-spacing: -.005em; }
+.intro h1 { font-size: min(clamp(22px, 2.25vw, 32px), calc(min(var(--wrap), 100vw - var(--gut) * 2) / 20.2)); }
+@media (max-width: 600px) { .sh h2 { font-size: 15px; } .card h3 { font-size: 15px; } }

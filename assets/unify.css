@@ -3,7 +3,7 @@
 .u-next, .u-contact, .u-foot {
   --u-bg: #F5F6F8; --u-fg: #0A0D14; --u-soft: #3A4150; --u-muted: #4B5263; --u-line: #DDE1E8; --u-surface: #ECEEF2; --u-plate: #E7E7E5; --u-acc: #05694D;
   --u-ease: cubic-bezier(.2,.7,.1,1);
-  font-family: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif !important;
   -webkit-font-smoothing: antialiased;
 }
 :root[data-mode="dark"] :is(.u-next, .u-contact, .u-foot) {
