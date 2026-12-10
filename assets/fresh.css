@@ -906,3 +906,14 @@ html:root:root body:is(body,#_a) .u-contact .u-big { font-weight: 500 !important
 html:root:root body:is(body,#_a) .nav .logo-t { letter-spacing: -.01em !important; }
 @media (min-width: 768px) { html:root:root body:is(body,#_a) .nav .nav-r { gap: 0 !important; } html:root:root body:is(body,#_a) .nav .nav-r > .mode { margin-left: 16px !important; } }
 html:root:root body:is(body,#_a) .nav :is(.mode, .menu-btn) { width: 40px !important; height: 40px !important; min-width: 40px !important; }
+/* Sleek pass, shared chrome */
+html:root:root body:is(body,#_a) .u-contact .u-wrap { border-radius: 16px !important; }
+html:root:root body:is(body,#_a) .u-contact .u-big { font-weight: 500 !important; }
+html:root:root body:is(body,#_a) .nav .logo-dot { width: 24px !important; height: 24px !important; margin-top: -12px !important; }
+html:root:root body:is(body,#_a) .nav .logo { padding-left: 12px !important; }
+html:root:root body:is(body,#_a) .nav .logo-t { font-size: 18px !important; }
+@media (min-width: 768px) {
+  html:root:root body:is(body,#_a) .nav .menu .pill, html:root:root body:is(body,#_a) .nav .nav-r > .pill.nav-cta.d-only { color: var(--fr-muted, #4B5263) !important; }
+  html:root:root body:is(body,#_a) .nav .menu .pill:hover, html:root:root body:is(body,#_a) .nav .nav-r > .pill.nav-cta.d-only:hover { background: transparent !important; color: var(--fr-fg, #12151D) !important; }
+  html:root:root body:is(body,#_a) .nav .menu .pill[aria-current] { color: var(--fr-fg, #12151D) !important; }
+}
