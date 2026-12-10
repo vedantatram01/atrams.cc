@@ -816,8 +816,6 @@ html:root:root body h1:not(.vh) { font-size: clamp(44px, 6vw, 88px) !important; 
 html:root:root body main :is(section.sec, section.about, .writing, #_t) h2:not(.vh):not(.u-big) { font-size: clamp(28px, 2.6vw, 36px) !important; letter-spacing: -.015em !important; line-height: 1.15 !important; }
 html:root:root body .u-contact .u-big { letter-spacing: -.02em !important; line-height: 1.08 !important; }
 html:root:root body main { font-variant-numeric: tabular-nums; }
-html:root:root body main :is(.work .wk, .shot, .tv-chart, .lc, .pmx, .lanes, .study, figure.breakout, .gal > li, .flist > li, .beta3 > div, .tv-areas > div) { animation: none !important; opacity: 1 !important; translate: none !important; }
-html:root:root body main .sec { opacity: 1 !important; transform: none !important; }
 .readbar { display: none !important; }
 
 /* Sans only on inner pages too */

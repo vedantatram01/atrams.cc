@@ -322,8 +322,6 @@ body.menu-open .hd { -webkit-backdrop-filter: none; backdrop-filter: none; backg
 .lede { text-wrap: balance; }
 main { font-variant-numeric: tabular-nums; }
 .card .media { background: #E6E9EE; }
-.rv { opacity: 1 !important; transform: none !important; }
-.rise { animation: none !important; }
 
 /* Sans only: Geist for everything, display headings set light and tight */
 :root { --display: var(--font); }
@@ -431,3 +429,15 @@ main { font-variant-numeric: tabular-nums; }
 @media (max-width: 600px) { .sh h2 { font-size: 15px; } .card h3 { font-size: 15px; } }
 .card .media, :root:not([data-mode="dark"]) .card .media { background: #E7E7E7; }
 .card .media, .card.wide .media { aspect-ratio: 16 / 10; } /* show the full mockup, never cropped */
+
+/* Motion restored: gentle reveals (once), hero rise, looping mockups with a pause button per card */
+.rv { opacity: 0; transform: translateY(12px); transition: opacity .5s var(--ease), transform .5s var(--ease); }
+.rv.in { opacity: 1; transform: none; }
+.card-wrap { position: relative; }
+.card-wrap.wide { grid-column: 1 / -1; }
+.vp { position: absolute; z-index: 3; top: 16px; right: 16px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(18,21,29,.10); background: rgba(255,255,255,.86); color: #12151D; cursor: pointer; opacity: 0; transition: opacity .2s, transform .2s; }
+.card-wrap:hover .vp, .vp:focus-visible, .vp.is-paused { opacity: 1; }
+@media (hover: none) { .vp { opacity: 1; } }
+.vp:hover { transform: scale(1.06); }
+.vp .i-play { display: none; } .vp.is-paused .i-play { display: block; } .vp.is-paused .i-pause { display: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } .vp { display: none; } }

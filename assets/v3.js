@@ -72,13 +72,31 @@
 
   }
 
-  /* Work videos play while a card is hovered or focused */
-  function vids() {}
-  if (!reduce) [].slice.call(document.querySelectorAll('.card')).forEach(function (c) {
-    var v = c.querySelector('video.vid'); if (!v) return; v.muted = true;
-    function on() { if (still()) return; v.preload = 'auto'; var q = v.play(); q && q.then && q.then(function () { v.classList.add('on'); }).catch(function () {}); }
-    function off() { v.pause(); v.classList.remove('on'); }
-    c.addEventListener('pointerenter', on); c.addEventListener('focus', on);
-    c.addEventListener('pointerleave', off); c.addEventListener('blur', off);
+  /* Reveal on scroll: once, short and quick */
+  var rv = [].slice.call(document.querySelectorAll('.card, .col, .tools, .posts li, .ct-card'));
+  if ('IntersectionObserver' in window && !reduce) {
+    rv.forEach(function (el) { el.classList.add('rv'); });
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px' });
+    rv.forEach(function (el, i) { el.style.transitionDelay = (el.matches('.col, .posts li') ? (i % 3) * 60 : 0) + 'ms'; io.observe(el); });
+  }
+
+  /* Work thumbnails: the mockup animations loop while in view. Each card has its own pause button,
+     and the choice is remembered; reduced motion keeps them still. */
+  var paused = false; try { paused = localStorage.getItem('io-vids') === '0'; } catch (e) {}
+  var cards = [].slice.call(document.querySelectorAll('.card')).filter(function (c) { return c.querySelector('video.vid'); });
+  var seen = new Set();
+  function setBtn(b) { b.setAttribute('aria-pressed', paused ? 'true' : 'false'); b.querySelector('.vh').textContent = paused ? 'Play animation' : 'Pause animation'; b.classList.toggle('is-paused', paused); }
+  function vids() { cards.forEach(function (c) { var v = c.querySelector('video.vid'); if (!reduce && !paused && !still() && seen.has(v)) { v.preload = 'auto'; var q = v.play(); q && q.then && q.then(function () { v.classList.add('on'); }).catch(function () {}); } else { v.pause(); } }); }
+  if (!reduce) cards.forEach(function (c) {
+    var v = c.querySelector('video.vid'); v.muted = true;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'vp';
+    b.innerHTML = '<svg class="i-pause" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><rect x="3.5" y="3" width="3" height="10" rx=".8"/><rect x="9.5" y="3" width="3" height="10" rx=".8"/></svg><svg class="i-play" aria-hidden="true" viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><path d="M4.5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.4 2.7a.6.6 0 0 0-.9.5z"/></svg><span class="vh">Pause animation</span>';
+    c.parentNode.insertBefore(b, c); var wrap = document.createElement('div'); wrap.className = 'card-wrap' + (c.classList.contains('wide') ? ' wide' : ''); c.parentNode.insertBefore(wrap, b); wrap.appendChild(c); wrap.appendChild(b);
+    setBtn(b);
+    b.addEventListener('click', function () { paused = !paused; try { localStorage.setItem('io-vids', paused ? '0' : '1'); } catch (e) {} document.querySelectorAll('.vp').forEach(setBtn); vids(); });
   });
+  if (!reduce && 'IntersectionObserver' in window) {
+    var vo = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }); vids(); }, { rootMargin: '100px' });
+    cards.forEach(function (c) { vo.observe(c.querySelector('video.vid')); });
+  }
 })();
