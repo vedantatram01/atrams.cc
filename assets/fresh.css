@@ -826,3 +826,14 @@ html:root:root body h1:not(.vh) { font-size: clamp(42px, 5.6vw, 84px) !important
 html:root:root body main :is(section.sec, section.about, .writing, #_t) h2:not(.vh):not(.u-big) { font-weight: 500 !important; font-size: clamp(26px, 2.4vw, 32px) !important; letter-spacing: -.025em !important; }
 html:root:root body .u-contact .u-big { letter-spacing: -.035em !important; }
 html:root:root body .u-t { font-weight: 500 !important; letter-spacing: -.02em !important; }
+
+/* ===== Text hierarchy (inner pages), on the same steps as the homepage =====
+   Page title 48/500 · section 26/600 · sub 18/600 · body 16 · meta 14. Chrome matches the homepage. */
+html:root:root body h1:not(.vh) { font-size: clamp(30px, 3.4vw, 48px) !important; font-weight: 500 !important; letter-spacing: -.025em !important; line-height: 1.1 !important; }
+html:root:root body main :is(section.sec, section.about, .writing, #_t) h2:not(.vh):not(.u-big) { font-size: clamp(22px, 1.9vw, 26px) !important; font-weight: 600 !important; letter-spacing: -.018em !important; line-height: 1.25 !important; }
+html:root:root body main :is(section.sec, section.about) h3:not(.h4), html:root:root body main :is(section.sec, #_t) h3.k, html:root:root body main :is(.cb, #_t) h3.ct { font-size: 18px !important; font-weight: 600 !important; letter-spacing: -.01em !important; }
+html:root:root body .u-contact .u-big { font-size: clamp(22px, 2.25vw, 32px) !important; font-weight: 500 !important; letter-spacing: -.02em !important; line-height: 1.2 !important; max-width: 30ch !important; }
+html:root:root body .u-t { font-size: clamp(20px, 1.8vw, 26px) !important; font-weight: 600 !important; }
+html:root:root body .nav .logo-t { font-size: 19px !important; letter-spacing: -.02em !important; }
+@media (min-width: 768px) { html:root:root body .nav .menu .pill, html:root:root body .nav .nav-r > .pill.nav-cta.d-only { font-size: 15px !important; } }
+html:root:root body .u-foot .u-wrap, html:root:root body .u-foot p, html:root:root body .u-foot a { font-size: 14px !important; }
