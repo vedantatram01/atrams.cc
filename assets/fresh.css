@@ -943,3 +943,5 @@ html { accent-color: #10B981; scrollbar-color: rgba(16,185,129,.55) transparent;
 .sign-dot { display: inline-block; position: relative; top: -.02em; width: .16em; height: .16em; margin-left: .03em; border-radius: 50%; background: #10B981; }
 html[data-mode="dark"] .sign-w { color: #161C28; }
 @media (prefers-reduced-motion: reduce) { .sign-w, .sign.on .sign-w { transform: translateY(6%); transition: none; } }
+
+.sign-w::before { content: "Atrams"; }

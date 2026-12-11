@@ -625,7 +625,7 @@ html { accent-color: #10B981; scrollbar-color: rgba(16,185,129,.55) transparent;
 .sh.on h2::after { background-size: auto, calc(100% - 14px) 1px; }
 #skills .sh h2::after { background: radial-gradient(circle at 5px 50%, var(--band-acc) 4.5px, transparent 5px) no-repeat, linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,.18)) 14px 50% / 0% 1px no-repeat; transition: background-size 1.2s cubic-bezier(.2,.7,.1,1) .15s; }
 #skills .sh.on h2::after { background-size: auto, calc(100% - 14px) 1px; }
-.sh p { flex: none; padding-bottom: 0; }
+.sh p { flex: 0 1 auto; padding-bottom: 0; }
 
 /* work cards: numbered, with a connector that draws in on hover */
 .cap { position: relative; }
@@ -642,3 +642,5 @@ html { accent-color: #10B981; scrollbar-color: rgba(16,185,129,.55) transparent;
 :root[data-mode="dark"] .sign-w { color: #161C28; }
 .ft { margin-bottom: 0; }
 @media (prefers-reduced-motion: reduce) { .sign-w, .sign.on .sign-w { transform: translateY(6%); transition: none; } .sh h2::after, #skills .sh h2::after { transition: none; } .cap::before { transition: none; } }
+
+.sign-w::before { content: "Atrams"; }
