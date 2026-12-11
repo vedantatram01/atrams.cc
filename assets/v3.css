@@ -543,3 +543,26 @@ main { font-variant-numeric: tabular-nums; }
   .hp-proof { grid-column: auto; }
   #skills .tools { grid-template-columns: 1fr; }
 }
+
+/* Help rows, lighter: title, one line of methods, case links */
+.hp { grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr) auto; align-items: baseline; gap: 8px 40px; padding: 28px 0; }
+.hp h3 { font-family: var(--display); font-size: clamp(20px, 1.7vw, 24px); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+.hp-n { line-height: 1; }
+.hp .hp-m { display: block; margin: 0; padding: 0; font-size: 15px; line-height: 1.6; color: var(--soft); }
+.hp-m span { margin: 0 8px; color: var(--muted); }
+.hp .hp-proof { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 20px; justify-content: flex-end; white-space: nowrap; }
+.hp-proof a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 15px; font-weight: 500; color: var(--fg); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; transition: text-decoration-color .2s; }
+.hp-proof a span { color: var(--muted); font-size: 13px; transition: transform .2s, color .2s; }
+.hp-proof a:hover { text-decoration-color: var(--acc); }
+.hp-proof a:hover span { color: var(--acc-t); transform: translateX(3px); }
+@media (max-width: 1100px) { .hp { grid-template-columns: 48px minmax(0, 1fr) auto; } .hp-m { grid-column: 2; } .hp-proof { grid-column: 3; grid-row: 1 / span 2; } }
+@media (max-width: 720px) { .hp { grid-template-columns: 1fr; gap: 8px; padding: 24px 0; } .hp-m, .hp-proof { grid-column: auto; grid-row: auto; } .hp-proof { justify-content: flex-start; margin-top: 4px; } }
+.hp { grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1fr) 300px; }
+.hp .hp-m { display: flex; flex-wrap: wrap; list-style: none; }
+.hp .hp-m li { padding: 0; white-space: nowrap; font-size: 15px; color: var(--soft); }
+.hp .hp-m li::before { content: none; }
+.hp .hp-m li:not(:last-child)::after { content: "·"; margin: 0 10px; color: var(--muted); }
+.hp .hp-proof { justify-content: flex-start; }
+@media (max-width: 1100px) { .hp { grid-template-columns: 48px minmax(0, 1fr) 240px; } }
+@media (max-width: 720px) { .hp { grid-template-columns: 1fr; } .hp .hp-proof { justify-content: flex-start; } }
+.hp .hp-m { gap: 4px 0; margin: 0; }
