@@ -917,3 +917,19 @@ html:root:root body:is(body,#_a) .nav .logo-t { font-size: 18px !important; }
   html:root:root body:is(body,#_a) .nav .menu .pill:hover, html:root:root body:is(body,#_a) .nav .nav-r > .pill.nav-cta.d-only:hover { background: transparent !important; color: var(--fr-fg, #12151D) !important; }
   html:root:root body:is(body,#_a) .nav .menu .pill[aria-current] { color: var(--fr-fg, #12151D) !important; }
 }
+
+/* ===== Art direction: case-study opening band ===== */
+html:root:root body .hero .d-tension { order: 2; margin: 48px 0 0; padding: clamp(32px, 4.5vw, 64px) clamp(24px, 4.5vw, 64px) 0; background: var(--tint, #E7E7E5); border-radius: 16px 16px 0 0; font: 600 clamp(26px, 3vw, 44px)/1.1 Montserrat, Inter, system-ui, sans-serif; letter-spacing: -.03em; color: #12151D; max-width: none; text-wrap: balance; }
+html:root:root body .hero .d-media { margin: 0 !important; aspect-ratio: 16 / 10; border-radius: 0 0 16px 16px !important; box-shadow: none !important; background: var(--tint, #E7E7E5) !important; }
+html:root:root[data-mode="dark"] body .hero .d-tension, html:root:root[data-mode="dark"] body .hero .d-media { filter: brightness(.92); }
+@media (max-width: 600px) { html:root:root body .hero .d-tension { border-radius: 12px 12px 0 0; margin-top: 32px; } html:root:root body .hero .d-media { border-radius: 0 0 12px 12px !important; } }
+/* logo: dot as its own mark, with clear space */
+html:root:root body:is(body,#_a):is(body,#_b) .nav .logo { padding-left: 26px !important; }
+html:root:root body:is(body,#_a):is(body,#_b) .nav .logo-dot { width: 16px !important; height: 16px !important; margin-top: -8px !important; opacity: 1 !important; background: #10B981 !important; }
+html:root:root[data-mode="dark"] body:is(body,#_a):is(body,#_b) .nav .logo-dot { background: #34D399 !important; }
+
+/* ===== Art direction: contribution blocks, editorial not boxed ===== */
+html:root:root body:is(body,#_a):is(body,#_b) .tv-areas > div { background: transparent !important; border: 0 !important; border-top: 1px solid var(--line, rgba(18,21,29,.14)) !important; border-radius: 0 !important; box-shadow: none !important; padding: 24px 0 0 !important; }
+html:root:root body:is(body,#_a):is(body,#_b) .tv-areas .own { background: transparent !important; padding: 0 !important; color: var(--brand, #05694D) !important; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
+html:root:root body:is(body,#_a):is(body,#_b) .tv-areas .why { border-top: 0 !important; padding-top: 0 !important; margin-top: 16px !important; }
+html:root:root body .hero .d-media img { -webkit-mask-image: linear-gradient(#000, #000); }

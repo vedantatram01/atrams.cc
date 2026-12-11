@@ -566,3 +566,43 @@ main { font-variant-numeric: tabular-nums; }
 @media (max-width: 1100px) { .hp { grid-template-columns: 48px minmax(0, 1fr) 240px; } }
 @media (max-width: 720px) { .hp { grid-template-columns: 1fr; } .hp .hp-proof { justify-content: flex-start; } }
 .hp .hp-m { gap: 4px 0; margin: 0; }
+
+/* ===== Art direction pass ===== */
+/* Logo: the dot is its own mark, with clear space */
+.logo { padding-left: 26px !important; gap: 0; }
+.logo-dot { width: 16px !important; height: 16px !important; margin-top: -8px !important; opacity: 1 !important; background: var(--acc) !important; }
+:root[data-mode="dark"] .logo-dot { background: #34D399 !important; }
+
+/* Project tints: each card carries its product's colour */
+.card .media, :root:not([data-mode="dark"]) .card .media { background: var(--tint, #E8E8E8); }
+
+/* Section titles: real scale, ending on the brand node */
+.sh { align-items: flex-end; margin-bottom: clamp(24px, 3vw, 40px); }
+.sh h2 { font-family: var(--display); font-weight: 600; color: var(--fg); font-size: clamp(24px, 2.1vw, 29px); letter-spacing: -.03em; line-height: 1.1; }
+.sh h2::after { content: ""; display: inline-block; width: .2em; height: .2em; margin-left: .06em; border-radius: 50%; background: var(--acc); vertical-align: baseline; }
+.sh p { font-size: 15px; color: var(--muted); padding-bottom: .4em; }
+@media (max-width: 600px) { .sh h2 { font-size: 22px; } }
+
+/* Reel as hero: wider than the text column */
+.reel-sec { width: 100%; max-width: calc(1440px + var(--gut) * 2); }
+.reel { border-radius: 20px; }
+
+/* Navy band for "How I can help" */
+#skills { position: relative; isolation: isolate; color: var(--band-t); padding-top: clamp(64px, 8vw, 112px); padding-bottom: clamp(64px, 8vw, 112px); margin-top: clamp(64px, 8vw, 112px); }
+#skills::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 50%; width: 100vw; transform: translateX(-50%); background: var(--band); }
+#skills .sh h2 { color: #fff; }
+#skills .sh h2::after { background: var(--band-acc); }
+#skills .sh p, #skills .tools-h { color: var(--band-m); }
+#skills .help { border-top-color: rgba(255,255,255,.14); }
+#skills .hp { border-bottom-color: rgba(255,255,255,.14); }
+#skills .hp-n { color: var(--band-acc); }
+#skills .hp h3 { color: #fff; }
+#skills .hp .hp-m li, #skills .tl { color: #C9D0DF; }
+#skills .hp .hp-m li:not(:last-child)::after, #skills .tl li:not(:last-child)::after { color: #7F8AA3; }
+#skills .hp-proof a { color: #fff; text-decoration-color: rgba(255,255,255,.3); }
+#skills .hp-proof a span { color: var(--band-m); }
+#skills .hp-proof a:hover { text-decoration-color: var(--band-acc); }
+#skills .hp-proof a:hover span { color: var(--band-acc); }
+#skills .hp-proof a:focus-visible { outline-color: var(--band-acc); }
+#skills + .sec { margin-top: 0; }
+body { overflow-x: clip; }
