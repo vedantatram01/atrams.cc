@@ -126,3 +126,48 @@
   s.addEventListener('click', function () { v.muted = !v.muted; if (!v.muted && v.paused) { b.click(); } ui(); });
   v.addEventListener('volumechange', ui); ui();
 })();
+
+/* Brand: node field in the hero, connectors that draw in, the sign-off */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // section connectors + sign-off reveal
+  var targets = document.querySelectorAll('.sh, .sign');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }); }, { threshold: .4 });
+    targets.forEach(function (t) { io.observe(t); });
+  } else targets.forEach(function (t) { t.classList.add('on'); });
+
+  var cv = document.querySelector('.nodes'); if (!cv) return;
+  var ctx = cv.getContext('2d'), dpr = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0, G = 24;
+  var px = -999, py = -999, tx = -999, ty = -999, hasPointer = false, t0 = performance.now(), running = false, visible = true;
+  function size() { var r = cv.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(performance.now()); }
+  function dark() { return document.documentElement.getAttribute('data-mode') === 'dark'; }
+  function draw(now) {
+    ctx.clearRect(0, 0, W, H);
+    var d = dark(), base = d ? 'rgba(148,160,184,.22)' : 'rgba(18,21,29,.13)';
+    if (!hasPointer && !reduce) { var s = (now - t0) / 1000; tx = W * (.72 + .18 * Math.sin(s * .35)); ty = H * (.5 + .32 * Math.sin(s * .52 + 1)); }
+    px += (tx - px) * .12; py += (ty - py) * .12;
+    var R = 150, lit = [];
+    for (var y = G / 2; y < H; y += G) for (var x = G / 2; x < W; x += G) {
+      var dx = x - px, dy = y - py, dist = Math.sqrt(dx * dx + dy * dy), k = reduce ? 0 : Math.max(0, 1 - dist / R);
+      if (k > 0) { lit.push([x, y, k]); continue; }
+      ctx.fillStyle = base; ctx.beginPath(); ctx.arc(x, y, 1.1, 0, 6.283); ctx.fill();
+    }
+    // connectors between lit neighbours
+    ctx.lineWidth = 1;
+    for (var i = 0; i < lit.length; i++) for (var j = i + 1; j < lit.length; j++) {
+      var a = lit[i], b = lit[j]; if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) !== G) continue;
+      var k2 = Math.min(a[2], b[2]); if (k2 < .25) continue;
+      ctx.strokeStyle = 'rgba(16,185,129,' + (k2 * .55).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+    }
+    lit.forEach(function (p) { ctx.fillStyle = 'rgba(16,185,129,' + (.25 + .75 * p[2]).toFixed(3) + ')'; ctx.beginPath(); ctx.arc(p[0], p[1], 1.1 + 2.4 * p[2], 0, 6.283); ctx.fill(); });
+  }
+  function loop(now) { if (!visible) { running = false; return; } draw(now); requestAnimationFrame(loop); }
+  function start() { if (reduce || running) return; running = true; requestAnimationFrame(loop); }
+  addEventListener('resize', size);
+  addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; var r = cv.getBoundingClientRect(); hasPointer = true; tx = e.clientX - r.left; ty = e.clientY - r.top; });
+  document.documentElement.addEventListener('pointerleave', function () { hasPointer = false; });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }).observe(cv);
+  new MutationObserver(function () { draw(performance.now()); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'] });
+  size(); start();
+})();

@@ -933,3 +933,13 @@ html:root:root body:is(body,#_a):is(body,#_b) .tv-areas > div { background: tran
 html:root:root body:is(body,#_a):is(body,#_b) .tv-areas .own { background: transparent !important; padding: 0 !important; color: var(--brand, #05694D) !important; letter-spacing: .08em; text-transform: uppercase; font-weight: 600; }
 html:root:root body:is(body,#_a):is(body,#_b) .tv-areas .why { border-top: 0 !important; padding-top: 0 !important; margin-top: 16px !important; }
 html:root:root body .hero .d-media img { -webkit-mask-image: linear-gradient(#000, #000); }
+
+/* ===== Brand pass: sign-off wordmark + selection (inner pages) ===== */
+::selection { background: rgba(16,185,129,.22); }
+html { accent-color: #10B981; scrollbar-color: rgba(16,185,129,.55) transparent; }
+.sign { overflow: hidden; width: 100%; max-width: 1296px; margin: 0 auto; padding: 0 var(--gx, 48px); line-height: .78; }
+.sign-w { display: block; font: 600 clamp(72px, 21vw, 318px)/.8 Montserrat, Inter, system-ui, sans-serif; letter-spacing: -.065em; color: #E6E9EE; white-space: nowrap; transform: translateY(18%); transition: transform 1.4s cubic-bezier(.2,.7,.1,1); }
+.sign.on .sign-w { transform: translateY(6%); }
+.sign-dot { display: inline-block; position: relative; top: -.02em; width: .16em; height: .16em; margin-left: .03em; border-radius: 50%; background: #10B981; }
+html[data-mode="dark"] .sign-w { color: #161C28; }
+@media (prefers-reduced-motion: reduce) { .sign-w, .sign.on .sign-w { transform: translateY(6%); transition: none; } }

@@ -606,3 +606,39 @@ main { font-variant-numeric: tabular-nums; }
 #skills .hp-proof a:focus-visible { outline-color: var(--band-acc); }
 #skills + .sec { margin-top: 0; }
 body { overflow-x: clip; }
+
+/* ===== Brand pass: the node language ===== */
+::selection { background: rgba(16,185,129,.22); }
+html { accent-color: #10B981; scrollbar-color: rgba(16,185,129,.55) transparent; }
+
+/* hero node field (canvas drawn by v3.js) */
+.intro { position: relative; isolation: isolate; }
+.nodes { position: absolute; z-index: -1; top: -24px; bottom: -24px; left: 50%; width: 100vw; transform: translateX(-50%); -webkit-mask-image: linear-gradient(90deg, transparent 0, transparent 38%, #000 70%); mask-image: linear-gradient(90deg, transparent 0, transparent 38%, #000 70%); pointer-events: none; }
+@media (max-width: 720px) { .nodes { -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 60%); mask-image: linear-gradient(180deg, transparent 0, #000 60%); opacity: .7; } }
+
+/* section heads: the title ends in a node, and a connector runs to the edge */
+.sh { align-items: center; }
+.sh h2 { display: flex; align-items: center; flex: 1; min-width: 0; }
+.sh h2::after { content: ""; flex: 1; height: 10px; width: auto; margin-left: .3em; border-radius: 0; background:
+  radial-gradient(circle at 5px 50%, var(--acc) 4.5px, transparent 5px) no-repeat,
+  linear-gradient(var(--line), var(--line)) 14px 50% / 0% 1px no-repeat; transition: background-size 1.2s cubic-bezier(.2,.7,.1,1) .15s; }
+.sh.on h2::after { background-size: auto, calc(100% - 14px) 1px; }
+#skills .sh h2::after { background: radial-gradient(circle at 5px 50%, var(--band-acc) 4.5px, transparent 5px) no-repeat, linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,.18)) 14px 50% / 0% 1px no-repeat; transition: background-size 1.2s cubic-bezier(.2,.7,.1,1) .15s; }
+#skills .sh.on h2::after { background-size: auto, calc(100% - 14px) 1px; }
+.sh p { flex: none; padding-bottom: 0; }
+
+/* work cards: numbered, with a connector that draws in on hover */
+.cap { position: relative; }
+.cap .no { display: block; font: 600 13px/1 var(--display); letter-spacing: .06em; color: var(--acc-t); margin-bottom: 8px; }
+.cap::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: var(--acc); transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.2,.7,.1,1); }
+.card:hover .cap::before, .card:focus-visible .cap::before { transform: scaleX(1); }
+.cap { padding-top: 16px; }
+
+/* sign-off wordmark */
+.sign { overflow: hidden; width: 100%; max-width: calc(var(--wrap) + var(--gut) * 2); margin: 0 auto; padding: 0 var(--gut); line-height: .78; }
+.sign-w { display: block; position: relative; font: 600 clamp(72px, 21vw, 318px)/.8 var(--display); letter-spacing: -.065em; color: #E6E9EE; white-space: nowrap; transform: translateY(18%); transition: transform 1.4s cubic-bezier(.2,.7,.1,1), color .6s; }
+.sign.on .sign-w { transform: translateY(6%); }
+.sign-dot { display: inline-block; position: relative; top: -.02em; width: .16em; height: .16em; margin-left: .03em; border-radius: 50%; background: var(--acc); vertical-align: baseline; }
+:root[data-mode="dark"] .sign-w { color: #161C28; }
+.ft { margin-bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .sign-w, .sign.on .sign-w { transform: translateY(6%); transition: none; } .sh h2::after, #skills .sh h2::after { transition: none; } .cap::before { transition: none; } }

@@ -67,3 +67,11 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { to(cur(), true); });
   to(cur(), true);
 })();
+
+/* Brand sign-off: rise into place once */
+(function () {
+  var s = document.querySelector('.sign'); if (!s) return;
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { s.classList.add('on'); return; }
+  var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { s.classList.add('on'); io.disconnect(); } }, { threshold: .3 });
+  io.observe(s);
+})();
