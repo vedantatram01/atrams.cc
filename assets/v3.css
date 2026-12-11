@@ -509,3 +509,37 @@ main { font-variant-numeric: tabular-nums; }
 .rs .i-on { display: none; } .rs[aria-pressed="true"] .i-on { display: block; } .rs[aria-pressed="true"] .i-off { display: none; }
 .rs[aria-pressed="true"] { background: #10B981; border-color: #10B981; color: #0B132B; }
 @media (max-width: 600px) { .rs { right: 52px; } }
+
+/* How I can help: numbered rows with methods and proof links */
+.help { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.hp { display: grid; grid-template-columns: 56px minmax(0, 1.05fr) minmax(0, 1.25fr) minmax(0, .6fr); gap: 16px 40px; align-items: start; padding: 32px 0; border-bottom: 1px solid var(--line); }
+.hp-n { font: 600 14px/1.9 var(--display); color: var(--acc-t); letter-spacing: .04em; }
+.hp-main h3 { font-family: var(--display); font-size: clamp(20px, 1.7vw, 24px); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+.hp-main p { margin-top: 8px; font-size: 16px; line-height: 1.6; color: var(--soft); max-width: 44ch; }
+.hp-m { list-style: none; margin: 4px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 24px; }
+.hp-m li { position: relative; padding-left: 16px; font-size: 15px; line-height: 1.45; color: var(--fg); }
+.hp-m li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; border-radius: 50%; background: var(--acc); }
+.hp-proof { margin-top: 4px; }
+.hp-k { display: block; font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.hp-proof ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.hp-proof a { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; font-size: 15px; font-weight: 500; color: var(--fg); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 4px; text-decoration-thickness: 1px; transition: text-decoration-color .2s, color .2s; }
+.hp-proof a span { color: var(--muted); font-size: 13px; transition: transform .2s, color .2s; }
+.hp-proof a:hover { text-decoration-color: var(--acc); }
+.hp-proof a:hover span { color: var(--acc-t); transform: translateX(3px); }
+.hp-proof a:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 4px; }
+#skills .tools { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 8px 40px; margin-top: 0; padding: 24px 0 0; border: 0; border-radius: 0; background: transparent; }
+#skills .tools-h { font-size: 13px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+.tl { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 0; font-size: 15px; color: var(--soft); }
+.tl li:not(:last-child)::after { content: "·"; margin: 0 12px; color: var(--muted); }
+@media (max-width: 1100px) {
+  .hp { grid-template-columns: 48px minmax(0, 1fr) minmax(0, 1fr); }
+  .hp-proof { grid-column: 2 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 0; }
+  .hp-k { margin: 0; }
+  .hp-proof ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+}
+@media (max-width: 720px) {
+  .hp { grid-template-columns: 1fr; gap: 16px; padding: 24px 0; }
+  .hp-n { line-height: 1; }
+  .hp-proof { grid-column: auto; }
+  #skills .tools { grid-template-columns: 1fr; }
+}
