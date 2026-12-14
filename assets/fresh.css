@@ -945,3 +945,26 @@ html[data-mode="dark"] .sign-w { color: #161C28; }
 @media (prefers-reduced-motion: reduce) { .sign-w, .sign.on .sign-w { transform: translateY(6%); transition: none; } }
 
 .sign-w::before { content: "Atrams"; }
+
+/* ===== Plain pass: one typeface treatment, fewer boxes, quieter numbers ===== */
+/* Montserrat headings were picking up Inter's ss01 alternates (odd E, a, g) */
+html:root:root body :is(h1, h2, h3, h4, .tv-sub, .u-big, .m-num, .logo, .logo-t) { font-feature-settings: normal !important; }
+
+/* Text cards become plain columns with a hairline above */
+html:root:root body:is(body,#_a):is(body,#_b) :is(.tv-oci > div, .tv-out > div, .goal, .trip, .finding, .exp, .got, .path, .iac, .b-r, .b-p, .b-n, .aft) {
+  background: transparent !important; border: 0 !important; border-top: 1px solid var(--fr-line, rgba(127,127,127,.25)) !important;
+  border-radius: 0 !important; box-shadow: none !important; padding: 16px 0 0 !important; color: inherit !important;
+}
+html:root:root body:is(body,#_a):is(body,#_b) :is(.tv-oci > div, .tv-out > div, .goal, .trip, .finding, .exp, .got, .path, .iac, .b-r, .b-p, .b-n, .aft) :is(p, dd, li, span, small, b, strong, h3, h4, dt) { color: inherit; }
+html:root:root body:is(body,#_a):is(body,#_b) :is(.tv-oci, .tv-out, .stat-row, .vs, .tv-ba) { gap: 24px 32px !important; }
+
+/* Big green numbers: same ink as the text */
+html:root:root body:is(body,#_a):is(body,#_b) :is(.tv-stats b, .m-num) { color: var(--fg) !important; }
+html:root:root body:is(body,#_a):is(body,#_b) figure.moment { background: transparent !important; border: 0 !important; border-top: 1px solid var(--fr-line, rgba(127,127,127,.25)) !important; border-radius: 0 !important; box-shadow: none !important; padding: 24px 0 0 !important; }
+
+/* Next case study and contact: one quiet button style, no accent label */
+html:root:root body:is(body,#_a):is(body,#_b) .u-next .u-k { color: var(--fr-muted, inherit) !important; }
+html:root:root body:is(body,#_a):is(body,#_b) :is(.tv-oci > div, .tv-out > div, .goal, .trip, .finding, .exp, .got, .path, .iac, .b-r, .b-p, .b-n, .aft) :is(dd, p, li, b, strong, h3, h4) { color: var(--fg) !important; }
+html:root:root body:is(body,#_a):is(body,#_b) :is(.tv-oci > div, .tv-out > div, .goal, .trip, .finding, .exp, .got, .path, .iac, .b-r, .b-p, .b-n, .aft) :is(dt, small, .k) { color: var(--fr-muted, #8A93A6) !important; font-weight: 500 !important; }
+html:root:root body:is(body,#_a):is(body,#_b) .m-num { font-size: clamp(48px, 5vw, 72px) !important; }
+html:root:root body:is(body,#_a):is(body,#_b) .tv-ba > div { background: transparent !important; border: 0 !important; border-top: 1px solid var(--fr-line, rgba(127,127,127,.25)) !important; border-radius: 0 !important; box-shadow: none !important; padding: 16px 0 0 !important; }
