@@ -657,3 +657,11 @@ html { accent-color: #10B981; scrollbar-color: rgba(16,185,129,.55) transparent;
 .ct-card .btn-p { background: #FFFFFF; color: #12151D; }
 .ct-card .btn-p:hover { background: #E6E9EE; }
 .card .cap .res { grid-column: 1 / -1; margin: 10px 0 0; max-width: 58ch; font-size: 15px; line-height: 1.5; color: var(--soft); }
+.now { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px 40px; margin-top: clamp(56px, 7vw, 96px); padding-top: 28px; border-top: 1px solid var(--line); }
+.now-k { margin: 0; font: 600 clamp(18px, 1.5vw, 21px)/1.35 var(--display); letter-spacing: -.01em; color: var(--fg); }
+.now-b p { margin: 0; max-width: 62ch; font-size: 17px; line-height: 1.6; color: var(--soft); }
+.now-b .now-n { margin-top: 12px; font-size: 15px; color: var(--muted); }
+.now-b .now-n a { color: var(--fg); text-underline-offset: 4px; }
+@media (max-width: 720px) { .now { grid-template-columns: 1fr; } }
+.now .now-b .now-n a { color: var(--fg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.now .now-b .now-n a:hover { color: var(--acc-t); }
