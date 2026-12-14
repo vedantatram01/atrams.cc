@@ -656,3 +656,4 @@ html { accent-color: #10B981; scrollbar-color: rgba(16,185,129,.55) transparent;
 #skills .tools-h { text-transform: none; letter-spacing: 0; font: 600 clamp(20px, 1.7vw, 24px)/1.25 var(--display); color: var(--band-t); }
 .ct-card .btn-p { background: #FFFFFF; color: #12151D; }
 .ct-card .btn-p:hover { background: #E6E9EE; }
+.card .cap .res { grid-column: 1 / -1; margin: 10px 0 0; max-width: 58ch; font-size: 15px; line-height: 1.5; color: var(--soft); }
