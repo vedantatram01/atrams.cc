@@ -978,3 +978,6 @@ html:root:root body:is(body,#_a):is(body,#_b) ol.cards .card > a { display: flex
   html:root:root body:is(body,#_a):is(body,#_b) ol.cards .card-f .cimg { order: 2; aspect-ratio: auto; min-height: 100%; border-bottom: 0; border-left: 1px solid var(--fr-line, rgba(127,127,127,.25)); }
 }
 html:root:root body:is(body,#_a):is(body,#_b) ol.cards .card:not(.card-f) .cimg { margin-bottom: 20px; }
+html:root:root body:is(body,#_a):is(body,#_b) :is(.tv-oci > div, .tv-out > div, .goal, .trip, .finding, .exp, .got, .path, .iac, .b-r, .b-p, .b-n, .aft) :is(dt, small, .k) { color: #555C6B !important; }
+html:root:root[data-mode="dark"] body:is(body,#_a):is(body,#_b) :is(.tv-oci > div, .tv-out > div, .goal, .trip, .finding, .exp, .got, .path, .iac, .b-r, .b-p, .b-n, .aft) :is(dt, small, .k) { color: #A3ABBC !important; }
+html:root:root body:is(body,#_a):is(body,#_b) :is(.tv-oci > div, .tv-out > div, .goal, .trip, .finding, .exp, .got, .path, .iac, .b-r, .b-p, .b-n, .aft) :is(dt, small, .k) { opacity: 1 !important; }
