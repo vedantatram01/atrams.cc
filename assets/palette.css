@@ -60,9 +60,12 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #skills { --band: var(--x-band); }
 
 /* Charts and data in the case studies: pigments, not neon */
-html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.v1, .ln1) { background: var(--x-acc) !important; --lc: var(--x-acc) !important; color: var(--x-on-acc) !important; }
-html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.v2, .ln2, .g3) { background: var(--x-moss) !important; --lc: var(--x-moss) !important; color: var(--x-on-acc) !important; }
-html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.v3, .ln3) { background: var(--x-ochre) !important; --lc: var(--x-ochre) !important; color: var(--x-bg) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.v1) { background: var(--x-acc) !important; color: var(--x-on-acc) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .ln1 { --lc: var(--x-acc) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.v2, .g3) { background: var(--x-moss) !important; color: var(--x-on-acc) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .ln2 { --lc: var(--x-moss) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.v3) { background: var(--x-ochre) !important; color: var(--x-bg) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .ln3 { --lc: var(--x-ochre) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .ln4 { --lc: var(--x-slate) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .tv-views li:nth-child(1) b::before { background: var(--x-fg) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .tv-views li:nth-child(2) b::before { background: var(--x-moss) !important; }
@@ -180,3 +183,84 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.u-contact, .u-contact .u-wrap, .u-foot, .u-foot .u-wrap) { border-color: rgba(255,255,255,.22) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) header.intro { padding-bottom: clamp(48px, 6vw, 80px) !important; margin-bottom: clamp(40px, 5vw, 64px) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-next .u-nx .u-tx .u-k { color: #8FA8FF !important; }
+
+/* ===== Consistency layer (Dec 2026): one grid, one type scale, one radius scale =====
+   Chrome grid: 1200px, 24px gutter on small screens. Content columns sit inside it.
+   Type: 13 · 14 · 16 · 18 · 20 · 24 · 28 · 40 · 48.  Radius: 8 controls · 12 surfaces.  Controls: 48 tall. */
+html:root:root:is([data-mode],:not([data-mode])) { --c-max: 1200px; --c-gut: 24px; --r-ctl: 8px; --r-srf: 12px; }
+
+/* Chrome grid: nav, next-case, contact and footer share the same edges on every page */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.hd .hd-in, #contact.contact, footer.ft, .u-next .u-wrap, .u-contact .u-wrap, .u-foot .u-wrap) {
+  max-width: var(--c-max) !important; width: calc(100% - 2 * var(--c-gut)) !important; margin-inline: auto !important; padding-inline: 0 !important; box-sizing: border-box; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.hd, body > nav.nav) { height: 72px !important; min-height: 72px !important; box-sizing: border-box; }
+@media (max-width: 767.98px) { html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.hd, body > nav.nav) { height: 64px !important; min-height: 64px !important; } }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .logo .logo-t { font-size: 18px !important; font-weight: 600 !important; line-height: 24px !important; letter-spacing: -0.01em !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .logo { font-size: 15px !important; align-items: center !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.hd .nav a, .menu .pill) { font-size: 15px !important; font-weight: 400 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #mode { font-size: 15px !important; }
+
+/* Type: one family, one scale */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#u-ct-h, #ct-h, .u-big, .u-t, .logo-t, .cb h3.ct) { font-family: var(--display) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#u-ct-h, #ct-h) { font-size: clamp(32px, 4vw, 48px) !important; line-height: 1.1 !important; font-weight: 600 !important; letter-spacing: -0.025em !important; max-width: 21ch; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main h1:not(#hero-h), html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) header h1:not(#hero-h) { font-size: clamp(36px, 4.4vw, 48px) !important; line-height: 1.1 !important; font-weight: 600 !important; letter-spacing: -0.025em !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(main, section) h2:not(.vh):not(#u-ct-h):not(#ct-h) { font-size: clamp(24px, 2.4vw, 28px) !important; line-height: 1.2 !important; font-weight: 600 !important; letter-spacing: -0.02em !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main h3:not(.h4):not(.hp h3):not(.tools-h) { font-size: 18px !important; line-height: 1.35 !important; font-weight: 600 !important; letter-spacing: -0.01em !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.hp h3, .tools-h) { font-size: 20px !important; line-height: 1.3 !important; letter-spacing: -0.015em !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .d-tension { font-size: clamp(28px, 3.2vw, 40px) !important; line-height: 1.15 !important; letter-spacing: -0.025em !important; color: var(--x-fg) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.pull, .m-lead) { font-size: 24px !important; line-height: 1.35 !important; letter-spacing: -0.015em !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-next .u-t { font-size: 24px !important; line-height: 1.25 !important; font-weight: 600 !important; letter-spacing: -0.02em !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-next .u-d { font-size: 16px !important; line-height: 1.6 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .m-num { font-weight: 700 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main :is(p, li):not([class]) { line-height: 1.6 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(dd) { font-size: 16px !important; line-height: 1.5 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(dt, figcaption, .cap, p.k, p.rt, p.m-src, .vf-st, .u-k, .u-go, .u-all, .u-addr, .mail-t) { font-size: 14px !important; line-height: 1.5 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-foot .u-wrap, html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) footer.ft { font-size: 14px !important; }
+
+/* Controls: one height, one radius */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.btn, .btn-p, .btn-s, .btn-primary, .btn-quiet, .u-mail, .u-copy) {
+  min-height: 48px !important; height: 48px !important; padding: 0 22px !important; border-radius: var(--r-ctl) !important; font-size: 15px !important; font-weight: 500 !important; line-height: 1 !important; letter-spacing: 0 !important; display: inline-flex !important; align-items: center !important; gap: 8px !important; box-sizing: border-box !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.btn, .u-mail, .u-copy) * { font-size: inherit !important; font-weight: inherit !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.chip, .pill, .nav-cta, .skip, .vf-b, .pmx-b, .mt, #mode, .ib, .u-top, .tags li, .toc a) { border-radius: var(--r-ctl) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .chip { min-height: 36px !important; font-size: 14px !important; }
+
+/* Surfaces: one radius for every image plate, card and panel */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.card .media, .hero .media, .hero figure, .u-m, .u-m img, .d-tension, .reel, .me img, .intro img:not(.av), figure.frame, .shot, .pmx, .wcard, .cb) { border-radius: var(--r-srf) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.card .media, .hero .media, .hero figure, .u-m, .reel) { overflow: hidden; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main button:not(.rp):not(.vp):not([class*="dot"]) { border-radius: var(--r-ctl) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .skip { font-size: 15px !important; min-height: 40px !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .hd .nav { margin-right: 10px !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #mode svg { width: 18px !important; height: 18px !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.u-next, .u-contact, .u-foot) { padding-inline: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-contact > .u-wrap { border-top: 0 !important; padding-top: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.about figure img, .about figure, main figure.ph img) { border-radius: var(--r-srf) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#contact.contact, .u-contact#contact) { padding-top: clamp(56px, 6vw, 88px) !important; padding-bottom: clamp(56px, 5vw, 72px) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #contact .ct-card { padding: 0 !important; margin: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(footer.ft, .u-foot .u-wrap) { padding-top: 32px !important; padding-bottom: 40px !important; min-height: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-foot { padding-block: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(footer.ft, .u-foot .u-wrap) :is(p, nav) { margin: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(footer.ft, .u-foot) :is(p, a) { font-size: 14px !important; line-height: 24px !important; min-height: 24px !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(footer.ft, .u-foot) nav { gap: 8px 24px !important; display: flex !important; flex-wrap: wrap !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-foot { border: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(footer.ft, .u-foot .u-wrap) { border: 0 !important; border-top: 1px solid rgba(255,255,255,.22) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#recs, #writing) { padding-top: clamp(72px, 8vw, 112px) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #reel { padding-top: clamp(72px, 8vw, 112px) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main section.sec > h2 + * { margin-top: 24px !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main section.sec > h2 + figure.breakout { margin-top: 48px !important; }
+/* Radius scale applied to the shared component list (supersedes the single 5px rule in refine.css):
+   4 micro (bars, fills, tags) · 8 controls · 12 surfaces (images, cards, panels, tables) */
+html:root:root:is([data-mode],:not([data-mode])) { --r-s: 8px; --r-m: 12px; --r-l: 12px; --r: 12px; --r-btn: 8px; --r-card: 12px; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(
+  .hero .d-media, .nextcs .nx, .u-m, .media, .dk,
+  main .frame, main .fr-in, main .zoom img, main .tv-shot, main .tm-l, main .tm-d,
+  main .finding, main .card, main .card > a, main .opt, main .sketch, main .moment, main .study, main .lanes, main .lc, main .pmx,
+  main .tv-chart, main table, main .exp, main .got, main .goal, main .trip, main .vt-p, main .aft, main .b-n, main .b-p, main .b-r,
+  main .chap .col, main .own, main .pr, main .pmx-c, main .portrait img, main .candid img, main .stats .st, .posts li.card,
+  main :is(.nums, .people, .mcards, .tv-oci, .tv-out, .tv-ba, .tv-halves, .tv-areas) > div,
+  main :is(.flist, .rounds, .tv-probs, .cards, .flow, .iat-l) > li, li.card, .cimg
+) { border-radius: var(--r-srf) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(main .frame img, main .frame video, main .fr-in img) { border-radius: inherit !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(main .bar, main .bar .fill, main .b-h span, main .sb, main .pbar, main .ln-bar i, main .went em, main .sk-cal b, .tags li, .zoom-tag, .tag, .kw li) { border-radius: 4px !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(main .sk-f, main .sk-cal, .copy, .still-btn, .u-go, .icon-btn, .status, .nav-ind, .links .nl, .lc-keys button, .vt-tab, .fl-d > summary, input, select, textarea) { border-radius: var(--r-ctl) !important; }
+/* Hairlines inside the silver hero need their own tone, or they vanish into it */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(header.hero, header.intro) { --line: #CACACE; --fr-line: #CACACE; --u-line: #CACACE; --p-line: #CACACE; --x-line: #CACACE; }
+html:root:root[data-mode="dark"] body:is(body,#_a):is(body,#_b) :is(header.hero, header.intro) { --line: #2C2C2E; --fr-line: #2C2C2E; --u-line: #2C2C2E; --p-line: #2C2C2E; --x-line: #2C2C2E; }
