@@ -103,3 +103,12 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #skills :is(.hp-m, .hp-m li) { color: var(--x-band-m) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #skills .hp-m li::after { color: var(--x-band-m) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .sketch :is(b, strong) { color: var(--x-fg) !important; }
+
+/* Logo: Vedant's VA mark (two stems, a 45-degree diagonal, one crossbar) beside the name */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .logo { display: inline-flex !important; align-items: center !important; gap: 10px !important; padding-left: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .logo .logo-mark { position: static; display: block; flex: none; width: 20px; height: 20px; color: var(--x-fg); transition: transform .35s var(--p-ease, ease); }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .logo .logo-dot { display: none !important; }
+@media (prefers-reduced-motion: no-preference) {
+  html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .logo:hover .logo-mark { transform: translateY(-1px); }
+}
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .facts dt { color: var(--x-muted) !important; opacity: 1 !important; }
