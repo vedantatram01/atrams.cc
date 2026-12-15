@@ -1,23 +1,24 @@
-/* Palette, Dec 2026: black and white. Colour only lives inside real project screens.
+/* Palette, Dec 2026: Flowpath neutrals with one Electric Cobalt accent (was black and white). Colour only lives inside real project screens.
    (Earlier: print, not preset.
    No Tailwind defaults, no navy-and-mint, no violet, no cyan.)
    Loaded last on every page. */
 
 html:root:root, html:root:root:not([data-mode="dark"]) {
-  --x-bg: #FFFFFF; --x-surface: #FFFFFF; --x-sunk: #F2F2F2; --x-line: #E3E3E3;
-  --x-fg: #111111; --x-soft: #3D3D3D; --x-muted: #656565;
-  --x-acc: #111111; --x-acc-h: #3D3D3D; --x-on-acc: #FFFFFF; --x-acc-soft: rgba(17,17,17,.06);
-  --x-band: #111111; --x-band-t: #FFFFFF; --x-band-m: #BDBDBD; --x-band-acc: #FFFFFF;
-  --x-ochre: #6E6E6E; --x-moss: #4D4D4D; --x-slate: #4D4D4D; --x-clay: #6E6E6E;
-  --x-chrome: #D6D6D6;
+  /* Flowpath system: Chalk White, Frosted Silver, Slate Gray, Ink Black, Electric Cobalt */
+  --x-bg: #F5F5F7; --x-surface: #FFFFFF; --x-sunk: #ECECEE; --x-line: #E2E2E2;
+  --x-fg: #0F0F0F; --x-soft: #3A3A3C; --x-muted: #626266;
+  --x-acc: #2D5BFF; --x-acc-h: #1F47E0; --x-on-acc: #FFFFFF; --x-acc-soft: rgba(45,91,255,.08);
+  --x-band: #0F0F0F; --x-band-t: #F5F5F7; --x-band-m: #B4B4B8; --x-band-acc: #8FA8FF;
+  --x-ochre: #6E6E72; --x-moss: #3A3A3C; --x-slate: #3A3A3C; --x-clay: #6E6E72;
+  --x-chrome: #E2E2E2;
 }
 html:root:root[data-mode="dark"] {
-  --x-bg: #0E0E0E; --x-surface: #161616; --x-sunk: #1C1C1C; --x-line: #2A2A2A;
-  --x-fg: #F2F2F2; --x-soft: #CFCFCF; --x-muted: #A3A3A3;
-  --x-acc: #F2F2F2; --x-acc-h: #FFFFFF; --x-on-acc: #0E0E0E; --x-acc-soft: rgba(242,242,242,.08);
-  --x-band: #161616; --x-band-t: #F2F2F2; --x-band-m: #A3A3A3; --x-band-acc: #F2F2F2;
-  --x-ochre: #858585; --x-moss: #B0B0B0; --x-slate: #B0B0B0; --x-clay: #858585;
-  --x-chrome: #333333;
+  --x-bg: #0F0F0F; --x-surface: #18181A; --x-sunk: #1E1E20; --x-line: #2C2C2E;
+  --x-fg: #F5F5F7; --x-soft: #D4D4D8; --x-muted: #A1A1A6;
+  --x-acc: #6A8BFF; --x-acc-h: #8FA8FF; --x-on-acc: #0F0F0F; --x-acc-soft: rgba(106,139,255,.12);
+  --x-band: #18181A; --x-band-t: #F5F5F7; --x-band-m: #A1A1A6; --x-band-acc: #8FA8FF;
+  --x-ochre: #86868B; --x-moss: #C4C4C8; --x-slate: #C4C4C8; --x-clay: #86868B;
+  --x-chrome: #3A3A3C;
 }
 
 /* Every token layer the site has grown, pointed at the one palette */
@@ -59,7 +60,7 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #skills { --band: var(--x-band); }
 
 /* Charts and data in the case studies: pigments, not neon */
-html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.v1, .ln1) { background: var(--x-fg) !important; --lc: var(--x-fg) !important; color: var(--x-bg) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.v1, .ln1) { background: var(--x-acc) !important; --lc: var(--x-acc) !important; color: var(--x-on-acc) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.v2, .ln2, .g3) { background: var(--x-moss) !important; --lc: var(--x-moss) !important; color: var(--x-on-acc) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.v3, .ln3) { background: var(--x-ochre) !important; --lc: var(--x-ochre) !important; color: var(--x-bg) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .ln4 { --lc: var(--x-slate) !important; }
@@ -112,3 +113,21 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
   html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .logo:hover .logo-mark { transform: translateY(-1px); }
 }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .facts dt { color: var(--x-muted) !important; opacity: 1 !important; }
+
+/* Type: Manrope everywhere (Flowpath system) */
+html:root:root:is([data-mode],:not([data-mode])) {
+  --display: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: var(--display); --font: var(--display); --f: var(--display);
+}
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b),
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :not(code, pre, kbd, samp, svg, svg *) {
+  font-family: var(--display) !important;
+}
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(h1, h2, h3, .u-big, #ct-h) { letter-spacing: -0.02em; }
+
+/* Where the cobalt lives: the status chip, links in running text, the first data series */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(p, dd, figcaption, li) > a:not(.chip):not(.btn) { text-decoration-color: var(--x-acc) !important; }
+/* Primary buttons carry the cobalt */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.btn-p, .btn.primary, .btn-primary) { background: var(--x-acc) !important; border-color: var(--x-acc) !important; color: var(--x-on-acc) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.btn-p, .btn.primary, .btn-primary):hover { background: var(--x-acc-h) !important; border-color: var(--x-acc-h) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .sk-cal > b { background: var(--x-acc) !important; color: var(--x-on-acc) !important; }
