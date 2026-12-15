@@ -1,0 +1,84 @@
+/* Polish pass, Dec 2026. Shared by every page, loaded last.
+   Direction: type-led, human, structured. Fewer boxes, clearer hierarchy,
+   motion that explains and can be switched off. */
+
+:root {
+  --p-fg: #12151D; --p-bg: #F5F6F8; --p-soft: #3A4150; --p-muted: #4B5263;
+  --p-line: #DDE1E8; --p-acc: #05694D; --p-dot: #10B981;
+  --p-ease: cubic-bezier(.2, .7, .1, 1);
+}
+:root[data-mode="dark"] {
+  --p-fg: #ECEFF4; --p-bg: #0A0D14; --p-soft: #C2C8D4; --p-muted: #A3ABBC;
+  --p-line: #1F2635; --p-acc: #34D399; --p-dot: #34D399;
+}
+
+/* ---------- Type ---------- */
+html:root:root body :is(h1, h2, h3, h4) { text-wrap: balance; }
+html:root:root body :is(p, li, dd, figcaption, blockquote) { text-wrap: pretty; }
+html:root:root body :is(.m-num, .tv-stats b, .res, .when, time, .stat, .num) { font-variant-numeric: tabular-nums lining-nums; }
+html:root:root body { font-optical-sizing: auto; }
+
+/* Links inside running text: quiet underline that firms up on hover */
+html:root:root body main :is(p, dd, figcaption) a:not([class]) {
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  transition: text-decoration-color .2s var(--p-ease);
+}
+html:root:root body main :is(p, dd, figcaption) a:not([class]):hover { text-decoration-color: currentColor; }
+
+/* One focus ring everywhere, visible on both themes */
+html:root:root body :focus-visible { outline: 2px solid var(--p-acc) !important; outline-offset: 3px !important; border-radius: 4px; }
+
+/* ---------- Page transitions (only when motion is welcome) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .nav { view-transition-name: site-nav; }
+  ::view-transition-group(site-nav) { animation: none; }
+  ::view-transition-old(root) { animation: p-out .18s var(--p-ease) both; }
+  ::view-transition-new(root) { animation: p-in .28s var(--p-ease) both; }
+  @keyframes p-out { to { opacity: 0; } }
+  @keyframes p-in { from { opacity: 0; transform: translateY(8px); } }
+}
+
+/* ---------- Contact: a typographic ending, not a box ---------- */
+html:root:root body:is(body,#_a):is(body,#_b) :is(.ct-card, .u-contact) {
+  background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
+}
+html:root:root body:is(body,#_a):is(body,#_b) .ct-card { padding: clamp(40px, 5vw, 64px) 0 0 !important; border-top: 1px solid var(--p-line) !important; }
+html:root:root body:is(body,#_a):is(body,#_b) .u-contact > .u-wrap { padding: clamp(40px, 5vw, 64px) 0 0 !important; border-top: 1px solid var(--p-line); background: transparent !important; border-radius: 0 !important; box-shadow: none !important; }
+html:root:root body:is(body,#_a):is(body,#_b) .u-contact .u-wrap > * { background: transparent; }
+html:root:root body:is(body,#_a):is(body,#_b) :is(#ct-h, .u-big) {
+  max-width: 21ch !important; color: var(--p-fg) !important;
+  font: 600 clamp(30px, 3.5vw, 50px)/1.1 Montserrat, var(--font, sans-serif) !important; letter-spacing: -.025em !important;
+}
+html:root:root body:is(body,#_a):is(body,#_b) :is(.ct-row, .u-mailrow) { margin-top: clamp(28px, 3vw, 40px) !important; gap: 12px 16px !important; align-items: center; }
+html:root:root body:is(body,#_a):is(body,#_b) :is(.ct-card .btn-p, .u-mail) {
+  background: var(--p-fg) !important; color: var(--p-bg) !important; border: 1px solid var(--p-fg) !important;
+  min-height: 48px; padding: 0 22px !important; border-radius: 6px !important; display: inline-flex !important; align-items: center; gap: 8px;
+  font-weight: 500 !important; transition: transform .2s var(--p-ease), background .2s var(--p-ease) !important;
+}
+html:root:root body:is(body,#_a):is(body,#_b) :is(.ct-card .btn-p, .u-mail):hover { background: color-mix(in srgb, var(--p-fg) 86%, var(--p-bg)) !important; }
+html:root:root body:is(body,#_a):is(body,#_b) :is(.ct-card .btn-p, .u-mail):active { transform: translateY(1px); }
+html:root:root body:is(body,#_a):is(body,#_b) :is(.ct-card .btn-s, .u-copy) {
+  background: transparent !important; color: var(--p-fg) !important; border: 1px solid var(--p-line) !important;
+  min-height: 48px; padding: 0 18px !important; border-radius: 6px !important;
+}
+html:root:root body:is(body,#_a):is(body,#_b) :is(.ct-card .btn-s, .u-copy):hover { border-color: var(--p-fg) !important; }
+html:root:root body:is(body,#_a):is(body,#_b) :is(.mail-t, .u-mailrow .u-addr, .u-mailrow span:not([aria-hidden])) { color: var(--p-muted) !important; }
+
+/* ---------- About: facts beside the intro ---------- */
+.facts { margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; max-width: 640px; }
+.facts > div { padding: 14px 0; border-top: 1px solid var(--p-line); }
+.facts dt { margin: 0 0 2px; font-size: 13px; line-height: 1.4; color: var(--p-muted); }
+.facts dd { margin: 0; font-size: 16px; line-height: 1.45; color: var(--p-fg); }
+@media (max-width: 520px) { .facts { grid-template-columns: 1fr; } }
+
+/* ---------- Micro-interactions ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html:root:root body :is(.card .go, .rec-more a span, .wl a svg, .u-next svg) { transition: transform .25s var(--p-ease); }
+  html:root:root body :is(.card a:hover .go, .rec-more a:hover span) { transform: translate(2px, -2px); }
+}
+
+/* facts: single hairline per row */
+html:root:root body .facts, html:root:root body .facts > div, html:root:root body .facts :is(dt, dd) { border: 0 !important; }
+html:root:root body .facts > div { border-top: 1px solid var(--p-line) !important; }
