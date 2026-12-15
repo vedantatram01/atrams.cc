@@ -1,23 +1,23 @@
-/* Palette, Dec 2026: print, not preset.
-   Paper, ink and a red-pencil accent (the colour of a researcher's annotation marks),
-   with earthy project tints. No Tailwind defaults, no navy-and-mint, no violet, no cyan.
+/* Palette, Dec 2026: black and white. Colour only lives inside real project screens.
+   (Earlier: print, not preset.
+   No Tailwind defaults, no navy-and-mint, no violet, no cyan.)
    Loaded last on every page. */
 
 html:root:root, html:root:root:not([data-mode="dark"]) {
-  --x-bg: #F2EEE6; --x-surface: #FAF8F3; --x-sunk: #E9E4DA; --x-line: #D9D2C4;
-  --x-fg: #1D1B18; --x-soft: #45413A; --x-muted: #5A554C;
-  --x-acc: #B23A1E; --x-acc-h: #962F16; --x-on-acc: #FFFFFF; --x-acc-soft: rgba(178,58,30,.10);
-  --x-band: #1D1B18; --x-band-t: #F2EEE6; --x-band-m: #C9C1B2; --x-band-acc: #E8825F;
-  --x-ochre: #8C5F12; --x-moss: #5B7337; --x-slate: #3F5566; --x-clay: #9A5B3C;
-  --x-chrome: #CFC8BA;
+  --x-bg: #FFFFFF; --x-surface: #FFFFFF; --x-sunk: #F2F2F2; --x-line: #E3E3E3;
+  --x-fg: #111111; --x-soft: #3D3D3D; --x-muted: #656565;
+  --x-acc: #111111; --x-acc-h: #3D3D3D; --x-on-acc: #FFFFFF; --x-acc-soft: rgba(17,17,17,.06);
+  --x-band: #111111; --x-band-t: #FFFFFF; --x-band-m: #BDBDBD; --x-band-acc: #FFFFFF;
+  --x-ochre: #6E6E6E; --x-moss: #4D4D4D; --x-slate: #4D4D4D; --x-clay: #6E6E6E;
+  --x-chrome: #D6D6D6;
 }
 html:root:root[data-mode="dark"] {
-  --x-bg: #141311; --x-surface: #1C1A17; --x-sunk: #100F0D; --x-line: #2C2924;
-  --x-fg: #ECE7DD; --x-soft: #C4BCAE; --x-muted: #A79F91;
-  --x-acc: #E9714F; --x-acc-h: #F08A6C; --x-on-acc: #141311; --x-acc-soft: rgba(233,113,79,.14);
-  --x-band: #211F1B; --x-band-t: #ECE7DD; --x-band-m: #B3AB9C; --x-band-acc: #E9714F;
-  --x-ochre: #D9A441; --x-moss: #9DB86E; --x-slate: #8FA9BA; --x-clay: #C98A66;
-  --x-chrome: #3A3631;
+  --x-bg: #0E0E0E; --x-surface: #161616; --x-sunk: #1C1C1C; --x-line: #2A2A2A;
+  --x-fg: #F2F2F2; --x-soft: #CFCFCF; --x-muted: #A3A3A3;
+  --x-acc: #F2F2F2; --x-acc-h: #FFFFFF; --x-on-acc: #0E0E0E; --x-acc-soft: rgba(242,242,242,.08);
+  --x-band: #161616; --x-band-t: #F2F2F2; --x-band-m: #A3A3A3; --x-band-acc: #F2F2F2;
+  --x-ochre: #858585; --x-moss: #B0B0B0; --x-slate: #B0B0B0; --x-clay: #858585;
+  --x-chrome: #333333;
 }
 
 /* Every token layer the site has grown, pointed at the one palette */
@@ -60,11 +60,11 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 
 /* Charts and data in the case studies: pigments, not neon */
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.v1, .ln1) { background: var(--x-fg) !important; --lc: var(--x-fg) !important; color: var(--x-bg) !important; }
-html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.v2, .ln2, .g3) { background: var(--x-acc) !important; --lc: var(--x-acc) !important; color: var(--x-on-acc) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.v2, .ln2, .g3) { background: var(--x-moss) !important; --lc: var(--x-moss) !important; color: var(--x-on-acc) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.v3, .ln3) { background: var(--x-ochre) !important; --lc: var(--x-ochre) !important; color: var(--x-bg) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .ln4 { --lc: var(--x-slate) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .tv-views li:nth-child(1) b::before { background: var(--x-fg) !important; }
-html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .tv-views li:nth-child(2) b::before { background: var(--x-acc) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .tv-views li:nth-child(2) b::before { background: var(--x-moss) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .tv-views li:nth-child(3) b::before { background: var(--x-ochre) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .mk .mk-r { stroke: var(--x-acc) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .mk .mk-s { fill: var(--x-acc) !important; }
@@ -88,3 +88,18 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .gate .fl :is(.nav, .av2) { fill: var(--x-fg) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .gate .fl .p2d { fill: var(--x-slate) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .gate .fl :is(.acc, .av1) { fill: var(--x-acc) !important; }
+
+/* Black and white: neutralise the cool greys left from older layers */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(button.mode, .mode svg, .ib, .ib svg) { color: var(--x-soft) !important; stroke: currentColor; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.u-foot, .u-foot a, .u-all, footer, footer a, .ft, .ft a) { color: var(--x-muted) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.tv-oci > div, .tv-out > div, .goal, .trip, .finding, .exp, .got, .path, .iac, .b-r, .b-p, .b-n, .aft) :is(dt, small, .k) { color: var(--x-muted) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(small, .k, p.k, th) { color: var(--x-muted) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-m { background: var(--x-sunk) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #skills :is(ul.tl, ul.tl li) { color: var(--x-band-m) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #skills ul.tl li::after { color: var(--x-band-m) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.sk-cal, .sk-f, .sk-f.sk-on) { border-color: var(--x-line) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(b, strong) { color: inherit; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-d { color: var(--x-muted) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #skills :is(.hp-m, .hp-m li) { color: var(--x-band-m) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #skills .hp-m li::after { color: var(--x-band-m) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .sketch :is(b, strong) { color: var(--x-fg) !important; }
