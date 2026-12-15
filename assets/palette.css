@@ -1,0 +1,90 @@
+/* Palette, Dec 2026: print, not preset.
+   Paper, ink and a red-pencil accent (the colour of a researcher's annotation marks),
+   with earthy project tints. No Tailwind defaults, no navy-and-mint, no violet, no cyan.
+   Loaded last on every page. */
+
+html:root:root, html:root:root:not([data-mode="dark"]) {
+  --x-bg: #F2EEE6; --x-surface: #FAF8F3; --x-sunk: #E9E4DA; --x-line: #D9D2C4;
+  --x-fg: #1D1B18; --x-soft: #45413A; --x-muted: #5A554C;
+  --x-acc: #B23A1E; --x-acc-h: #962F16; --x-on-acc: #FFFFFF; --x-acc-soft: rgba(178,58,30,.10);
+  --x-band: #1D1B18; --x-band-t: #F2EEE6; --x-band-m: #C9C1B2; --x-band-acc: #E8825F;
+  --x-ochre: #8C5F12; --x-moss: #5B7337; --x-slate: #3F5566; --x-clay: #9A5B3C;
+  --x-chrome: #CFC8BA;
+}
+html:root:root[data-mode="dark"] {
+  --x-bg: #141311; --x-surface: #1C1A17; --x-sunk: #100F0D; --x-line: #2C2924;
+  --x-fg: #ECE7DD; --x-soft: #C4BCAE; --x-muted: #A79F91;
+  --x-acc: #E9714F; --x-acc-h: #F08A6C; --x-on-acc: #141311; --x-acc-soft: rgba(233,113,79,.14);
+  --x-band: #211F1B; --x-band-t: #ECE7DD; --x-band-m: #B3AB9C; --x-band-acc: #E9714F;
+  --x-ochre: #D9A441; --x-moss: #9DB86E; --x-slate: #8FA9BA; --x-clay: #C98A66;
+  --x-chrome: #3A3631;
+}
+
+/* Every token layer the site has grown, pointed at the one palette */
+html:root:root:is([data-mode],:not([data-mode])) {
+  /* homepage */
+  --bg: var(--x-bg); --surface: var(--x-surface); --sunk: var(--x-sunk); --line: var(--x-line);
+  --fg: var(--x-fg); --soft: var(--x-soft); --muted: var(--x-muted);
+  --navy: var(--x-fg); --navy-h: var(--x-soft); --on-navy: var(--x-bg);
+  --acc: var(--x-acc); --acc-t: var(--x-acc); --dot: var(--x-acc);
+  --band: var(--x-band); --band-t: var(--x-band-t); --band-m: var(--x-band-m); --band-acc: var(--x-band-acc);
+  --stage-l: var(--x-sunk); --stage-d: var(--x-surface);
+  /* inner pages */
+  --fr-bg: var(--x-bg); --fr-fg: var(--x-fg); --fr-soft: var(--x-soft); --fr-muted: var(--x-muted); --fr-line: var(--x-line); --fr-surface: var(--x-sunk);
+  --fr-acc: var(--x-acc); --fr-acc-h: var(--x-acc-h); --fr-acc-ink: var(--x-on-acc); --fr-acc-text: var(--x-acc); --fr-glow: var(--x-acc);
+  --u-bg: var(--x-bg); --u-fg: var(--x-fg); --u-soft: var(--x-soft); --u-muted: var(--x-muted); --u-line: var(--x-line); --u-surface: var(--x-sunk); --u-plate: var(--x-sunk); --u-acc: var(--x-acc);
+  --text: var(--x-fg); --mat: var(--x-sunk);
+  --accent: var(--x-acc); --accent-ink: var(--x-on-acc); --accent-soft: var(--x-acc-soft); --pri-d: var(--x-acc);
+  --brand: var(--x-acc); --brand-d: var(--x-acc); --brand-dd: var(--x-acc-h); --brand-l: var(--x-acc); --brand-soft: var(--x-acc-soft);
+  --cat: var(--x-acc); --c1: var(--x-acc); --c2: var(--x-ochre); --c3: var(--x-slate); --cmp2: var(--x-slate); --d-at: var(--x-acc);
+  --hl: var(--x-acc); --hl-on-dark: var(--x-band-acc); --good: var(--x-moss); --pos: var(--x-moss); --neg: var(--x-acc); --warn: var(--x-ochre);
+  --fr-navy: var(--x-fg); --fr-navy-h: var(--x-soft);
+  --sem-good: var(--x-fg); --sem-mid: var(--x-muted); --sem-good-soft: color-mix(in srgb, var(--x-fg) 8%, transparent); --sem-mid-soft: color-mix(in srgb, var(--x-muted) 10%, transparent); --d-good: var(--x-fg);
+  --risk: var(--x-acc); --risk-d: var(--x-acc); --risk-dd: var(--x-acc-h); --risk-soft: var(--x-acc-soft); --neg-d: var(--x-acc); --scarlet: var(--x-acc); --scarlet-d: var(--x-acc-h); --g600: var(--x-muted);
+  /* polish layer */
+  --p-fg: var(--x-fg); --p-bg: var(--x-bg); --p-soft: var(--x-soft); --p-muted: var(--x-muted); --p-line: var(--x-line); --p-acc: var(--x-acc); --p-dot: var(--x-acc);
+}
+html:root:root body { background-color: var(--x-bg) !important; color: var(--x-fg); }
+html { accent-color: var(--x-acc) !important; scrollbar-color: color-mix(in srgb, var(--x-fg) 35%, transparent) transparent !important; }
+::selection { background: var(--x-acc) !important; color: var(--x-on-acc) !important; }
+
+/* Brand dot */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.logo-dot, .nav .logo-dot, .sign-dot) { background: var(--x-acc) !important; box-shadow: none !important; }
+
+/* Reading progress, current-page marker */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.readbar, .prog) { background: var(--x-acc) !important; box-shadow: none !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .nav .menu .pill[aria-current]::after { background: var(--x-acc) !important; }
+
+/* "What I do" band */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #skills { --band: var(--x-band); }
+
+/* Charts and data in the case studies: pigments, not neon */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.v1, .ln1) { background: var(--x-fg) !important; --lc: var(--x-fg) !important; color: var(--x-bg) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.v2, .ln2, .g3) { background: var(--x-acc) !important; --lc: var(--x-acc) !important; color: var(--x-on-acc) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.v3, .ln3) { background: var(--x-ochre) !important; --lc: var(--x-ochre) !important; color: var(--x-bg) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .ln4 { --lc: var(--x-slate) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .tv-views li:nth-child(1) b::before { background: var(--x-fg) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .tv-views li:nth-child(2) b::before { background: var(--x-acc) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .tv-views li:nth-child(3) b::before { background: var(--x-ochre) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .mk .mk-r { stroke: var(--x-acc) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .mk .mk-s { fill: var(--x-acc) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .st-trk li:first-child::before { background: var(--x-acc) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .pull { border-left-color: var(--x-acc) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .vt-tab[aria-selected="true"] { border-bottom-color: var(--x-acc) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .title h1 { background: none !important; -webkit-text-fill-color: currentColor !important; color: var(--x-fg) !important; }
+
+/* Browser-window chrome in mockups: neutral, not traffic lights */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.dots i, .bar i, .win i, .chrome i, .tl-dots i) { background: var(--x-chrome) !important; }
+
+/* Sound and play controls on the reel */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .rs[aria-pressed="true"] { background: var(--x-fg) !important; border-color: var(--x-fg) !important; color: var(--x-bg) !important; }
+
+/* Next case study and contact accents */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.u-k, .nextcs .nx .nx-a, .u-contact .u-acc, .u-mail span) { color: var(--x-acc) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-contact .u-copy.ok { border-color: var(--x-acc) !important; }
+
+/* Leftover hard-coded navy: buttons and the gate flow diagram */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.btn-p, .btn-primary, a.btn-primary, .u-go) { background: var(--x-fg) !important; border-color: var(--x-fg) !important; color: var(--x-bg) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .gate .fl :is(.nav, .av2) { fill: var(--x-fg) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .gate .fl .p2d { fill: var(--x-slate) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .gate .fl :is(.acc, .av1) { fill: var(--x-acc) !important; }
