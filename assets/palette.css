@@ -131,3 +131,52 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.btn-p, .btn.primary, .btn-primary) { background: var(--x-acc) !important; border-color: var(--x-acc) !important; color: var(--x-on-acc) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.btn-p, .btn.primary, .btn-primary):hover { background: var(--x-acc-h) !important; border-color: var(--x-acc-h) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .sk-cal > b { background: var(--x-acc) !important; color: var(--x-on-acc) !important; }
+
+/* ===== 60-30-10 =====
+   60  Chalk White: the reading surface (hero, work, recommendations, articles, case-study body)
+   30  Ink Black / Frosted Silver bands: the reel and "What I do" chapter, case-study heroes, next-case band
+   10  Electric Cobalt: one closing band per page (contact and footer) */
+html:root:root:is([data-mode],:not([data-mode])) { --x-cob: #2D5BFF; --x-cob-h: #1F47E0; --x-ink: #0F0F0F; --x-silver: #E2E2E2; }
+html:root:root[data-mode="dark"] { --x-ink: #18181A; --x-silver: #1E1E20; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#reel, #contact.contact, footer.ft, header.hero, header.intro) {
+  clip-path: inset(0 -100vmax); }
+
+/* Homepage: reel joins "What I do" as one ink chapter */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #reel {
+  background: var(--x-ink); box-shadow: 0 0 0 100vmax var(--x-ink); margin-top: clamp(64px, 8vw, 112px) !important;
+  padding-top: clamp(56px, 7vw, 96px); padding-bottom: 0; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #reel .reel { border-color: rgba(255,255,255,.10) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #reel :is(h2, p) { color: var(--x-band-t) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #skills { margin-top: 0 !important; --band: var(--x-ink); }
+
+/* Homepage: contact and footer close on cobalt */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #contact.contact,
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) footer.ft {
+  background: var(--x-cob); box-shadow: 0 0 0 100vmax var(--x-cob); color: #FFFFFF; border-color: rgba(255,255,255,.22) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #contact.contact { margin-top: clamp(64px, 8vw, 112px) !important; padding-top: clamp(64px, 8vw, 112px) !important; padding-bottom: clamp(48px, 6vw, 80px) !important; border-top: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) footer.ft { margin-top: 0 !important; padding-bottom: 40px !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#contact.contact, footer.ft) :is(h2, p, a:not(.btn), span:not(.btn *), .mail-t) { color: #FFFFFF !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#contact, .u-contact) .ct-card { background: transparent !important; border: 0 !important; }
+
+/* Cobalt-band buttons: white primary, outlined secondary */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#contact .btn-p, .u-contact .u-mail) { background: #FFFFFF !important; border-color: #FFFFFF !important; color: #1A3FD6 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#contact .btn-p, .u-contact .u-mail):hover { background: #F5F5F7 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#contact .btn-s, .u-contact .u-copy) { background: transparent !important; border: 1px solid rgba(255,255,255,.55) !important; color: #FFFFFF !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#contact .btn-s, .u-contact .u-copy) * { color: #FFFFFF !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#contact, .u-contact, footer.ft, .u-foot) :focus-visible { outline-color: #FFFFFF !important; }
+
+/* Inner pages: silver hero, ink "next case" band, cobalt close */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(header.hero, header.intro) { background: var(--x-silver); box-shadow: 0 0 0 100vmax var(--x-silver); }
+html:root:root[data-mode="dark"] body:is(body,#_a):is(body,#_b) header.hero { --tint: #1E1E20; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-next { background: var(--x-ink) !important; color: var(--x-band-t); }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-next :is(.u-t, .u-go, .u-all, .u-nx) { color: #F5F5F7 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-next :is(.u-k, .u-d) { color: #B4B4B8 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.u-contact, .u-foot) { background: var(--x-cob) !important; color: #FFFFFF !important; border-color: rgba(255,255,255,.22) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.u-contact, .u-foot) :is(h2, p, a, span, .u-addr) { color: #FFFFFF !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-contact .u-mail span { color: inherit !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-contact#contact { padding-top: clamp(56px, 6vw, 88px) !important; padding-bottom: clamp(48px, 5vw, 72px) !important; margin-bottom: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-foot { margin-top: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-contact #u-ct-h { color: #FFFFFF !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.u-contact, .u-contact .u-wrap, .u-foot, .u-foot .u-wrap) { border-color: rgba(255,255,255,.22) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) header.intro { padding-bottom: clamp(48px, 6vw, 80px) !important; margin-bottom: clamp(40px, 5vw, 64px) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-next .u-nx .u-tx .u-k { color: #8FA8FF !important; }
