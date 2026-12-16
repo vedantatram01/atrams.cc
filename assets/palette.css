@@ -312,3 +312,5 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main .tv-probs > li { margin: 0 !important; }
 /* The hero plate is always the light image grey (the screenshots carry it), so its statement is always ink */
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .hero .d-tension { color: #0F0F0F !important; }
+/* No loading or progress lines anywhere: the reel's playback bar and any reading-progress bar stay hidden */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.rbar, #reelp, .readbar, .prog) { display: none !important; }
