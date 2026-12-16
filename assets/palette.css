@@ -264,3 +264,51 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 /* Hairlines inside the silver hero need their own tone, or they vanish into it */
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(header.hero, header.intro) { --line: #CACACE; --fr-line: #CACACE; --u-line: #CACACE; --p-line: #CACACE; --x-line: #CACACE; }
 html:root:root[data-mode="dark"] body:is(body,#_a):is(body,#_b) :is(header.hero, header.intro) { --line: #2C2C2E; --fr-line: #2C2C2E; --u-line: #2C2C2E; --p-line: #2C2C2E; --x-line: #2C2C2E; }
+
+/* ===== Case studies: one breakout box =====
+   Every wide figure, table and screen row spans the same 1200px chrome box (120–1320 at 1440).
+   Where the section rail is showing, d.js trims the left edge to clear it, so all of them start at the
+   same x beside the rail and end at the same x as the nav and footer. Centering is by margin, not transform,
+   so the rail offset lands the same way on every page. */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main :is(.col .breakout, .wide) {
+  --C: min(1200px, calc(100vw - 48px));
+  box-sizing: border-box !important; width: var(--C) !important; max-width: none !important;
+  margin-left: calc(50% - var(--C) / 2) !important; margin-right: 0 !important; transform: none !important; }
+/* The section rail has one width on every case study, so wide figures start at the same x on every page */
+@media (min-width: 1400px) { html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .toc { width: 145px !important; min-width: 145px !important; max-width: 145px !important; box-sizing: border-box; } }
+/* Case hero: the statement and the image are one plate */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .hero .d-tension { border-radius: var(--r-srf) var(--r-srf) 0 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .hero :is(.d-media, figure.d-media) { border-radius: 0 0 var(--r-srf) var(--r-srf) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .hero .d-tension + :is(.d-media, figure) { margin-top: 0 !important; }
+
+/* Captions: start where their figure starts, read at one comfortable measure */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main :is(figure.shot, figure.wide, figure.tv-fig, figure.gal-i) > figcaption,
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main :is(p.cap, span.cap) { max-width: 640px !important; margin-left: 0 !important; padding-left: 0 !important; text-align: left !important; }
+
+/* Column labels name the list below them, so they sit on top (styled like the hero's Problem / Key finding labels) */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .tv-out > div { display: flex !important; flex-direction: column !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .tv-out > div > .k { order: -1 !important; margin: 0 0 12px !important; font-size: 14px !important; font-weight: 600 !important; color: var(--x-fg) !important; }
+
+/* Chapter labels follow the intro text, before the "before" screen, never after it */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .chap .col > :is(figure, .before) { order: 11 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .hero :is(.d-tension, .d-media, figure.d-media) { box-shadow: none !important; border: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main header.hero > .d-tension, html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) header.hero > .d-tension { border-radius: var(--r-srf) var(--r-srf) 0 0 !important; padding-bottom: 8px !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) header.hero > :is(.d-media, figure.d-media, figure) { border-radius: 0 0 var(--r-srf) var(--r-srf) !important; }
+
+/* Case-study cards: three kinds, each with one treatment
+   Panel  (charts, matrices, study summaries, quotes, rounds): surface, 1px line, 32px in (24 on phones)
+   Tile   (small facts and option cards): surface, 1px line, 20px in
+   Ruled  (rows separated by a top rule): no box, no corners */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main :is(.tv-chart, .lc, .pmx, .study, .lanes, .tv-halves > div, .mcards > div, .flist > li, .rounds > li) {
+  background: var(--x-surface) !important; border: 1px solid var(--x-line) !important; padding: 32px !important; box-shadow: none !important; border-radius: var(--r-srf) !important; }
+@media (max-width: 767.98px) { html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main :is(.tv-chart, .lc, .pmx, .study, .lanes, .tv-halves > div, .mcards > div, .flist > li, .rounds > li) { padding: 24px !important; } }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main :is(.tv-probs > li, .opt, .nums > div, .people > div) {
+  background: var(--x-surface) !important; border: 1px solid var(--x-line) !important; padding: 20px !important; box-shadow: none !important; border-radius: var(--r-srf) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main .opt.pick { border-color: var(--x-acc) !important; box-shadow: inset 0 0 0 1px var(--x-acc) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main :is(.exp, .goal, .got, .trip, .finding, .moment:not(.breakout), .tv-areas > div) { border-radius: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main :is(.tv-probs, .tv-halves, .mcards) { align-items: stretch !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main .tv-probs { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 16px !important; }
+@media (max-width: 599.98px) { html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main .tv-probs { grid-template-columns: 1fr !important; } }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main .tv-probs > li { margin: 0 !important; }
+/* The hero plate is always the light image grey (the screenshots carry it), so its statement is always ink */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .hero .d-tension { color: #0F0F0F !important; }
