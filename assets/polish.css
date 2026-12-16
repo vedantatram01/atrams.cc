@@ -44,31 +44,31 @@ html:root:root body :focus-visible { outline: 2px solid var(--p-acc) !important;
 html:root:root body:is(body,#_a):is(body,#_b) :is(.ct-card, .u-contact) {
   background: transparent !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important;
 }
-html:root:root body:is(body,#_a):is(body,#_b) .ct-card { padding: clamp(40px, 5vw, 64px) 0 0 !important; border-top: 1px solid var(--p-line) !important; }
-html:root:root body:is(body,#_a):is(body,#_b) .u-contact > .u-wrap { padding: clamp(40px, 5vw, 64px) 0 0 !important; border-top: 1px solid var(--p-line); background: transparent !important; border-radius: 0 !important; box-shadow: none !important; }
+html:root:root body:is(body,#_a):is(body,#_b) .ct-card { padding: var(--sp12) 0 0 !important; border-top: 1px solid var(--p-line) !important; }
+html:root:root body:is(body,#_a):is(body,#_b) .u-contact > .u-wrap { padding: var(--sp12) 0 0 !important; border-top: 1px solid var(--p-line); background: transparent !important; border-radius: 0 !important; box-shadow: none !important; }
 html:root:root body:is(body,#_a):is(body,#_b) .u-contact .u-wrap > * { background: transparent; }
 html:root:root body:is(body,#_a):is(body,#_b) :is(#ct-h, .u-big) {
   max-width: 21ch !important; color: var(--p-fg) !important;
   font: 600 clamp(30px, 3.5vw, 50px)/1.1 Montserrat, var(--font, sans-serif) !important; letter-spacing: -.025em !important;
 }
-html:root:root body:is(body,#_a):is(body,#_b) :is(.ct-row, .u-mailrow) { margin-top: clamp(28px, 3vw, 40px) !important; gap: 12px 16px !important; align-items: center; }
+html:root:root body:is(body,#_a):is(body,#_b) :is(.ct-row, .u-mailrow) { margin-top: var(--sp15) !important; gap: 16px 16px !important; align-items: center; }
 html:root:root body:is(body,#_a):is(body,#_b) :is(.ct-card .btn-p, .u-mail) {
   background: var(--p-fg) !important; color: var(--p-bg) !important; border: 1px solid var(--p-fg) !important;
-  min-height: 48px; padding: 0 22px !important; border-radius: 6px !important; display: inline-flex !important; align-items: center; gap: 8px;
+  min-height: 48px; padding: 0 24px !important; border-radius: 6px !important; display: inline-flex !important; align-items: center; gap: 8px;
   font-weight: 500 !important; transition: transform .2s var(--p-ease), background .2s var(--p-ease) !important;
 }
 html:root:root body:is(body,#_a):is(body,#_b) :is(.ct-card .btn-p, .u-mail):hover { background: color-mix(in srgb, var(--p-fg) 86%, var(--p-bg)) !important; }
 html:root:root body:is(body,#_a):is(body,#_b) :is(.ct-card .btn-p, .u-mail):active { transform: translateY(1px); }
 html:root:root body:is(body,#_a):is(body,#_b) :is(.ct-card .btn-s, .u-copy) {
   background: transparent !important; color: var(--p-fg) !important; border: 1px solid var(--p-line) !important;
-  min-height: 48px; padding: 0 18px !important; border-radius: 6px !important;
+  min-height: 48px; padding: 0 16px !important; border-radius: 6px !important;
 }
 html:root:root body:is(body,#_a):is(body,#_b) :is(.ct-card .btn-s, .u-copy):hover { border-color: var(--p-fg) !important; }
 html:root:root body:is(body,#_a):is(body,#_b) :is(.mail-t, .u-mailrow .u-addr, .u-mailrow span:not([aria-hidden])) { color: var(--p-muted) !important; }
 
 /* ---------- About: facts beside the intro ---------- */
-.facts { margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; max-width: 640px; }
-.facts > div { padding: 14px 0; border-top: 1px solid var(--p-line); }
+.facts { margin: var(--sp16) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; max-width: 640px; }
+.facts > div { padding: 16px 0; border-top: 1px solid var(--p-line); }
 .facts dt { margin: 0 0 2px; font-size: 13px; line-height: 1.4; color: var(--p-muted); }
 .facts dd { margin: 0; font-size: 16px; line-height: 1.45; color: var(--p-fg); }
 @media (max-width: 520px) { .facts { grid-template-columns: 1fr; } }

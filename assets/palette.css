@@ -109,7 +109,7 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .sketch :is(b, strong) { color: var(--x-fg) !important; }
 
 /* Logo: Vedant's VA mark (two stems, a 45-degree diagonal, one crossbar) beside the name */
-html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .logo { display: inline-flex !important; align-items: center !important; gap: 10px !important; padding-left: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .logo { display: inline-flex !important; align-items: center !important; gap: 8px !important; padding-left: 0 !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .logo .logo-mark { position: static; display: block; flex: none; width: 20px; height: 20px; color: var(--x-fg); transition: transform .35s var(--p-ease, ease); }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .logo .logo-dot { display: none !important; }
 @media (prefers-reduced-motion: no-preference) {
@@ -146,8 +146,8 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 
 /* Homepage: reel joins "What I do" as one ink chapter */
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #reel {
-  background: var(--x-ink); box-shadow: 0 0 0 100vmax var(--x-ink); margin-top: clamp(64px, 8vw, 112px) !important;
-  padding-top: clamp(56px, 7vw, 96px); padding-bottom: 0; }
+  background: var(--x-ink); box-shadow: 0 0 0 100vmax var(--x-ink); margin-top: var(--sp5) !important;
+  padding-top: var(--sp8); padding-bottom: 0; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #reel .reel { border-color: rgba(255,255,255,.10) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #reel :is(h2, p) { color: var(--x-band-t) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #skills { margin-top: 0 !important; --band: var(--x-ink); }
@@ -156,7 +156,7 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #contact.contact,
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) footer.ft {
   background: var(--x-cob); box-shadow: 0 0 0 100vmax var(--x-cob); color: #FFFFFF; border-color: rgba(255,255,255,.22) !important; }
-html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #contact.contact { margin-top: clamp(64px, 8vw, 112px) !important; padding-top: clamp(64px, 8vw, 112px) !important; padding-bottom: clamp(48px, 6vw, 80px) !important; border-top: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #contact.contact { margin-top: var(--sp5) !important; padding-top: var(--sp5) !important; padding-bottom: var(--sp9) !important; border-top: 0 !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) footer.ft { margin-top: 0 !important; padding-bottom: 40px !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#contact.contact, footer.ft) :is(h2, p, a:not(.btn), span:not(.btn *), .mail-t) { color: #FFFFFF !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#contact, .u-contact) .ct-card { background: transparent !important; border: 0 !important; }
@@ -177,11 +177,11 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.u-contact, .u-foot) { background: var(--x-cob) !important; color: #FFFFFF !important; border-color: rgba(255,255,255,.22) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.u-contact, .u-foot) :is(h2, p, a, span, .u-addr) { color: #FFFFFF !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-contact .u-mail span { color: inherit !important; }
-html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-contact#contact { padding-top: clamp(56px, 6vw, 88px) !important; padding-bottom: clamp(48px, 5vw, 72px) !important; margin-bottom: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-contact#contact { padding-top: var(--sp10) !important; padding-bottom: var(--sp11) !important; margin-bottom: 0 !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-foot { margin-top: 0 !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-contact #u-ct-h { color: #FFFFFF !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.u-contact, .u-contact .u-wrap, .u-foot, .u-foot .u-wrap) { border-color: rgba(255,255,255,.22) !important; }
-html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) header.intro { padding-bottom: clamp(48px, 6vw, 80px) !important; margin-bottom: clamp(40px, 5vw, 64px) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) header.intro { padding-bottom: var(--sp9) !important; margin-bottom: var(--sp12) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-next .u-nx .u-tx .u-k { color: #8FA8FF !important; }
 
 /* ===== Consistency layer (Dec 2026): one grid, one type scale, one radius scale =====
@@ -218,7 +218,7 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 
 /* Controls: one height, one radius */
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.btn, .btn-p, .btn-s, .btn-primary, .btn-quiet, .u-mail, .u-copy) {
-  min-height: 48px !important; height: 48px !important; padding: 0 22px !important; border-radius: var(--r-ctl) !important; font-size: 15px !important; font-weight: 500 !important; line-height: 1 !important; letter-spacing: 0 !important; display: inline-flex !important; align-items: center !important; gap: 8px !important; box-sizing: border-box !important; }
+  min-height: 48px !important; height: 48px !important; padding: 0 24px !important; border-radius: var(--r-ctl) !important; font-size: 15px !important; font-weight: 500 !important; line-height: 1 !important; letter-spacing: 0 !important; display: inline-flex !important; align-items: center !important; gap: 8px !important; box-sizing: border-box !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.btn, .u-mail, .u-copy) * { font-size: inherit !important; font-weight: inherit !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.chip, .pill, .nav-cta, .skip, .vf-b, .pmx-b, .mt, #mode, .ib, .u-top, .tags li, .toc a) { border-radius: var(--r-ctl) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .chip { min-height: 36px !important; font-size: 14px !important; }
@@ -228,12 +228,12 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.card .media, .hero .media, .hero figure, .u-m, .reel) { overflow: hidden; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main button:not(.rp):not(.vp):not([class*="dot"]) { border-radius: var(--r-ctl) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .skip { font-size: 15px !important; min-height: 40px !important; }
-html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .hd .nav { margin-right: 10px !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .hd .nav { margin-right: 8px !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #mode svg { width: 18px !important; height: 18px !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.u-next, .u-contact, .u-foot) { padding-inline: 0 !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-contact > .u-wrap { border-top: 0 !important; padding-top: 0 !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.about figure img, .about figure, main figure.ph img) { border-radius: var(--r-srf) !important; }
-html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#contact.contact, .u-contact#contact) { padding-top: clamp(56px, 6vw, 88px) !important; padding-bottom: clamp(56px, 5vw, 72px) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#contact.contact, .u-contact#contact) { padding-top: var(--sp10) !important; padding-bottom: var(--sp13) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #contact .ct-card { padding: 0 !important; margin: 0 !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(footer.ft, .u-foot .u-wrap) { padding-top: 32px !important; padding-bottom: 40px !important; min-height: 0 !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-foot { padding-block: 0 !important; }
@@ -242,8 +242,8 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(footer.ft, .u-foot) nav { gap: 8px 24px !important; display: flex !important; flex-wrap: wrap !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .u-foot { border: 0 !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(footer.ft, .u-foot .u-wrap) { border: 0 !important; border-top: 1px solid rgba(255,255,255,.22) !important; }
-html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#recs, #writing) { padding-top: clamp(72px, 8vw, 112px) !important; }
-html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #reel { padding-top: clamp(72px, 8vw, 112px) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(#recs, #writing) { padding-top: var(--sp14) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #reel { padding-top: var(--sp14) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main section.sec > h2 + * { margin-top: 24px !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main section.sec > h2 + figure.breakout { margin-top: 48px !important; }
 /* Radius scale applied to the shared component list (supersedes the single 5px rule in refine.css):
@@ -287,7 +287,7 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 
 /* Column labels name the list below them, so they sit on top (styled like the hero's Problem / Key finding labels) */
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .tv-out > div { display: flex !important; flex-direction: column !important; }
-html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .tv-out > div > .k { order: -1 !important; margin: 0 0 12px !important; font-size: 14px !important; font-weight: 600 !important; color: var(--x-fg) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .tv-out > div > .k { order: -1 !important; margin: 0 0 16px !important; font-size: 14px !important; font-weight: 600 !important; color: var(--x-fg) !important; }
 
 /* Chapter labels follow the intro text, before the "before" screen, never after it */
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .chap .col > :is(figure, .before) { order: 11 !important; }
@@ -303,7 +303,7 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
   background: var(--x-surface) !important; border: 1px solid var(--x-line) !important; padding: 32px !important; box-shadow: none !important; border-radius: var(--r-srf) !important; }
 @media (max-width: 767.98px) { html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main :is(.tv-chart, .lc, .pmx, .study, .lanes, .tv-halves > div, .mcards > div, .flist > li, .rounds > li) { padding: 24px !important; } }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main :is(.tv-probs > li, .opt, .nums > div, .people > div) {
-  background: var(--x-surface) !important; border: 1px solid var(--x-line) !important; padding: 20px !important; box-shadow: none !important; border-radius: var(--r-srf) !important; }
+  background: var(--x-surface) !important; border: 1px solid var(--x-line) !important; padding: 24px !important; box-shadow: none !important; border-radius: var(--r-srf) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main .opt.pick { border-color: var(--x-acc) !important; box-shadow: inset 0 0 0 1px var(--x-acc) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main :is(.exp, .goal, .got, .trip, .finding, .moment:not(.breakout), .tv-areas > div) { border-radius: 0 !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main :is(.tv-probs, .tv-halves, .mcards) { align-items: stretch !important; }
@@ -314,3 +314,13 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .hero .d-tension { color: #0F0F0F !important; }
 /* No loading or progress lines anywhere: the reel's playback bar and any reading-progress bar stay hidden */
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.rbar, #reelp, .readbar, .prog) { display: none !important; }
+
+/* ===== Spacing scale =====
+   Every padding, margin and gap uses 4 · 6 · 8 · 16 · 24 · 32 · 40 · 48 · 56 · 64 · 72 · 80 · 96 · 112 · 128 (then steps of 16).
+   Spacing that used to grow fluidly with the window now steps at three breakpoints, so it always lands on the scale.
+   Phones under 768px · tablets 768–1199px · desktop 1200px and up. */
+:root { --sp1: 32px; --sp2: 48px; --sp3: 176px; --sp4: 72px; --sp5: 112px; --sp6: 64px; --sp7: 64px; --sp8: 96px; --sp9: 80px; --sp10: 80px; --sp11: 72px; --sp12: 64px; --sp13: 72px; --sp14: 112px; --sp15: 40px; --sp16: 48px; --sp17: 64px; --sp18: 40px; --sp19: 40px; --sp20: 144px; --sp21: 56px; --sp22: 32px; --sp23: 96px; --sp24: 128px; --sp25: 40px; --sp26: 112px; --sp27: 24px; --sp28: 32px; --sp29: 96px; --sp30: 64px; --sp31: 80px; --sp32: 32px; --sp33: 72px; --sp34: 176px; }
+@media (max-width: 1199.98px) { :root { --sp1: 24px; --sp2: 40px; --sp3: 128px; --sp4: 48px; --sp5: 80px; --sp6: 48px; --sp7: 48px; --sp8: 72px; --sp9: 64px; --sp10: 64px; --sp11: 48px; --sp12: 48px; --sp13: 56px; --sp14: 80px; --sp15: 32px; --sp16: 40px; --sp17: 48px; --sp18: 32px; --sp19: 32px; --sp20: 96px; --sp21: 40px; --sp22: 24px; --sp23: 72px; --sp24: 96px; --sp25: 24px; --sp26: 96px; --sp27: 16px; --sp28: 24px; --sp29: 64px; --sp30: 48px; --sp31: 64px; --sp32: 32px; --sp33: 64px; --sp34: 144px; } }
+@media (max-width: 767.98px) { :root { --sp1: 16px; --sp2: 24px; --sp3: 112px; --sp4: 32px; --sp5: 64px; --sp6: 32px; --sp7: 24px; --sp8: 56px; --sp9: 48px; --sp10: 56px; --sp11: 48px; --sp12: 40px; --sp13: 56px; --sp14: 72px; --sp15: 32px; --sp16: 32px; --sp17: 32px; --sp18: 24px; --sp19: 24px; --sp20: 80px; --sp21: 40px; --sp22: 24px; --sp23: 56px; --sp24: 72px; --sp25: 24px; --sp26: 96px; --sp27: 16px; --sp28: 24px; --sp29: 56px; --sp30: 40px; --sp31: 40px; --sp32: 24px; --sp33: 48px; --sp34: 96px; } }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .prof .who { margin-top: 24px !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main figcaption { padding-right: 0 !important; }

@@ -222,7 +222,7 @@
 .vf-list .bd .src { font-size: 14px; line-height: 22px; color: var(--muted); }
 .vf-list .bd .src b { color: var(--text); font-weight: 500; }
 .tagl { font-size: 13px; line-height: 20px; font-weight: 400; color: var(--muted); white-space: nowrap; }
-.sev { display: inline-flex; gap: 3px; align-items: center; }
+.sev { display: inline-flex; gap: 4px; align-items: center; }
 .sev i { width: 8px; height: 8px; border-radius: 2px; background: var(--line); }
 .sev i.on { background: var(--c2); }
 .vf-list .built { font-weight: 400; color: var(--muted); font-size: 14px; }
@@ -247,7 +247,7 @@
 .pmx-on .pmx-src { display: none; }
 .pmx-src { margin: 0; padding: 0; list-style: none; }
 .pmx-src li { padding: var(--s0) 0; border-bottom: 1px solid var(--line); }
-@media (max-width: 575.98px) { .pmx-grid { grid-template-columns: 50px repeat(var(--cols), minmax(0, 1fr)); gap: 3px; } .pmx-yl { font-size: 12px; padding-right: 8px; } .pmx-c { min-height: 64px; padding: 8px; gap: 3px; } .pmx-c[data-z]::before { font-size: 11px; } .pmx-b { font-size: 12px; line-height: 16px; padding: 3px 8px; } }
+@media (max-width: 575.98px) { .pmx-grid { grid-template-columns: 50px repeat(var(--cols), minmax(0, 1fr)); gap: 4px; } .pmx-yl { font-size: 12px; padding-right: 8px; } .pmx-c { min-height: 64px; padding: 8px; gap: 4px; } .pmx-c[data-z]::before { font-size: 11px; } .pmx-b { font-size: 12px; line-height: 16px; padding: 4px 8px; } }
 
 /* Method cards */
 .mcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s1); margin-top: var(--s2); }
@@ -260,7 +260,7 @@
 @media (prefers-reduced-motion: reduce) { .lc-s, .vf-list details > summary::after { transition: none; } }
 .mcards b small { font-family: var(--sans); font-size: 16px; font-weight: 400; color: var(--muted); }
 .mcards + p { margin-top: var(--s2) !important; }
-@media (max-width: 360px) { .pmx-grid { grid-template-columns: 44px repeat(var(--cols), minmax(0, 1fr)); gap: 2px; } .pmx-yl { font-size: 11px; padding-right: 2px; } .pmx-c { padding: 3px; } .pmx-b { font-size: 11px; line-height: 15px; padding: 3px 8px; } }
+@media (max-width: 360px) { .pmx-grid { grid-template-columns: 44px repeat(var(--cols), minmax(0, 1fr)); gap: 2px; } .pmx-yl { font-size: 11px; padding-right: 2px; } .pmx-c { padding: 4px; } .pmx-b { font-size: 11px; line-height: 15px; padding: 4px 8px; } }
 
 /* Case-study hero: at a glance */
 .title .glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s1); max-width: 1088px; margin: var(--s2) auto 0; padding: 0; text-align: left; }
