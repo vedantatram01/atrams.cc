@@ -275,11 +275,11 @@ img { max-width: 100%; display: block; }
 @media (min-width: 768px) { .menu { padding: 3px; } .menu .pill { border-radius: 3px !important; } }
 
 </style>
-<link rel="stylesheet" href="/assets/system.css?v=202612172255"><link rel="stylesheet" href="/assets/minimal.css?v=202612172255"><link rel="stylesheet" href="/assets/layout.css?v=202612172255"><link rel="stylesheet" href="/assets/color.css?v=202612172255"><link rel="stylesheet" href="/assets/fundamentals.css?v=202612172255"><link rel="stylesheet" href="/assets/motion.css?v=202612172255"><link rel="stylesheet" href="/assets/devices.css?v=202612172255"><link rel="stylesheet" href="/assets/brand.css?v=202612172255"><link rel="stylesheet" href="/assets/scroll.css?v=202612172255"><link rel="stylesheet" href="/assets/d.css?v=202612172255"><link rel="stylesheet" href="/assets/refine.css?v=202612172255">
-<link rel="stylesheet" href="/assets/unify.css?v=202612172255">
-<link rel="stylesheet" href="/assets/fresh.css?v=202612172255">
-<link rel="stylesheet" href="/assets/polish.css?v=202612172255">
-<link rel="stylesheet" href="/assets/palette.css?v=202612172255">
+<link rel="stylesheet" href="/assets/system.css?v=202612172301"><link rel="stylesheet" href="/assets/minimal.css?v=202612172301"><link rel="stylesheet" href="/assets/layout.css?v=202612172301"><link rel="stylesheet" href="/assets/color.css?v=202612172301"><link rel="stylesheet" href="/assets/fundamentals.css?v=202612172301"><link rel="stylesheet" href="/assets/motion.css?v=202612172301"><link rel="stylesheet" href="/assets/devices.css?v=202612172301"><link rel="stylesheet" href="/assets/brand.css?v=202612172301"><link rel="stylesheet" href="/assets/scroll.css?v=202612172301"><link rel="stylesheet" href="/assets/d.css?v=202612172301"><link rel="stylesheet" href="/assets/refine.css?v=202612172301">
+<link rel="stylesheet" href="/assets/unify.css?v=202612172301">
+<link rel="stylesheet" href="/assets/fresh.css?v=202612172301">
+<link rel="stylesheet" href="/assets/polish.css?v=202612172301">
+<link rel="stylesheet" href="/assets/palette.css?v=202612172301">
 <meta name="theme-color" content="#0E0E0E">
 </head>
 <body>
@@ -344,7 +344,7 @@ img { max-width: 100%; display: block; }
   sync();
   btn.addEventListener("click", function () {
     var m = root.getAttribute("data-mode") === "dark" ? "light" : "dark";
-    root.setAttribute("data-mode", m); sync();
+    var go = function () { root.setAttribute("data-mode", m); sync(); }; if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) { root.classList.add("vt-theme"); document.startViewTransition(go).finished.finally(function () { root.classList.remove("vt-theme"); }); } else go();
     try { localStorage.setItem("io-mode", m); } catch (e) {}
   });
   window.addEventListener("scroll", function () { nav.classList.toggle("scrolled", window.scrollY > 8); }, { passive: true });
@@ -376,8 +376,8 @@ img { max-width: 100%; display: block; }
   b.addEventListener("click", sync); mq.addEventListener ? mq.addEventListener("change", sync) : mq.addListener(sync); sync();
 })();
 </script>
-<script src="/assets/motion.js?v=202612172255" defer></script>
-<script src="/assets/d.js?v=202612172255" defer></script>
-<script src="/assets/unify.js?v=202612172255" defer></script>
+<script src="/assets/motion.js?v=202612172301" defer></script>
+<script src="/assets/d.js?v=202612172301" defer></script>
+<script src="/assets/unify.js?v=202612172301" defer></script>
 </body>
 </html>
