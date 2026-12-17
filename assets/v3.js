@@ -8,7 +8,7 @@
   var mode = document.getElementById('mode');
   function sync() { var d = root.getAttribute('data-mode') === 'dark'; mode.setAttribute('aria-label', d ? 'Switch to light mode' : 'Switch to dark mode'); }
   sync();
-  mode.addEventListener('click', function () { var d = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark'; root.setAttribute('data-mode', d); try { localStorage.setItem('io-mode', d); } catch (e) {} sync(); });
+  mode.addEventListener('click', function () { var d = root.getAttribute('data-mode') === 'dark' ? 'light' : 'dark'; var go = function () { root.setAttribute('data-mode', d); sync(); }; try { localStorage.setItem('io-mode', d); } catch (e) {} if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) { root.classList.add('vt-theme'); document.startViewTransition(go).finished.finally(function () { root.classList.remove('vt-theme'); }); } else go(); });
 
   /* Header border on scroll */
   var hd = document.getElementById('topbar');

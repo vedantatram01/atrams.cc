@@ -325,3 +325,49 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .prof .who { margin-top: 24px !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main figcaption { padding-right: 0 !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .prof .who:first-child { margin-top: 0 !important; }
+/* Glitch pass, Dec 2026 */
+/* Bar labels: keep the space between "40%" and "found it" (flex was trimming it). */
+.pbar .pw { white-space: pre; }
+/* Reduced motion: show the still, not a paused first video frame (NPS showed a blank phone). */
+@media (prefers-reduced-motion: reduce) { html:root body .hero .d-media video { display: none !important; } }
+/* Recommendation lists: tags sit in one right-hand column, even when a title wraps. */
+html:root:root body .vf-list details > summary > span:first-child { flex: 1 1 auto; min-width: 0; }
+
+/* ---------- Motion system: one curve, three speeds ----------
+   fast 150ms (press, small state), base 250ms (hover, tabs, filters, menus),
+   slow 600ms (reveals, image zoom, page-level). Everything eases out on the same curve. */
+html:root:root { --ease-ui: cubic-bezier(.2, .7, .1, 1); --t-1: 150ms; --t-2: 250ms; --t-3: 600ms;
+  --ease: var(--ease-ui); --p-ease: var(--ease-ui); --r-ease: var(--ease-ui); --u-ease: var(--ease-ui); --d-ease: var(--ease-ui); }
+@media (prefers-reduced-motion: no-preference) {
+  /* One curve for every transition (existing ones only; nothing new starts moving) */
+  html:root:root body *, html:root:root body *::before, html:root:root body *::after { transition-timing-function: var(--ease-ui) !important; }
+  /* Hover feedback at one speed */
+  html:root:root body :is(a, button, summary, [role="tab"], .chip, .vf-b, .pill, .d-contact) { transition-duration: var(--t-2) !important; }
+  html:root:root body :is(a, button):active { transition-duration: var(--t-1) !important; }
+  /* Slow things settle at one speed, not 0.7 to 1.1s */
+  html:root:root body :is(.card .media img, .card .media video, .media img, .media video, .u-m img, .rv, .gate img, .gate .gl img) { transition-duration: var(--t-3) !important; }
+
+  /* Tabs and filters: the new content fades in instead of snapping */
+  html:root:root body :is([role="tabpanel"]:not([hidden]), .vf-list > li:not([hidden])) { animation: m-in var(--t-2) var(--ease-ui) both; }
+  @keyframes m-in { from { opacity: 0; transform: translateY(4px); } }
+
+  /* Accordions open and close smoothly where the browser supports it */
+  @supports (interpolate-size: allow-keywords) {
+    html:root:root { interpolate-size: allow-keywords; }
+    html:root:root body details::details-content { block-size: 0; overflow: clip; transition: block-size var(--t-2) var(--ease-ui), content-visibility var(--t-2) allow-discrete; }
+    html:root:root body details[open]::details-content { block-size: auto; }
+  }
+
+  /* Page to page: old page fades out quickly, new one settles in; the nav stays put */
+  ::view-transition-old(root) { animation: m-out var(--t-1) var(--ease-ui) both; }
+  ::view-transition-new(root) { animation: m-in var(--t-2) var(--ease-ui) 50ms both; }
+  @keyframes m-out { to { opacity: 0; } }
+
+  /* Light/dark: one even crossfade of the whole page, nav included */
+  html.vt-theme::view-transition-old(*) { animation: m-out 300ms var(--ease-ui) both; }
+  html.vt-theme::view-transition-new(*) { animation: m-fade 300ms var(--ease-ui) both; }
+  html.vt-theme::view-transition-group(*) { animation: none; }
+  @keyframes m-fade { from { opacity: 0; } }
+}
+/* The crossfade already covers the theme change; the old per-element colour fade would make it mushy */
+html.vt-theme.mode-fade, html.vt-theme.mode-fade *, html.vt-theme.mode-fade *::before, html.vt-theme.mode-fade *::after { transition: none !important; }
