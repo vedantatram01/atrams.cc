@@ -708,3 +708,18 @@ a.chip:hover { border-color: var(--fg); }
   .mason .card { order: var(--o); }
   .mason .col:nth-child(2) { padding-top: 0; }
 }
+
+/* Results, right under the headline: what changed, then where it came from */
+.results { list-style: none; margin: 24px 0 0; padding: 24px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 32px; max-width: 760px; }
+.results li { display: grid; align-content: start; gap: 4px; min-width: 0; }
+.results b { font: 600 28px/1.15 var(--display); letter-spacing: -.02em; color: var(--fg); font-variant-numeric: tabular-nums; }
+.results .rl { font-size: 15px; line-height: 1.4; font-weight: 500; color: var(--fg); }
+.results .rc { font-size: 14px; line-height: 1.45; color: var(--muted); text-wrap: pretty; }
+@media (max-width: 599.98px) {
+  .results { grid-template-columns: 1fr; gap: 16px; }
+  .results li { grid-template-columns: 96px minmax(0, 1fr); column-gap: 16px; row-gap: 0; }
+  .results b { grid-row: 1 / span 2; font-size: 24px; }
+  .results .rl, .results .rc { grid-column: 2; }
+}
+/* The results never run wider than the headline, so the character's seat beside the headline stays clear */
+@media (min-width: 600px) { .results { max-width: min(100%, 30em); } }
