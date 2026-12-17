@@ -325,3 +325,10 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .prof .who { margin-top: 24px !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main figcaption { padding-right: 0 !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .prof .who:first-child { margin-top: 0 !important; }
+/* Glitch pass, Dec 2026 */
+/* Bar labels: keep the space between "40%" and "found it" (flex was trimming it). */
+.pbar .pw { white-space: pre; }
+/* Reduced motion: show the still, not a paused first video frame (NPS showed a blank phone). */
+@media (prefers-reduced-motion: reduce) { html:root body .hero .d-media video { display: none !important; } }
+/* Recommendation lists: tags sit in one right-hand column, even when a title wraps. */
+html:root:root body .vf-list details > summary > span:first-child { flex: 1 1 auto; min-width: 0; }

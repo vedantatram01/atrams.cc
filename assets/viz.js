@@ -67,7 +67,11 @@
       el("line", { x1: L, x2: L + iw, y1: Y(g), y2: Y(g), class: "lc-g" }, svg);
       el("text", { x: L - 10, y: Y(g) + 4, class: "lc-t", "text-anchor": "end" }, svg).textContent = g + "%";
     });
-    d.x.forEach(function (x, i) { el("text", { x: X(i), y: H - 12, class: "lc-t", "text-anchor": i === 0 && sm ? "start" : i === d.x.length - 1 && sm ? "end" : "middle" }, svg).textContent = x; });
+    d.x.forEach(function (x, i) {
+      var t = el("text", { x: X(i), y: sm ? H - 20 : H - 12, class: "lc-t", "text-anchor": i === 0 && sm ? "start" : i === d.x.length - 1 && sm ? "end" : "middle" }, svg), m = sm && /^(.*) (\(.*\))$/.exec(x);
+      /* On phones the counts drop to a second line so the three labels never run together */
+      if (m) { el("tspan", { x: X(i) }, t).textContent = m[1]; el("tspan", { x: X(i), dy: 14 }, t).textContent = m[2]; } else t.textContent = x;
+    });
     /* Place value labels above, or below when another series is close at the same x */
     var below = d.s.map(function () { return []; });
     d.x.forEach(function (_, i) {
