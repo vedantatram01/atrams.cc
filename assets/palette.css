@@ -371,3 +371,56 @@ html:root:root { --ease-ui: cubic-bezier(.2, .7, .1, 1); --t-1: 150ms; --t-2: 25
 }
 /* The crossfade already covers the theme change; the old per-element colour fade would make it mushy */
 html.vt-theme.mode-fade, html.vt-theme.mode-fade *, html.vt-theme.mode-fade *::before, html.vt-theme.mode-fade *::after { transition: none !important; }
+
+/* ===== Experience pass, Dec 2026 ===== */
+/* Homepage on the same 1200px frame as the nav, the contact band and every inner page:
+   one left edge across the site instead of three (134 / 294 / 134 at 1470px). */
+html:root:root { --wrap: 1200px; }
+/* One gutter everywhere: 24px on phones, 40px from 600px up (the inner pages' content already uses this).
+   Before, the nav, homepage, contact band and footer each used their own (24 / 32 / 48 / clamp). */
+html:root:root:is([data-mode],:not([data-mode])) { --gut: 40px; --c-gut: 40px; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) > nav.nav { padding-inline: max(40px, calc((100% - 1200px) / 2)) !important; }
+@media (max-width: 599px) {
+  html:root:root:is([data-mode],:not([data-mode])) { --gut: 24px; --c-gut: 24px; }
+  html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) > nav.nav { padding-inline: 24px !important; }
+}
+
+/* Facts under the hero read as text, not as grey buttons: they aren't clickable, so they shouldn't look it. */
+html:root:root body .chips.quiet { gap: 4px 0; margin-top: 16px; }
+html:root:root body .chips.quiet .chip { min-height: 0 !important; padding: 0 !important; border: 0; background: none; font-size: 14px !important; line-height: 1.5; color: var(--muted); }
+html:root:root body .chips.quiet li + li .chip::before { content: "·"; margin: 0 10px; color: var(--muted); }
+
+/* Type flow: headings break into even lines, body text avoids one-word last lines */
+html:root:root body :is(h1, h2, h3, h4, .u-big, .u-t) { text-wrap: balance; }
+html:root:root body :is(p, li, figcaption, dd, blockquote, .cap, .u-d) { text-wrap: pretty; }
+html:root:root body :is(blockquote, .rec q, .recs p:first-child) { hanging-punctuation: first; }
+
+/* Dot-separated lists: each dot hangs in the gap before its item and the list clips its own left edge,
+   so no line starts or ends with a stray "·" when the list wraps. */
+html:root:root body :is(.tl, .hp-m, .chips.quiet) { display: flex !important; flex-wrap: wrap; overflow: hidden; margin-left: 0 !important; padding-left: 0 !important; column-gap: 24px !important; row-gap: 4px !important; }
+html:root:root body :is(.tl, .hp-m) li::after, html:root:root body .chips.quiet li .chip::before { content: none !important; }
+html:root:root body :is(.tl, .hp-m, .chips.quiet) > li { position: relative; white-space: nowrap; padding-left: 0 !important; }
+html:root:root body :is(.tl, .hp-m, .chips.quiet) > li::before { content: "·" !important; position: absolute !important; left: -24px !important; top: 0 !important; width: 24px !important; height: auto !important; border-radius: 0 !important; background: none !important; text-align: center; color: var(--muted); }
+html:root:root body #skills :is(.tl, .hp-m) > li::before { color: var(--x-band-m, var(--muted)); }
+html:root:root body .chips.quiet > li { font-size: 14px; line-height: 1.5; margin: 0 !important; height: auto !important; } html:root:root body .chips.quiet .chip { display: inline !important; height: auto !important; }
+
+/* Phone menu: one menu on every page. Inner pages used 16px rows and a grey close button while the
+   homepage used 22px rows; both now use the homepage's larger, easier-to-tap rows, and the links
+   settle in one after another instead of appearing all at once. */
+@media (max-width: 767.98px) {
+  html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) > nav.nav .menu .pill { height: auto !important; min-height: 0 !important; padding: 16px 0 !important; line-height: 1.6 !important; border-radius: 0 !important; justify-content: flex-start !important; gap: 8px !important; font-size: 22px !important; font-weight: 500 !important; letter-spacing: -.015em; color: var(--x-fg, var(--fg)) !important; }
+  html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) > nav.nav .menu .pill .cta-a { font-size: 18px; color: var(--x-muted, var(--muted)); }
+  html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) > nav.nav .menu-btn, html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) > nav.nav .menu-btn[aria-expanded="true"] { background: transparent !important; }
+  html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) > nav.nav .menu { padding: 8px 24px 32px !important; }
+  @media (prefers-reduced-motion: no-preference) {
+    html:root:root body :is(> nav.nav .menu.open .pill, .mpanel:not([hidden]) a) { animation: m-in 250ms cubic-bezier(.2, .7, .1, 1) both; }
+    html:root:root body :is(> nav.nav .menu.open .pill, .mpanel:not([hidden]) a):nth-child(2) { animation-delay: 30ms; }
+    html:root:root body :is(> nav.nav .menu.open .pill, .mpanel:not([hidden]) a):nth-child(3) { animation-delay: 60ms; }
+    html:root:root body :is(> nav.nav .menu.open .pill, .mpanel:not([hidden]) a):nth-child(4) { animation-delay: 90ms; }
+    html:root:root body :is(> nav.nav .menu.open .pill, .mpanel:not([hidden]) a):nth-child(5) { animation-delay: 120ms; }
+  }
+}
+@media (max-width: 767.98px) {
+  html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #menu.menu .pill { border-radius: 0 !important; }
+  html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #menu.menu .pill .cta-a { margin-left: 0 !important; }
+}
