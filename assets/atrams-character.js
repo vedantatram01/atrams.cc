@@ -565,7 +565,7 @@ var Thread = {
     if (!this.host) return; var jh = Journey.host, pv = jh.previousElementSibling, lc = pv && pv.lastElementChild; jh.style.marginTop = ''; if (lc) { var room = jh.getBoundingClientRect().top - lc.getBoundingClientRect().bottom, want = innerWidth < 900 ? 88 : 128; if (room < want) jh.style.marginTop = f(want - Math.max(0, room)) + 'px'; }
     var sy = scrollY, sx = scrollX, vw = document.documentElement.clientWidth, R = function (n) { var b = n.getBoundingClientRect(); return { l: b.left + sx, r: b.right + sx, t: b.top + sy, b: b.bottom + sy, w: b.width, h: b.height }; };
     var pill = document.querySelector('#top li a'), dot = Site.dot(), seat = R(Hero.seat), grid = Hero.b.closest('.grid') || Hero.b.parentNode, G = R(grid), end = R(Journey.host).t; if (!pill) return; var p = R(pill), d = dot ? R(dot) : { l: p.l, r: p.l, t: p.t + p.h / 2, b: p.t + p.h / 2 };
-    var wide = vw >= 900, gap = wide ? 40 : 14, left = clamp(G.l - gap, 8, vw), right = clamp(G.r + gap, 8, vw - 8), bend = wide ? 22 : 12, P = [[(d.l + d.r) / 2, (d.t + d.b) / 2], [left, (d.t + d.b) / 2]], top = R(Hero.b).t, topR = document.querySelector('#top').getBoundingClientRect().bottom + sy;
+    var wide = vw >= 900, gap = wide ? 40 : 14, left = clamp(G.l - gap, 8, vw), right = clamp(G.r + gap, 8, vw - 8), bend = wide ? 22 : 12, cy = (d.t + d.b) / 2, P = [[(d.l + d.r) / 2, cy], [left, cy]], top = R(Hero.b).t, topR = document.querySelector('#top').getBoundingClientRect().bottom + sy;
     if (Hero.wide) { var lane = (topR + top) / 2, mid = (R(Hero.b).r + seat.l) / 2; P.push([left, lane], [mid, lane], [mid, seat.t]); } else P.push([left, seat.t]);
     P.push([right, seat.t]); this.hold = P.length; var side = 1;
     [].forEach.call(document.querySelectorAll('main section'), function (s) { var h = s.querySelector('h2'); if (!h || /^(top|work|contact)$/.test(s.id)) return; var b = R(h); if (b.w < 40 || b.t > end || b.t < seat.b) return; var y = b.t - (wide ? 52 : 34); if (wide) { P.push([side > 0 ? right : left, y], [side > 0 ? left : right, y]); side = -side; } });
@@ -710,7 +710,7 @@ var App = {
     addEventListener('pointermove', function (e) { me.px = e.clientX; me.py = e.clientY; me.pointer = e.pointerType !== 'touch'; me.lastMove = me.lastInput = me.now; Hero.wake(); }, { passive: true });
     ['pointerdown', 'keydown'].forEach(function (n) { addEventListener(n, function () { me.lastInput = me.now; Hero.wake(); }, { passive: true }); });
     addEventListener('scroll', function () { me.lastInput = me.now; if (me.still()) me.refresh(); me.kick(); }, { passive: true });
-    addEventListener('resize', again); addEventListener('load', again); if (document.fonts && document.fonts.ready) document.fonts.ready.then(again); if (window.ResizeObserver) new ResizeObserver(again).observe(document.body);
+    addEventListener('resize', again); addEventListener('load', again); if (document.fonts && document.fonts.ready) document.fonts.ready.then(again); if (window.ResizeObserver) new ResizeObserver(again).observe(document.body); var top = document.getElementById('top'); if (top) top.addEventListener('animationend', again);
     document.addEventListener('visibilitychange', function () { me.kick(); }); still.addEventListener('change', function () { me.pause(me.paused); });
     new MutationObserver(function () { setTimeout(function () { me.theme(); }, 60); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode', 'data-theme', 'class'] });
   },
