@@ -82,7 +82,8 @@
 
   /* Work thumbnails: the mockup animations loop while in view. Each card has its own pause button,
      and the choice is remembered; reduced motion keeps them still. */
-  var paused = false; try { paused = localStorage.getItem('io-vids') === '0'; } catch (e) {}
+  // touch screens: cards start as stills with a play button (saves battery and keeps scrolling smooth)
+  var touch = !!(window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches), paused = touch; try { var kv = localStorage.getItem('io-vids'); if (kv === '0') paused = true; if (kv === '1') paused = false; } catch (e) {}
   var cards = [].slice.call(document.querySelectorAll('.card')).filter(function (c) { return c.querySelector('video.vid'); });
   var seen = new Set();
   function setBtn(b) { b.setAttribute('aria-pressed', paused ? 'true' : 'false'); b.querySelector('.vh').textContent = paused ? 'Play animation' : 'Pause animation'; b.classList.toggle('is-paused', paused); }

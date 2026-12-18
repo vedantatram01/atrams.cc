@@ -424,3 +424,18 @@ html:root:root body .chips.quiet > li { font-size: 14px; line-height: 1.5; margi
   html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #menu.menu .pill { border-radius: 0 !important; }
   html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #menu.menu .pill .cta-a { margin-left: 0 !important; }
 }
+
+/* ===== Phones: smooth scrolling first =====
+   Frosted-glass blur has to be redrawn on every scroll frame, which phones feel. On touch screens the bars
+   use a near-solid fill instead (the section menu was already solid, so its blur bought nothing). */
+@media (hover: none) and (pointer: coarse) {
+  html:root:root body * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  html:root:root body .hd.scrolled { background: color-mix(in srgb, var(--bg) 97%, transparent) !important; }
+  html:root:root body .zoom-tag { background: rgba(1, 4, 0, .74) !important; }
+  html:root:root body .zv-bar { background: rgba(14, 14, 14, .86) !important; }
+}
+/* Phones: content that fades in on scroll arrives faster, so fast flicks never outrun it */
+@media (hover: none) and (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  html:root:root body :is(.rv, .card .media img, .card .media video) { transition-duration: 350ms !important; }
+  html:root:root body .rise { animation-duration: .6s !important; }
+}
