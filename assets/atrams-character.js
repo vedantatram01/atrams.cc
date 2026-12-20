@@ -14,14 +14,14 @@ var CONFIG = {
 
   hero: {
     seat: '#work a[href="invisible-obstacles.html"]', seatMobile: '#work a[href="treevah.html"]', mobileGap: 236, scale: .22,
-    hello: 'Oh, hi. I’m Vedant. Well, the drawn one.',
+    hello: 'Hi, I’m Vedant. Five years in UX, first in Mumbai, now in Chicago.',
     // Only if someone clicks him.
     tools: [
       { prop: 'pencil', text: 'Product design is the day job. Right now, that’s TurboTax and QuickBooks.', link: ['See my work', '#work'] },
       { prop: 'lens', text: 'I’m nosy, professionally. For this one, we observed 6 people and interviewed 8.', link: ['Wearable Health', 'wearable-health.html'] },
       { prop: 'key', text: 'One date field stopped all 4 screen-reader users. So I redesigned the form.', link: ['Invisible Obstacles', 'invisible-obstacles.html'] },
       { prop: 'code', text: 'I know enough HTML, CSS and JavaScript to be useful. And a little dangerous.' },
-      { prop: 'clap', text: 'My first degree was in animation. You might have guessed.', link: ['Watch the reel', '#reel'] },
+      { prop: 'clap', text: 'My first degree was in animation. You might have guessed.' },
       { prop: 'page', text: 'I also write essays about design systems. Voluntarily.', link: ['Read a few', 'thinking.html'] }
     ],
     finale: { text: 'So, a bit of everything. Want to talk?', link: ['Email me', 'mailto:vedantatram157@gmail.com'] }
@@ -33,26 +33,26 @@ var CONFIG = {
     'treevah': { in: '#research', play: 'tree', light: 1.15, caption: [[0, 'You create a folder here.'], [.62, 'It lands over there. That was one of the critical problems.']],
       alt: 'Vedant’s cartoon sits up in a tree hung with folders. He reaches out to hang a new folder on a near branch, and it lands on a far one instead.' },
     'national-parks': { in: '#treetest', play: 'signs', light: 2.3, caption: [[0, 'Nine groups became five, and people agreed on them.'], [.6, 'Then only 2 of 9 found the field trips.']],
-      alt: 'From an overlook, Vedant’s cartoon watches a crowded signpost of nine signs tidy itself into five. Nine small travellers set off, and only two reach the flag marked Field trips.' },
+      alt: 'A signpost of nine signs tidies itself into five, then only two of nine travellers reach the flag marked Field trips.' },
     'cerave': { in: '#journey', play: 'shelf', light: 3.15, caption: [[0, 'Finding a product was easy.'], [.44, 'Choosing between them was where people stalled.']],
-      alt: 'Vedant’s cartoon rolls up in a shopping cart and spots the right shelf straight away, then looks back and forth between two near-identical bottles and six identical Buy buttons.' },
+      alt: 'Vedant’s cartoon finds the right shelf at once, then can’t choose between two near-identical bottles and six identical Buy buttons.' },
     'invisible-obstacles': { in: '#date-field', play: 'form', light: 4.15, caption: [[0, 'One date field stopped all four participants.'], [.55, 'I split it into three plain ones.']],
-      alt: 'On a painter’s platform, Vedant’s cartoon works down a billboard-sized form. Keyboard focus stops at a single date field, which he splits into three: Month, Day and Year. Focus then moves through them.' },
+      alt: 'Keyboard focus stops at a single date field on a giant form, until Vedant’s cartoon splits it into Month, Day and Year.' },
     'wearable-health': { in: '#findings', after: 2, play: 'nudges', light: 5, caption: [[0, 'Reminders came at bad times, so people dismissed them.'], [.6, 'In the design, they wait until you’re free.']],
-      alt: 'Vedant’s cartoon sits on top of a giant watch at dusk while reminders burst out around him. Then the watch holds them back, and he goes back to his coffee under the moon.' }
+      alt: 'Reminders burst out of a giant watch around Vedant’s cartoon, then the watch holds them back and he goes back to his coffee.' }
   },
 
   // Homepage close. stops: [place, what it taught you, link text, link]
   journey: {
-    title: 'The long way round', sub: 'From Mumbai to Chicago, and what each project taught me.',
+    title: 'The long way round', sub: 'From Mumbai to Chicago, with one finding from each project.',
     stops: [
-      ['Mumbai', 'Where I started, designing apps for health, education and marketplaces.'],
-      ['Treevah', 'Something new still needs familiar basics.', 'Read the case study', 'treevah.html'],
-      ['NPS.gov', 'Agreeing on a label isn’t the same as finding what’s behind it.', 'Read the case study', 'national-parks.html'],
-      ['CeraVe', 'Finding is easy. Deciding is where people need help.', 'Read the case study', 'cerave.html'],
-      ['Invisible Obstacles', 'One confusing field can end someone’s application.', 'Read the case study', 'invisible-obstacles.html'],
-      ['Wearable Health', 'People keep what feels relevant, rewarding and simple.', 'Read the case study', 'wearable-health.html'],
-      ['Chicago', 'Where I am now, designing at Intuit. Still curious.', 'Come say hi', '#contact'] ]
+      ['Mumbai', 'Where I started, designing client web and mobile apps.'],
+      ['Treevah', '51% of the 585 web components didn’t match the handoff file.', 'Read the case study', 'treevah.html'],
+      ['NPS.gov', 'After card sorts agreed, 22.2% found the field trip pages.', 'Read the case study', 'national-parks.html'],
+      ['CeraVe', '0 of 5 shoppers could compare two cleansers on their own.', 'Read the case study', 'cerave.html'],
+      ['Invisible Obstacles', 'One date field stopped all 4 screen-reader users.', 'Read the case study', 'invisible-obstacles.html'],
+      ['Wearable Health', 'Sleep was the first thing people checked.', 'Read the case study', 'wearable-health.html'],
+      ['Chicago', 'Where I am now, a product designer at Intuit.', 'Come say hi', '#contact'] ]
   }
 };
 

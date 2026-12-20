@@ -411,7 +411,7 @@ td:first-child { width: 30%; }
   <figure class="d-media"><img src="assets/d/th-io.webp?v=7" width="1280" height="800" alt="The redesigned application on a laptop, with a screen-reader caption announcing each part of the start date."><video class="vid" src="assets/d/th-io.mp4?v=8" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video></figure>
   <div class="col title">
     <h1>Invisible Obstacles</h1>
-    <p>One date field stopped every blind screen-reader user we tested from finishing a job application. This is why, and how I redesigned the form to work with a screen reader from start to finish.</p>
+    <p>One date field stopped every blind screen-reader user we tested from finishing a job application. Here’s why, and how I redesigned the form so it works with a screen reader from start to finish.</p>
     <p class="rt">9 min read</p>
     <dl class="meta">
       <div><dt>My role</dt><dd>UX Researcher &amp; Designer. I led the redesign and built the prototype.</dd></div>
@@ -421,7 +421,7 @@ td:first-child { width: 30%; }
     </dl>
     <dl class="glance">
       <div><dt>Problem</dt><dd>Online job applications break for screen-reader users, and one field they can’t complete can end an application.</dd></div>
-      <div><dt>Key finding</dt><dd>The date field stopped all four participants: no one could tell the format, use it from the keyboard or understand its errors.</dd></div>
+      <div><dt>Key finding</dt><dd>The date field stopped all four participants. No one could tell the format, use it from the keyboard or understand its errors.</dd></div>
       <div><dt>Outcome</dt><dd>3 findings, a coded 8-step prototype, and 0 violations in an automated WCAG 2.1 AA check.</dd></div>
     </dl>
   </div>
@@ -432,8 +432,8 @@ td:first-child { width: 30%; }
 <main id="main" tabindex="-1">
 
 <section class="sec col" id="overview" aria-labelledby="h-over">
-  <h2 id="h-over">The short version</h2>
-  <p>Online forms are one of the most common places the web breaks for people who use screen readers. On a job application the cost is high: a field you can’t complete can end the application before anyone reads it.</p>
+  <h2 id="h-over">Forms are where the web often breaks for screen readers</h2>
+  <p>Online forms are one of the most common places the web breaks for people who use screen readers. On a job application, a field you can’t complete can end the application before anyone reads it.</p>
   <div class="nums">
     <div><b>5×</b><span>longer for blind users on the same web task when a site is poorly accessible: 424 seconds against 82.</span><a href="https://doi.org/10.1093/iwc/iwad004">Griffith et al., 2022</a></div>
     <div><b>51%</b><span>of the top million home pages have form fields a screen reader can’t name.</span><a href="https://webaim.org/projects/million/">WebAIM, 2026</a></div>
@@ -442,8 +442,8 @@ td:first-child { width: 30%; }
 </section>
 
 <section class="sec col" id="research" aria-labelledby="h-start">
-  <h2 id="h-start">Where it started</h2>
-  <p>Our team asked a simple question: what problems do blind and low-vision users face when they fill in digital forms with a screen reader? To find out, we watched four blind adults complete <a href="https://www.careeronestop.org/Toolkit/Jobs/practice-job-application-form.aspx">CareerOneStop’s Practice Job Application</a>, a 7-page form from the US Department of Labor, on their own devices.</p>
+  <h2 id="h-start">We watched four blind adults apply for a job</h2>
+  <p>Our team wanted to know what problems blind and low-vision users face when they fill in digital forms with a screen reader. To find out, we watched four blind adults complete <a href="https://www.careeronestop.org/Toolkit/Jobs/practice-job-application-form.aspx">CareerOneStop’s Practice Job Application</a>, a 7-page form from the US Department of Labor, on their own devices.</p>
   <p>Each session had a short interview, the observed task over Zoom with screen sharing, and a reflection. We coded the transcripts line by line into themes, and used task analysis and the AEIOU framework on our observation notes.</p>
   <div class="people" role="list" aria-label="Participants">
     <div role="listitem"><b>71</b><span>P1 · JAWS · laptop</span></div>
@@ -455,7 +455,7 @@ td:first-child { width: 30%; }
 </section>
 
 <section class="sec col" id="findings" aria-labelledby="h-find">
-  <h2 id="h-find">What got in the way</h2>
+  <h2 id="h-find">Every breakdown came from how the form was built</h2>
   <p>Every participant was an experienced screen-reader user, and every breakdown we saw came from how the form was built. Three themes explained them.</p>
   <div class="finding"><p class="k">Knowing where you are</p><h3>Unpredictable navigation left people lost.</h3><p>Focus jumped between sections. The F and H keys skipped information or landed on unlabelled controls, and some keys advanced the page without warning, so people had to stop, re-scan and rebuild their picture of the form.</p></div>
   <div class="finding"><p class="k">Controls that just work</p><h3>The date field stopped everyone.</h3><p>No one could tell the required format, operate the date control reliably from the keyboard, or make sense of what the screen reader said about it. People skipped the field or tried workaround after workaround.</p></div>
@@ -473,7 +473,7 @@ td:first-child { width: 30%; }
 </section>
 
 <section class="sec" id="date-field" aria-labelledby="h-date">
-  <div class="col"><h2 id="h-date">Designing the date field</h2><figure class="moment m-st" aria-label="Key finding"><p class="m-lead">The date field stopped all four participants.</p><p class="m-src">No one could tell the format, use it from the keyboard or understand its errors.</p></figure><p>The date field was the most severe barrier. My first question was whether it needed to exist at all. The original’s Date field asks for today’s date, which the system already knows, so the redesign records it automatically when you submit and shows it on the review page.</p><p>Applicants still have to enter dates only they know, like when they could start. The original uses the browser’s own date input for these, so “use native controls” wasn’t enough on its own. I compared four ways to ask for a date.</p></div>
+  <div class="col"><h2 id="h-date">The form shouldn’t ask for today’s date at all</h2><figure class="moment m-st" aria-label="Key finding"><p class="m-lead">The date field stopped all four participants.</p><p class="m-src">No one could tell the format, use it from the keyboard or understand its errors.</p></figure><p>The date field was the most severe barrier. My first question was whether it needed to exist at all. The original’s Date field asks for today’s date, which the system already knows, so the redesign records it automatically when you submit and shows it on the review page.</p><p>Applicants still have to enter dates only they know, like when they could start. The original uses the browser’s own date input for these, so “use native controls” wasn’t enough on its own. I compared four ways to ask for a date.</p></div>
   <div class="wide opts" style="margin-top:var(--s2)">
     <article class="opt"><h3 class="h4">Built-in date input <small>The original</small></h3><div class="sketch" aria-hidden="true">Date (mm/dd/yyyy)<div class="sk-f">mm/dd/yyyy &#9638;</div></div><ul><li>Native to the browser</li><li>In our sessions, no one could tell the format or get a keyboard response</li></ul></article>
     <article class="opt"><h3 class="h4">Custom picker <small>Rejected</small></h3><div class="sketch" aria-hidden="true"><div class="sk-f">Select a date ▾</div><div class="sk-cal"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><b>15</b></div></div><ul><li>Full control over the look</li><li>A complex widget, the kind the paper warns against</li></ul></article>
@@ -487,7 +487,7 @@ td:first-child { width: 30%; }
   <div class="col"><h2 id="h-red">The redesign, step by step</h2><p>Each part of the redesign responds to one of the three findings. The numbered notes come from tags in the prototype’s code; hover or focus a note to highlight it on the screen.</p></div>
   <div>
   <figure class="shot wide">
-  <div class="frame"><div class="pinwrap"><div class="fr-in" style="aspect-ratio:1844/878"><img class="tm-l" src="assets/s1.webp" width="922" height="439" alt="Step 1 of 8: a progress bar, the heading Personal contact information with a note that today’s date is added automatically, and name fields including an optional middle initial." loading="lazy"><img class="tm-d" src="assets/s1-d.webp" width="922" height="439" alt="Step 1 of 8: a progress bar, the heading Personal contact information with a note that today’s date is added automatically, and name fields including an optional middle initial." loading="lazy"><span class="box" data-k="s1-1" style="left:3.47%;top:7.29%;width:93.06%;height:9.57%"></span><span class="box" data-k="s1-2" style="left:3.47%;top:24.15%;width:93.06%;height:9.11%"></span><span class="box" data-k="s1-3" style="left:3.47%;top:35.08%;width:71.43%;height:10.93%"></span><span class="box" data-k="s1-4" style="left:39.55%;top:75.40%;width:20.89%;height:18.22%"></span></div><div class="pins" aria-hidden="true"><b class="pin" data-k="s1-1" style="top:7.29%">1</b><b class="pin" data-k="s1-2" style="top:24.15%">2</b><b class="pin" data-k="s1-3" style="top:35.08%">3</b><b class="pin" data-k="s1-4" style="top:75.40%">4</b></div></div></div>
+  <div class="frame"><div class="pinwrap"><div class="fr-in" style="aspect-ratio:1844/878"><img class="tm-l" src="assets/s1.webp" width="922" height="439" alt="Step 1 of 8, with a progress bar, a real heading and a note that today’s date is added for you." loading="lazy"><img class="tm-d" src="assets/s1-d.webp" width="922" height="439" alt="Step 1 of 8, with a progress bar, a real heading and a note that today’s date is added for you." loading="lazy"><span class="box" data-k="s1-1" style="left:3.47%;top:7.29%;width:93.06%;height:9.57%"></span><span class="box" data-k="s1-2" style="left:3.47%;top:24.15%;width:93.06%;height:9.11%"></span><span class="box" data-k="s1-3" style="left:3.47%;top:35.08%;width:71.43%;height:10.93%"></span><span class="box" data-k="s1-4" style="left:39.55%;top:75.40%;width:20.89%;height:18.22%"></span></div><div class="pins" aria-hidden="true"><b class="pin" data-k="s1-1" style="top:7.29%">1</b><b class="pin" data-k="s1-2" style="top:24.15%">2</b><b class="pin" data-k="s1-3" style="top:35.08%">3</b><b class="pin" data-k="s1-4" style="top:75.40%">4</b></div></div></div>
   <figcaption><p>Start oriented. The progress bar, page title and heading all say where you are, every field says what it wants, and nothing asks for what the system already knows.</p><ol class="marks"><li data-k="s1-1" tabindex="0"><b class="num" aria-hidden="true">1</b><span>Progress you can hear: &quot;Contact, current step&quot;<small>Knowing where you are</small></span></li><li data-k="s1-2" tabindex="0"><b class="num" aria-hidden="true">2</b><span>A real heading for every section<small>Knowing where you are</small></span></li><li data-k="s1-3" tabindex="0"><b class="num" aria-hidden="true">3</b><span>Today’s date is added for you, not typed<small>Controls that just work</small></span></li><li data-k="s1-4" tabindex="0"><b class="num" aria-hidden="true">4</b><span>&quot;(optional)&quot; in words, not an asterisk<small>Clear feedback</small></span></li></ol></figcaption>
 </figure>
   <figure class="shot wide">
@@ -514,7 +514,7 @@ td:first-child { width: 30%; }
 </section>
 
 <section class="sec col" id="decisions" aria-labelledby="h-dec">
-  <h2 id="h-dec">Design decisions</h2>
+  <h2 id="h-dec">13 decisions, each tied to what we saw</h2>
   <p>Every decision starts from something we saw or heard in the four sessions. Where the sessions didn’t settle a question, I used published research or accessibility standards. Anything that is my own call is labelled that way. Open a decision to see why.</p>
   <div class="vf" data-filter="Filter decisions by what they’re based on" data-opts="obs:Observed in sessions|wcag:WCAG|res:Published research|rec:Our recommendation|mine:My call">
 <ul class="vf-list" role="list">
@@ -535,7 +535,7 @@ td:first-child { width: 30%; }
 </section>
 
 <section class="sec" id="motion" aria-labelledby="h-motion">
-  <div class="col"><h2 id="h-motion">The redesign in action</h2><p>A closer look at the redesigned application, highlighting how key interactions, form states, and navigation work together throughout the experience.</p></div>
+  <div class="col"><h2 id="h-motion">The prototype, recorded</h2><p>Four short recordings of the redesigned form.</p></div>
   <div class="wide clips-wrap">
     <div class="clip-bar"><span>Recorded from the working prototype. Clips play one at a time.</span><button type="button" class="mt" id="mt" aria-pressed="false">Pause clips</button></div>
     <div class="clips">
@@ -560,7 +560,7 @@ td:first-child { width: 30%; }
 </section>
 
 <section class="sec col" id="validation" aria-labelledby="h-valid">
-  <h2 id="h-valid">Validation</h2>
+  <h2 id="h-valid">Automated checks pass; blind users haven’t tested it yet</h2>
   <p>An automated scan with axe-core against WCAG 2.1 A and AA found no violations on any of the 8 steps, including every error state. A scripted run of a complete application exercised every validation rule, the follow-up questions, adding and removing employers, and the review.</p>
   <p>Automated checks only cover what code can detect. The next step is to test the redesign with VoiceOver and NVDA, then with blind screen-reader users on the same task as the original study, measuring independent completion, time on task and confidence.</p>
 </section>
