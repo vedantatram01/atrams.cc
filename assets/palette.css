@@ -424,3 +424,10 @@ html:root:root body .chips.quiet > li { font-size: 14px; line-height: 1.5; margi
   html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #menu.menu .pill { border-radius: 0 !important; }
   html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #menu.menu .pill .cta-a { margin-left: 0 !important; }
 }
+
+/* Priority chart on phones: columns keep a readable width and the chart scrolls sideways,
+   instead of squeezing words into ~60px cells ("recognit-ion", "workout-s"). */
+@media (max-width: 480px) {
+  html:root:root body .pmx-grid { grid-template-columns: 44px repeat(var(--cols, 3), 104px) !important; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding-bottom: 4px; }
+  html:root:root body .pmx-b { overflow-wrap: normal; }
+}

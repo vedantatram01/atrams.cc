@@ -237,7 +237,7 @@
 .pmx-c { position: relative; min-height: 96px; padding: 8px; border-radius: 4px; background: var(--mat); display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; }
 .pmx-c[data-z]::before { content: attr(data-z); flex: 0 0 100%; font-size: 12px; line-height: 16px; color: var(--muted); }
 .pmx-c[data-z="Do next"] { background: color-mix(in srgb, var(--good) 14%, var(--bg)); }
-.pmx-b { max-width: 100%; overflow-wrap: break-word; padding: 8px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--text); font: inherit; font-size: 13px; line-height: 18px; text-align: left; cursor: pointer; }
+.pmx-b { max-width: 100%; overflow-wrap: break-word; -webkit-hyphens: auto; hyphens: auto; padding: 8px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); color: var(--text); font: inherit; font-size: 13px; line-height: 18px; text-align: left; cursor: pointer; }
 .pmx-b:hover { border-color: var(--muted); }
 .pmx-b[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
 .pmx-ax { display: flex; justify-content: space-between; margin-top: var(--s0); font-size: 13px; line-height: 18px; color: var(--muted); }
@@ -260,7 +260,7 @@
 @media (prefers-reduced-motion: reduce) { .lc-s, .vf-list details > summary::after { transition: none; } }
 .mcards b small { font-family: var(--sans); font-size: 16px; font-weight: 400; color: var(--muted); }
 .mcards + p { margin-top: var(--s2) !important; }
-@media (max-width: 360px) { .pmx-grid { grid-template-columns: 44px repeat(var(--cols), minmax(0, 1fr)); gap: 2px; } .pmx-yl { font-size: 11px; padding-right: 2px; } .pmx-c { padding: 4px; } .pmx-b { font-size: 11px; line-height: 15px; padding: 4px 8px; } }
+@media (max-width: 360px) { .pmx-grid { grid-template-columns: 44px repeat(var(--cols), minmax(0, 1fr)); gap: 2px; } .pmx-yl { font-size: 12px; padding-right: 2px; } .pmx-c { padding: 4px; } .pmx-b { font-size: 12px; line-height: 16px; padding: 4px 6px; } }
 
 /* Case-study hero: at a glance */
 .title .glance { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s1); max-width: 1088px; margin: var(--s2) auto 0; padding: 0; text-align: left; }
