@@ -73,7 +73,8 @@
   }
 
   /* Reveal on scroll: once, short and quick */
-  var rv = [].slice.call(document.querySelectorAll('.card, .col, .tools, .posts li, .ct-card'));
+  // anything already on screen when this runs stays put: hiding it now would make it vanish and fade back in
+  var rv = [].slice.call(document.querySelectorAll('.card, .col, .tools, .posts li, .ct-card')).filter(function (el) { return el.getBoundingClientRect().top > innerHeight * .94; });
   if ('IntersectionObserver' in window && !reduce) {
     rv.forEach(function (el) { el.classList.add('rv'); });
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -6% 0px' });
@@ -170,4 +171,14 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) start(); }).observe(cv);
   new MutationObserver(function () { draw(performance.now()); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode'] });
   size(); start();
+})();
+
+/* In-page links glide; everything else (back, reload, restored scroll) lands instantly */
+(function () {
+  var h = document.documentElement, t;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href^=\"#\"]");
+    if (!a || a.getAttribute("href").length < 2) return;
+    h.classList.add("glide"); clearTimeout(t); t = setTimeout(function () { h.classList.remove("glide"); }, 1200);
+  }, true);
 })();

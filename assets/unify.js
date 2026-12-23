@@ -75,3 +75,13 @@
   var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { s.classList.add('on'); io.disconnect(); } }, { threshold: .3 });
   io.observe(s);
 })();
+
+/* In-page links glide; everything else (back, reload, restored scroll) lands instantly */
+(function () {
+  var h = document.documentElement, t;
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[href^=\"#\"]");
+    if (!a || a.getAttribute("href").length < 2) return;
+    h.classList.add("glide"); clearTimeout(t); t = setTimeout(function () { h.classList.remove("glide"); }, 1200);
+  }, true);
+})();

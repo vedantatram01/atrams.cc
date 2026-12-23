@@ -424,3 +424,30 @@ html:root:root body .chips.quiet > li { font-size: 14px; line-height: 1.5; margi
   html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #menu.menu .pill { border-radius: 0 !important; }
   html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #menu.menu .pill .cta-a { margin-left: 0 !important; }
 }
+
+/* Priority chart on phones: columns keep a readable width and the chart scrolls sideways,
+   instead of squeezing words into ~60px cells ("recognit-ion", "workout-s"). */
+@media (max-width: 480px) {
+  html:root:root body .pmx-grid { grid-template-columns: 44px repeat(var(--cols, 3), 104px) !important; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding-bottom: 4px; }
+  html:root:root body .pmx-b { overflow-wrap: normal; }
+}
+
+/* Reserve the room the sitting character needs above the first card before the script runs,
+   so the project grid doesn't drop once he's placed (phones and small tablets). */
+@media (max-width: 720px) {
+  html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main #work.sec > .grid.mason { margin-top: 180px !important; }
+}
+@media (min-width: 721px) and (max-width: 767px) {
+  html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main #work.sec > .grid.mason { margin-top: 64px !important; }
+}
+
+/* Browser scroll restoration (back, reload) should land instantly, not glide down the page.
+   Smooth scrolling is switched on only for the moment an in-page link is used (html.glide). */
+html:root:root { scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: no-preference) {
+  html:root:root.glide { scroll-behavior: smooth !important; }
+}
+
+/* The intro animates on load; letting the browser anchor scroll to it nudged the page 14px
+   on "back" to the top of the homepage and then snapped it back once loading finished. */
+#top, #top * { overflow-anchor: none; }
