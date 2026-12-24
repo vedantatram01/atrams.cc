@@ -536,3 +536,24 @@ html:root:root body #top .chips.quiet { margin-top: 24px; }
 @media (prefers-reduced-motion: reduce) { #top .chip.st i::after { animation: none; opacity: 0; } #top .bgn { transform: none; opacity: 1; } }
 @media (max-width: 1023.98px) { #top .bgn { --bgn-drop: 72px; } }
 @media (max-width: 599.98px) { #top .bgn { --bgn-x: 24px; --bgn-drop: 44px; } }
+
+/* ===== Page-to-page transition: no ghost nav, no dark dip =====
+   The homepage named only its link list "site-nav" while inner pages named the whole bar, so the
+   browser stretched one into the other (a large blurred "Work About Writing Resume"). Now the whole
+   top bar carries the name on every page and simply stays put, and the new page fades in over the
+   old one instead of both fading through the background. */
+@media (prefers-reduced-motion: no-preference) {
+  html:root:root body .hd .nav { view-transition-name: none !important; }
+  html:root:root body header.hd, html:root:root body > nav.nav { view-transition-name: site-nav !important; }
+  ::view-transition-group(site-nav) { animation: none !important; }
+  ::view-transition-old(site-nav) { display: none !important; }
+  ::view-transition-new(site-nav) { animation: none !important; }
+  ::view-transition-old(root) { animation: none !important; }
+  ::view-transition-new(root) { animation: vt-in 220ms cubic-bezier(.2,.7,.1,1) both !important; }
+  @keyframes vt-in { from { opacity: 0; } }
+}
+
+/* The top of About, Writing and 404 used to start invisible and fade in piece by piece on every
+   visit, which read as a flicker after each page change. What's on screen at load now just shows;
+   the gentle reveal stays for what you scroll to. */
+html.js .intro .rv { opacity: 1 !important; transform: none !important; transition: none !important; }

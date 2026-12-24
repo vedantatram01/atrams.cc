@@ -16,10 +16,9 @@
   /* ---------- Gliding nav pill (EasyUI PillNavigation) ---------- */
   function glide(nav, links) {
     if (!nav || !links.length) return;
-    var ind = document.createElement('span'), cur = null, shown = false;
+    var ind = document.createElement('span'), shown = false;
     ind.className = 'k-glide'; ind.setAttribute('aria-hidden', 'true');
     nav.insertBefore(ind, nav.firstChild); nav.classList.add('k-glide-on');
-    links.forEach(function (a) { if (a.getAttribute('aria-current')) cur = a; });
     function usable(a) { return a && a.offsetParent !== null && a.getBoundingClientRect().width > 0; }
     function to(a) {
       if (!usable(a) || !fine.matches) { ind.style.opacity = '0'; shown = false; return; }
@@ -34,10 +33,10 @@
       a.addEventListener('pointerenter', function () { to(a); });
       a.addEventListener('focus', function () { if (a.matches(':focus-visible')) to(a); });
     });
-    nav.addEventListener('pointerleave', function () { to(cur); });
-    nav.addEventListener('focusout', function (e) { if (!nav.contains(e.relatedTarget)) to(cur); });
-    addEventListener('resize', function () { shown = false; to(cur); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { to(cur); }); else to(cur);
+    // the pill only answers the pointer; the current page keeps its own underline, so nothing pops in on load
+    nav.addEventListener('pointerleave', function () { to(null); });
+    nav.addEventListener('focusout', function (e) { if (!nav.contains(e.relatedTarget)) to(null); });
+    addEventListener('resize', function () { shown = false; to(null); });
   }
   var hn = document.querySelector('.hd .nav');
   if (hn) glide(hn, [].slice.call(hn.querySelectorAll('a')));
