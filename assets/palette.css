@@ -397,11 +397,11 @@ html:root:root body :is(blockquote, .rec q, .recs p:first-child) { hanging-punct
 
 /* Dot-separated lists: each dot hangs in the gap before its item and the list clips its own left edge,
    so no line starts or ends with a stray "·" when the list wraps. */
-html:root:root body :is(.tl, .hp-m, .chips.quiet) { display: flex !important; flex-wrap: wrap; overflow: hidden; margin-left: 0 !important; padding-left: 0 !important; column-gap: 24px !important; row-gap: 4px !important; }
-html:root:root body :is(.tl, .hp-m) li::after, html:root:root body .chips.quiet li .chip::before { content: none !important; }
-html:root:root body :is(.tl, .hp-m, .chips.quiet) > li { position: relative; white-space: nowrap; padding-left: 0 !important; }
-html:root:root body :is(.tl, .hp-m, .chips.quiet) > li::before { content: "·" !important; position: absolute !important; left: -24px !important; top: 0 !important; width: 24px !important; height: auto !important; border-radius: 0 !important; background: none !important; text-align: center; color: var(--muted); }
-html:root:root body #skills :is(.tl, .hp-m) > li::before { color: var(--x-band-m, var(--muted)); }
+html:root:root body :is(#skills ul.tl, .hp-m, .chips.quiet) { display: flex !important; flex-wrap: wrap; overflow: hidden; margin-left: 0 !important; padding-left: 0 !important; column-gap: 24px !important; row-gap: 4px !important; }
+html:root:root body :is(#skills ul.tl, .hp-m) li::after, html:root:root body .chips.quiet li .chip::before { content: none !important; }
+html:root:root body :is(#skills ul.tl, .hp-m, .chips.quiet) > li { position: relative; white-space: nowrap; padding-left: 0 !important; }
+html:root:root body :is(#skills ul.tl, .hp-m, .chips.quiet) > li::before { content: "·" !important; position: absolute !important; left: -24px !important; top: 0 !important; width: 24px !important; height: auto !important; border-radius: 0 !important; background: none !important; text-align: center; color: var(--muted); }
+html:root:root body #skills :is(ul.tl, .hp-m) > li::before { color: var(--x-band-m, var(--muted)); }
 html:root:root body .chips.quiet > li { font-size: 14px; line-height: 1.5; margin: 0 !important; height: auto !important; } html:root:root body .chips.quiet .chip { display: inline !important; height: auto !important; }
 
 /* Phone menu: one menu on every page. Inner pages used 16px rows and a grey close button while the
@@ -557,3 +557,30 @@ html:root:root body #top .chips.quiet { margin-top: 24px; }
    visit, which read as a flicker after each page change. What's on screen at load now just shows;
    the gentle reveal stays for what you scroll to. */
 html.js .intro .rv { opacity: 1 !important; transform: none !important; transition: none !important; }
+
+/* ===== Component fixes from the full audit ===== */
+/* One-sided borders never get rounded ends: a bottom or top rule on a rounded box curls up at both ends
+   (the tab underlines, and the top rules over the Treevah columns). */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.vt-tab, main [role="tab"]) { border-radius: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .vt-list.has-ind .vt-tab[aria-selected="true"] { border-bottom-color: transparent !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .vt-ind { height: 2px; border-radius: 0 !important; background: var(--x-acc) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.tv-ba > div, .tv-oci > div, .tv-out > div, .aft, .b-r, .b-p, .b-n, figure.moment) { border-radius: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .cimg { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+
+/* Stacked-bar charts: every category gets a colour you can tell apart, in both modes.
+   Yes = ink, mostly = 60%, partly = 30%, no / issues = cobalt (the finding), unclear = faint with a rule */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.sb, .sb-key) .g1 { background: var(--x-fg) !important; color: var(--x-bg) !important; box-shadow: none !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.sb, .sb-key) .g1b { background: color-mix(in srgb, var(--x-fg) 60%, var(--x-bg)) !important; color: var(--x-bg) !important; box-shadow: none !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.sb, .sb-key) .g2 { background: color-mix(in srgb, var(--x-fg) 30%, var(--x-bg)) !important; color: var(--x-fg) !important; box-shadow: none !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.sb, .sb-key) .g3 { background: var(--x-acc) !important; color: #FFFFFF !important; box-shadow: none !important; }
+html:root:root[data-mode="dark"] body:is(body,#_a):is(body,#_b) :is(.sb, .sb-key) .g3 { color: #0F0F0F !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.sb, .sb-key) .g4 { background: color-mix(in srgb, var(--x-fg) 8%, var(--x-bg)) !important; color: var(--x-muted) !important; box-shadow: inset 0 0 0 1px var(--x-line) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .sb > i + i { border-left: 1px solid var(--x-bg); }
+/* the Treevah "one main view" chart: the legend now matches the bar (Workstation is cobalt) */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .tv-views li:nth-child(1) b::before { background: var(--x-acc) !important; }
+/* Priority matrix: only break words with a hyphen on phones, where the boxes are tiny ("with-out" on desktop) */
+@media (min-width: 481px) { html:root:root body .pmx-b { -webkit-hyphens: manual !important; hyphens: manual !important; } }
+/* Sideways-scrolling strips fade at the edge that has more, so a cut-off word reads as "swipe", not as a bug */
+.k-more:not(.k-end) { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
+.k-more:not(.k-start):not(.k-end) { -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 48px), transparent); }
+.k-more.k-end:not(.k-start) { -webkit-mask-image: linear-gradient(to right, transparent, #000 32px); mask-image: linear-gradient(to right, transparent, #000 32px); }

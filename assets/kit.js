@@ -106,6 +106,21 @@
     rolls.forEach(function (w) { io.observe(w); });
   })();
 
+  /* ---------- Sideways-scrolling strips show that there is more (tables, tab rows, the priority grid) ---------- */
+  (function () {
+    var els = [].slice.call(document.querySelectorAll('main *')).filter(function (e) {
+      var ox = getComputedStyle(e).overflowX; return (ox === 'auto' || ox === 'scroll');
+    });
+    function check(e) {
+      var more = e.scrollWidth > e.clientWidth + 4;
+      e.classList.toggle('k-more', more);
+      e.classList.toggle('k-end', !more || e.scrollLeft + e.clientWidth >= e.scrollWidth - 4);
+      e.classList.toggle('k-start', e.scrollLeft <= 4);
+    }
+    els.forEach(function (e) { check(e); e.addEventListener('scroll', function () { check(e); }, { passive: true }); });
+    addEventListener('resize', function () { els.forEach(check); });
+  })();
+
   /* ---------- Smooth accordion for case-study details (EasyUI SmoothAccordion) ---------- */
   (function () {
     var all = [].slice.call(document.querySelectorAll('details'));
