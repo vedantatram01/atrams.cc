@@ -500,10 +500,39 @@ html.vt-theme::view-transition-new(theme-toggle) { animation: none; }
   html:root:root body #mode svg, .k-strip, .k-follow { transition: none !important; }
 }
 
-/* Homepage: the name sits behind the intro as large, faint type, sized to the content width */
+/* ===== Homepage intro: hierarchy and the name behind it =====
+   1 headline, 2 actions (Resume is the primary), 3 facts; the name is atmosphere */
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #top.prof { position: relative; isolation: isolate; }
-#top .bgn { position: absolute; z-index: -1; left: var(--bgn-x, 40px); right: var(--bgn-x, 40px); top: var(--bgn-y, 48px); container-type: inline-size; pointer-events: none; user-select: none; }
-#top .bgn span { display: block; width: max-content; font: 600 16.5vw/0.8 var(--display, Manrope), Manrope, sans-serif; font-size: 16.5cqi; letter-spacing: -0.05em; white-space: nowrap;
+
+/* 1 · headline leads */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #top #hero-h { max-width: 15em; font-size: clamp(28px, 3.3vw, 48px) !important; line-height: 1.12 !important; font-weight: 500 !important; letter-spacing: -0.028em !important; text-wrap: balance; }
+
+/* 2 · actions: availability first, Resume filled, profiles quiet */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #top .chips:not(.quiet) { margin-top: 32px; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #top .chips:not(.quiet) a.chip[href$=".pdf"] { background: var(--x-fg) !important; border-color: var(--x-fg) !important; color: var(--x-bg) !important; font-weight: 600; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #top .chips:not(.quiet) a.chip[href$=".pdf"] .ext { color: inherit !important; opacity: .7; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #top .chips:not(.quiet) a.chip[href$=".pdf"]:hover { background: var(--x-slate, #3A3A3C) !important; border-color: var(--x-slate, #3A3A3C) !important; }
+:root[data-mode="dark"] body #top .chips:not(.quiet) a.chip[href$=".pdf"]:hover { background: #E2E2E2 !important; border-color: #E2E2E2 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #top .chips:not(.quiet) a.chip:not(.st):not([href$=".pdf"]) { background: transparent !important; }
+#top .chip.st i { position: relative; }
+#top .chip.st i::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: var(--x-acc, #2D5BFF); animation: st-pulse 2.4s cubic-bezier(.2,.7,.1,1) 1.2s infinite; }
+@keyframes st-pulse { 0% { transform: scale(1); opacity: .5; } 70%, 100% { transform: scale(2.6); opacity: 0; } }
+
+/* 3 · facts stay quiet; more room before them */
+html:root:root body #top .chips.quiet { margin-top: 24px; }
+
+/* the name: large faint type sized to the content width, letters settle in, drifts up as you scroll */
+#top .bgn { position: absolute; z-index: -1; left: var(--bgn-x, 40px); right: var(--bgn-x, 40px); bottom: calc(-1 * var(--bgn-drop, 84px)); container-type: inline-size; pointer-events: none; user-select: none;
+  transform: translate3d(0, calc(var(--p, 0) * -56px), 0); opacity: calc(1 - var(--p, 0) * .85); will-change: transform, opacity; }
+#top .bgn span { display: block; width: max-content; font: 600 16.5vw/0.78 var(--display, Manrope), Manrope, sans-serif; font-size: 16.5cqi; letter-spacing: -0.05em; white-space: nowrap;
   color: color-mix(in srgb, var(--x-fg, #0F0F0F) 6%, transparent); }
 :root[data-mode="dark"] #top .bgn span { color: color-mix(in srgb, var(--x-fg, #F5F5F7) 7%, transparent); }
-@media (max-width: 599.98px) { #top .bgn { --bgn-x: 24px; --bgn-y: 40px; } }
+#top .bgn i { display: inline-block; font-style: normal; white-space: pre; }
+@media (prefers-reduced-motion: no-preference) {
+  #top .bgn i { animation: bgn-in 900ms cubic-bezier(.2,.7,.1,1) both; animation-delay: calc(200ms + var(--i) * 45ms); }
+  @keyframes bgn-in { from { opacity: 0; transform: translateY(28%); } to { opacity: 1; transform: none; } }
+  #top .chip.st i::after { will-change: transform, opacity; }
+}
+@media (prefers-reduced-motion: reduce) { #top .chip.st i::after { animation: none; opacity: 0; } #top .bgn { transform: none; opacity: 1; } }
+@media (max-width: 1023.98px) { #top .bgn { --bgn-drop: 72px; } }
+@media (max-width: 599.98px) { #top .bgn { --bgn-x: 24px; --bgn-drop: 44px; } }

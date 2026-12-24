@@ -182,3 +182,12 @@
     h.classList.add("glide"); clearTimeout(t); t = setTimeout(function () { h.classList.remove("glide"); }, 1200);
   }, true);
 })();
+
+/* Homepage: the faint name behind the intro drifts up and fades as you scroll away */
+(function () {
+  var n = document.querySelector('#top .bgn');
+  if (!n || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var q = false, last = -1;
+  function f() { q = false; var p = Math.min(1, Math.max(0, scrollY / 420)); if (Math.abs(p - last) > .004) { last = p; n.style.setProperty('--p', p.toFixed(3)); } }
+  addEventListener('scroll', function () { if (!q) { q = true; requestAnimationFrame(f); } }, { passive: true }); f();
+})();
