@@ -454,3 +454,48 @@ html:root:root { scroll-behavior: auto !important; }
 
 /* Give the "Now" block the same room below it as above, so the call line doesn't sit on the dark "What I do" band */
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main #work.sec { padding-bottom: var(--sp8, 96px) !important; }
+
+/* ===== Motion components adapted from EasyUI (MIT, see assets/LICENSE-easyui.txt) ===== */
+
+/* Gliding nav pill: one surface slides behind the link you hover and rests on the current page */
+.k-glide-on { position: relative; isolation: isolate; }
+@media (min-width: 768px) { html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .k-glide-on { position: relative !important; } }
+@media (max-width: 767.98px) { .k-glide { display: none; } }
+.k-glide { position: absolute; left: 0; top: 0; z-index: -1; border-radius: 999px; background: var(--x-sunk, rgba(0,0,0,.06)); opacity: 0; pointer-events: none;
+  transition: transform 380ms cubic-bezier(.32,.72,0,1), width 380ms cubic-bezier(.32,.72,0,1), height 380ms cubic-bezier(.32,.72,0,1), opacity var(--t-2, 250ms) var(--ease-ui, ease); }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .k-glide-on > a:hover,
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .k-glide-on > a.pill:hover { background: transparent !important; }
+@media (prefers-reduced-motion: reduce) { .k-glide { transition: opacity 1ms; } }
+
+/* Cursor follower: a small "View case" badge trails the pointer over project cards (mouse only) */
+.k-follow { position: fixed; left: 0; top: 0; z-index: 60; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 16px; border-radius: 999px;
+  background: var(--x-fg, #0F0F0F); color: var(--x-bg, #F5F5F7); font: 600 13px/1 var(--display, inherit); letter-spacing: .01em; white-space: nowrap; pointer-events: none;
+  opacity: 0; scale: .6; transition: opacity 150ms var(--ease-ui, ease), scale 250ms cubic-bezier(.34,1.4,.64,1); will-change: transform; }
+.k-follow.in { opacity: 1; scale: 1; }
+
+/* Animated numbers: each digit rolls up to its value once the line scrolls into view */
+.k-num { white-space: nowrap; }
+.k-num-v { display: inline-flex; align-items: baseline; font-variant-numeric: tabular-nums; -webkit-user-select: none; user-select: none; }
+.k-col { display: inline-block; height: 1.2em; line-height: 1.2em; overflow: hidden; vertical-align: -0.2em; }
+.k-strip { display: flex; flex-direction: column; transform: translateY(0); transition: transform 900ms cubic-bezier(.22,1.2,.36,1); }
+.k-strip > span { display: block; height: 1.2em; }
+.k-num.go .k-strip { transform: translateY(calc(var(--d) * -1.2em)); }
+
+/* Smooth accordion: chevron turns with a little spring; the height is animated by kit.js */
+html.k-on details::details-content { transition: none !important; }
+html:root:root body .vf-list details > summary::after { transition: transform 350ms cubic-bezier(.34,1.56,.64,1) !important; }
+
+/* Morphing theme icon: sun and moon share one spot and turn into each other */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #mode { display: grid !important; place-items: center; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #mode svg { display: block !important; grid-area: 1 / 1; transition: opacity 300ms cubic-bezier(.4,0,.2,1), transform 300ms cubic-bezier(.4,0,.2,1) !important; }
+html:root:root:not([data-mode="dark"]) body:is(body,#_a):is(body,#_b) #mode .moon { opacity: 0; transform: rotate(90deg) scale(.65); }
+html:root:root[data-mode="dark"] body:is(body,#_a):is(body,#_b) #mode .sun { opacity: 0; transform: rotate(-90deg) scale(.65); }
+html:root:root:not([data-mode="dark"]) body:is(body,#_a):is(body,#_b) #mode .sun,
+html:root:root[data-mode="dark"] body:is(body,#_a):is(body,#_b) #mode .moon { opacity: 1; transform: none; }
+/* during the theme crossfade the toggle is drawn live, so the morph shows instead of a flat fade */
+html.vt-theme #mode { view-transition-name: theme-toggle; }
+html.vt-theme::view-transition-old(theme-toggle) { display: none; }
+html.vt-theme::view-transition-new(theme-toggle) { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  html:root:root body #mode svg, .k-strip, .k-follow { transition: none !important; }
+}
