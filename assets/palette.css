@@ -499,3 +499,11 @@ html.vt-theme::view-transition-new(theme-toggle) { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   html:root:root body #mode svg, .k-strip, .k-follow { transition: none !important; }
 }
+
+/* Homepage: the name sits behind the intro as large, faint type, sized to the content width */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #top.prof { position: relative; isolation: isolate; }
+#top .bgn { position: absolute; z-index: -1; left: var(--bgn-x, 40px); right: var(--bgn-x, 40px); top: var(--bgn-y, 48px); container-type: inline-size; pointer-events: none; user-select: none; }
+#top .bgn span { display: block; width: max-content; font: 600 16.5vw/0.8 var(--display, Manrope), Manrope, sans-serif; font-size: 16.5cqi; letter-spacing: -0.05em; white-space: nowrap;
+  color: color-mix(in srgb, var(--x-fg, #0F0F0F) 6%, transparent); }
+:root[data-mode="dark"] #top .bgn span { color: color-mix(in srgb, var(--x-fg, #F5F5F7) 7%, transparent); }
+@media (max-width: 599.98px) { #top .bgn { --bgn-x: 24px; --bgn-y: 40px; } }
