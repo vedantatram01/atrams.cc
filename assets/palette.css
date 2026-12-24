@@ -451,3 +451,6 @@ html:root:root { scroll-behavior: auto !important; }
 /* The intro animates on load; letting the browser anchor scroll to it nudged the page 14px
    on "back" to the top of the homepage and then snapped it back once loading finished. */
 #top, #top * { overflow-anchor: none; }
+
+/* Give the "Now" block the same room below it as above, so the call line doesn't sit on the dark "What I do" band */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) main #work.sec { padding-bottom: var(--sp8, 96px) !important; }
