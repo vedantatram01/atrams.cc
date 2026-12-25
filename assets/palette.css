@@ -595,3 +595,16 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) > nav.nav.scrolled { box-shadow: 0 1px 0 0 var(--x-line) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) > nav.nav a.nav-cta.d-only { border: 0 !important; height: 40px !important; min-height: 40px !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #mode svg { width: 18px !important; height: 18px !important; }
+
+/* ===== Spacing audit =====
+   A line that introduces the next block ends with a colon and gets 24px before it, like the other
+   lead-ins on the site (Treevah "What worked…" sat 0–8px above its cards). */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .tv-shift + * { margin-top: 24px !important; }
+/* A source note under a figure now lives in the figure's caption, aligned with it and 8px below,
+   instead of floating as a separate, differently indented paragraph. */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) figcaption .cap-n { display: block; margin-top: 8px; color: var(--x-muted); font-size: 14px; line-height: 1.5; }
+/* Highlighted findings ("51% of…", "22.2% of…", "The date field stopped…") had 24/72, 72/24 and 24/48px
+   around them. Each now gets 40px above and below. */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .col > .moment { margin-top: 40px !important; margin-bottom: 40px !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .col > :has(+ .moment) { margin-bottom: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .col > .moment + * { margin-top: 0 !important; }
