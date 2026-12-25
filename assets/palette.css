@@ -584,3 +584,14 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 .k-more:not(.k-end) { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent); }
 .k-more:not(.k-start):not(.k-end) { -webkit-mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 48px), transparent); mask-image: linear-gradient(to right, transparent, #000 32px, #000 calc(100% - 48px), transparent); }
 .k-more.k-end:not(.k-start) { -webkit-mask-image: linear-gradient(to right, transparent, #000 32px); mask-image: linear-gradient(to right, transparent, #000 32px); }
+
+/* ===== One top bar on every page =====
+   The homepage bar was see-through with a blur and a border; the other pages were solid with a
+   hairline shadow. Now all are solid with the same hairline once you scroll. The Resume link on
+   inner pages carried an invisible 1px border, which made it 2px wider and taller and nudged every
+   link left by 2px compared with the homepage. The theme icon was 12px on phones and 18px on desktop. */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) header.hd { background: var(--x-bg) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; border-bottom: 0 !important; box-shadow: 0 1px 0 0 transparent !important; transition: box-shadow var(--t-2, 250ms) var(--ease-ui, ease); }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) header.hd.scrolled { box-shadow: 0 1px 0 0 var(--x-line) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) > nav.nav.scrolled { box-shadow: 0 1px 0 0 var(--x-line) !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) > nav.nav a.nav-cta.d-only { border: 0 !important; height: 40px !important; min-height: 40px !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #mode svg { width: 18px !important; height: 18px !important; }
