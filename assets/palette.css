@@ -595,3 +595,16 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) > nav.nav.scrolled { box-shadow: 0 1px 0 0 var(--x-line) !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) > nav.nav a.nav-cta.d-only { border: 0 !important; height: 40px !important; min-height: 40px !important; }
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) #mode svg { width: 18px !important; height: 18px !important; }
+
+/* No lines that draw themselves in: the cobalt rule that swept across under each project card on
+   hover read as a loading bar. Hover keeps the image zoom and the video. */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) .card .cap::before { content: none !important; display: none !important; }
+
+/* Treevah process figure: four identical full-width bars that filled in on scroll looked like loading
+   bars and said nothing the caption doesn't. The four streams now sit side by side as text. */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) figure.lanes :is(.ln-axis, .ln-bar) { display: none !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) figure.lanes .ln-list { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) figure.lanes .ln-list > li { display: block !important; grid-template-columns: none !important; padding: 16px 0 0 !important; margin: 0 !important; border: 0 !important; border-top: 1px solid var(--x-line) !important; border-radius: 0 !important; }
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) figure.lanes .ln-t b { display: block; margin-bottom: 8px; }
+@media (max-width: 1023.98px) { html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) figure.lanes .ln-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 599.98px) { html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) figure.lanes .ln-list { grid-template-columns: 1fr; gap: 16px; } }
