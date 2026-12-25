@@ -620,3 +620,9 @@ html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) 
 html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) figure.lanes .ln-t b { display: block; margin-bottom: 8px; }
 @media (max-width: 1023.98px) { html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) figure.lanes .ln-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 599.98px) { html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) figure.lanes .ln-list { grid-template-columns: 1fr; gap: 16px; } }
+
+/* ===== 16:9 project media =====
+   The five project images and hover videos are now 16:9 (2844x1600): the plain backdrop was widened on
+   both sides, nothing cropped and nothing upscaled. Their frames on the homepage, at the top of each
+   case study and in the "next case" card follow. */
+html:root:root:is([data-mode],:not([data-mode])) body:is(body,#_a):is(body,#_b) :is(.card .media, .card.wide .media, .mason .card .media, .hero .d-media, .u-m) { aspect-ratio: 16 / 9 !important; }
